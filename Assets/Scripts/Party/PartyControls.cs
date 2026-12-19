@@ -20,7 +20,7 @@ namespace HouseParty
         AudioClip rattle;
         AudioSource sound;
         Transform wings;
-        SpriteRenderer fan, neon, speaker, door;
+        SpriteRenderer fan, neon, speaker, door, livingRoom;
         Color neonColor, speakerColor, doorColor;
         readonly List<int> nearby = new();
         int Floor => ghost == null ? 1 : ghost.CurrentFloor;
@@ -28,6 +28,7 @@ namespace HouseParty
         void InitializeControls()
         {
             ghost = FindAnyObjectByType<PlayerFloorSwitcher>();
+            livingRoom = GameObject.Find("bg_livingroom_0")?.GetComponent<SpriteRenderer>();
             anchors = new[] { null, map.Fan, map.Speaker, map.Speaker, map.PunchCounter,
                 map.NeonSwitch, map.Chalkboard, map.PingPongBall, map.Phone, map.RecordDrawer_2F,
                 map.Closet_2F, map.Hoodie, map.KitchenCounter, map.Stairs_1F, map.BackDoor };
@@ -44,12 +45,9 @@ namespace HouseParty
             sound = gameObject.AddComponent<AudioSource>();
             sound.playOnAwake = false;
             rattle = CreateRattle();
-            neon = map.NeonSign.GetComponent<SpriteRenderer>();
-            speaker = map.Speaker.GetComponent<SpriteRenderer>();
-            door = map.BackDoor.GetComponent<SpriteRenderer>();
-            neonColor = neon.color;
-            speakerColor = speaker.color;
-            doorColor = door.color;
+            if (map.NeonSign.TryGetComponent(out neon)) neonColor = neon.color;
+            if (map.Speaker.TryGetComponent(out speaker)) speakerColor = speaker.color;
+            if (map.BackDoor.TryGetComponent(out door)) doorColor = door.color;
         }
 
         static AudioClip CreateRattle()
@@ -98,9 +96,12 @@ namespace HouseParty
             if (fan != null && fan.sprite != null) fan.flipX = State.Wind;
             if (wings != null && !Paused && !State.Ended)
                 wings.Rotate(0, 0, (State.Wind ? 600 : 180) * Time.deltaTime);
-            neon.color = State.NeonAt < 0 ? neonColor * new Color(.6f, .6f, .6f) : neonColor;
-            speaker.color = State.SpeakerOff ? speakerColor * new Color(.55f, .55f, .55f) : speakerColor;
-            door.color = State.BackDoorOpen ? doorColor * new Color(.5f, .5f, .5f) : doorColor;
+            if (neon != null)
+                neon.color = State.NeonAt < 0 ? neonColor * new Color(.6f, .6f, .6f) : neonColor;
+            if (speaker != null)
+                speaker.color = State.SpeakerOff ? speakerColor * new Color(.55f, .55f, .55f) : speakerColor;
+            if (door != null)
+                door.color = State.BackDoorOpen ? doorColor * new Color(.5f, .5f, .5f) : doorColor;
         }
 
         void HandleControls()
@@ -176,6 +177,12 @@ namespace HouseParty
             _ => ""
         };
 
+        static void FillPanel(Rect rect)
+        {
+            GUI.DrawTexture(rect, Texture2D.whiteTexture, ScaleMode.StretchToFill, false, 0,
+                Color.black, 0f, 0f);
+        }
+
         void OnGUI()
         {
             if (State == null) return;
@@ -186,10 +193,26 @@ namespace HouseParty
             float scale = Mathf.Min(Screen.width / 960f, Screen.height / 540f);
             GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1));
             float w = Screen.width / scale, h = Screen.height / scale;
+            float left = 0, width = w, bar = 42;
+            var cam = Camera.main;
+            if (Floor == 1 && livingRoom != null && cam != null)
+            {
+                var bounds = livingRoom.bounds;
+                Vector3 min = cam.WorldToScreenPoint(bounds.min);
+                Vector3 max = cam.WorldToScreenPoint(bounds.max);
+                left = Mathf.Max(0, min.x / scale);
+                width = Mathf.Min(w, max.x / scale) - left;
+                float margin = Mathf.Floor(Mathf.Min(min.y, Screen.height - max.y));
+                if (margin > 0) bar = margin / scale;
+            }
             void Panel(Rect rect, string text)
             {
-                GUI.Box(rect, GUIContent.none);
+                FillPanel(rect);
+                label.fontSize = 15;
+                while (label.fontSize > 9 && label.CalcHeight(new GUIContent(text), rect.width) > rect.height)
+                    label.fontSize--;
                 GUI.Label(rect, text, label);
+                label.fontSize = 15;
             }
             string actions = "";
             foreach (var npc in guests)
@@ -198,13 +221,16 @@ namespace HouseParty
                 if (lastLineAt == Now && Speaker == npc.identity) name = $"<color=#FFD987>{name}</color>";
                 actions += $"    {name} {npc.Floor}층 {npc.Action?.Title}";
             }
-            Panel(new Rect(0, 0, w, 53), $"<b>{State.Clock}</b>    {Loop}회차   {Floor}층     곡 {State.FastSongsLeft}/2    술병 {(State.BottleUsed ? 0 : 1)}    폰 {(State.PhoneUsed ? 0 : 1)}     H  기억 노트\n{actions}");
-            GUI.Box(new Rect(0, 52, w * (Now - Start) / (Midnight - Start), 4), GUIContent.none);
+            Panel(new Rect(left, 0, width, bar - 2), $"<b>{State.Clock}</b>    {Loop}회차   {Floor}층     곡 {State.FastSongsLeft}/2    술병 {(State.BottleUsed ? 0 : 1)}    폰 {(State.PhoneUsed ? 0 : 1)}     H  기억 노트\n{actions}");
+            FillPanel(new Rect(left, bar - 2, width, 2));
+            float progress = Mathf.Clamp01((Now - Start) / (float)(Midnight - Start));
+            GUI.DrawTexture(new Rect(left, bar - 2, width * progress, 2), Texture2D.whiteTexture,
+                ScaleMode.StretchToFill, false, 0, new Color32(255, 217, 135, 255), 0f, 0f);
             string bottom = selected == 0 ? "WASD / 방향키 이동" : $"Space   {Prompt}" + (nearby.Count > 1 ? "     Tab  다른 조작" : "");
             if (State.Listening) bottom += $"    ·    제스가 듣는 중  {State.ListenUntil - Now}분";
             if (Time.time < noticeUntil) bottom = notice;
             if (State.Ended) bottom = $"{State.Ending}   {LastDialogue}     Enter  새 회차";
-            Panel(new Rect(0, h - 38, w, 38), bottom);
+            Panel(new Rect(left, h - bar, width, bar), bottom);
             if (!notebook && !boardOpen && !State.Ended && Camera.main != null)
             {
                 for (int i = 0; i < nearby.Count; i++)
@@ -223,7 +249,9 @@ namespace HouseParty
 
         void DrawBoard(float w, float h)
         {
-            GUILayout.BeginArea(new Rect(w / 2 - 310, h / 2 - 70, 620, 140), GUI.skin.window);
+            var panel = new Rect(w / 2 - 310, h / 2 - 70, 620, 140);
+            FillPanel(panel);
+            GUILayout.BeginArea(panel, new GUIStyle { padding = GUI.skin.window.padding });
             GUILayout.Label("차례 칠판   ·   " + State.Schedule + "     두 자리를 선택하세요    Esc 닫기", label);
             GUILayout.BeginHorizontal();
             for (int i = 0; i < 6; i++)
@@ -255,7 +283,9 @@ namespace HouseParty
 
         void DrawNotebook(float w, float h)
         {
-            GUILayout.BeginArea(new Rect(w / 2 - 360, 66, 720, h - 115), GUI.skin.window);
+            var panel = new Rect(w / 2 - 360, 66, 720, h - 115);
+            FillPanel(panel);
+            GUILayout.BeginArea(panel, new GUIStyle { padding = GUI.skin.window.padding });
             GUILayout.Label($"기억 노트    발견 기록 {string.Join(", ", Discoveries)}", label);
             GUILayout.Label("단서  " + ClueText(), label);
             GUILayout.Label($"취기 {State.Drunkenness}  얼룩 {(State.Stained ? "있음" : "없음")}  후드티 {HoodieStatus}  바람 {State.ColdMinutes}분  담요 {(State.HasBlanket ? "있음" : "없음")}  ·  {State.Schedule}", label);
