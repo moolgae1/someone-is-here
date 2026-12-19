@@ -16,11 +16,16 @@ namespace HouseParty
         string notice;
         Vector2 scroll;
         [SerializeField] Font observationFont;
+        [Header("Prop Visuals")]
+        [SerializeField] Sprite neonOffSprite;
+        [SerializeField] Sprite neonOnSprite;
+        [SerializeField] Sprite neonSwitchOffSprite;
+        [SerializeField] Sprite neonSwitchOnSprite;
         GUIStyle label, button;
         AudioClip rattle;
         AudioSource sound;
         Transform wings;
-        SpriteRenderer fan, neon, speaker, door, livingRoom;
+        SpriteRenderer fan, neon, neonSwitch, speaker, door, livingRoom;
         Color neonColor, speakerColor, doorColor;
         readonly List<int> nearby = new();
         int Floor => ghost == null ? 1 : ghost.CurrentFloor;
@@ -45,9 +50,10 @@ namespace HouseParty
             sound = gameObject.AddComponent<AudioSource>();
             sound.playOnAwake = false;
             rattle = CreateRattle();
-            if (map.NeonSign.TryGetComponent(out neon)) neonColor = neon.color;
-            if (map.Speaker.TryGetComponent(out speaker)) speakerColor = speaker.color;
-            if (map.BackDoor.TryGetComponent(out door)) doorColor = door.color;
+            if (map.NeonSign != null && map.NeonSign.TryGetComponent(out neon)) neonColor = neon.color;
+            if (map.NeonSwitch != null) map.NeonSwitch.TryGetComponent(out neonSwitch);
+            if (map.Speaker != null && map.Speaker.TryGetComponent(out speaker)) speakerColor = speaker.color;
+            if (map.BackDoor != null && map.BackDoor.TryGetComponent(out door)) doorColor = door.color;
         }
 
         static AudioClip CreateRattle()
@@ -96,8 +102,23 @@ namespace HouseParty
             if (fan != null && fan.sprite != null) fan.flipX = State.Wind;
             if (wings != null && !Paused && !State.Ended)
                 wings.Rotate(0, 0, (State.Wind ? 600 : 180) * Time.deltaTime);
+            bool neonOn = State.NeonAt >= 0;
             if (neon != null)
-                neon.color = State.NeonAt < 0 ? neonColor * new Color(.6f, .6f, .6f) : neonColor;
+            {
+                if (neonOnSprite != null && neonOffSprite != null)
+                {
+                    neon.sprite = neonOn ? neonOnSprite : neonOffSprite;
+                    neon.color = neonColor;
+                }
+                else
+                {
+                    neon.color = neonOn ? neonColor : neonColor * new Color(.6f, .6f, .6f);
+                }
+            }
+            if (neonSwitch != null && neonSwitchOnSprite != null && neonSwitchOffSprite != null)
+            {
+                neonSwitch.sprite = neonOn ? neonSwitchOnSprite : neonSwitchOffSprite;
+            }
             if (speaker != null)
                 speaker.color = State.SpeakerOff ? speakerColor * new Color(.55f, .55f, .55f) : speakerColor;
             if (door != null)
