@@ -687,7 +687,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMove
   moveSpeed: 5
   moveDecelTime: 0.1
-  mapBoundsRenderer: {fileID: 152179367}
+  mapBoundsRenderer: {fileID: 1258536835}
   boundsPadding: {x: 0.5, y: 0.5}
 --- !u!114 &156014511
 MonoBehaviour:
@@ -707,12 +707,104 @@ MonoBehaviour:
   floor2Root: {fileID: 1149132440}
   stairs1F: {fileID: 1860989478}
   stairs2F: {fileID: 504472576}
-  bounds1F: {fileID: 152179367}
+  bounds1F: {fileID: 1258536835}
   bounds2F: {fileID: 180255067}
   interactKey: 1
   interactRadius: 2.2
   arrivalOffset: {x: 0, y: -1.6}
   switchCooldown: 0.25
+--- !u!1 &169821287
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 169821288}
+  - component: {fileID: 169821289}
+  m_Layer: 0
+  m_Name: neonswitch
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &169821288
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 169821287}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.106481485, y: 3.2592592, z: 0}
+  m_LocalScale: {x: 0.46296296, y: 0.46296296, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2128213581}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &169821289
+SpriteRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 169821287}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: -5
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: -2045753263576516459, guid: c1505ef99fa8a7c41a6442f7a28f55b0, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 0.46, y: 0.6}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!1 &180255065
 GameObject:
   m_ObjectHideFlags: 0
@@ -1683,8 +1775,8 @@ Transform:
   m_GameObject: {fileID: 675155658}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -8.606482, y: -1.6064814, z: 0}
-  m_LocalScale: {x: 0.46296299, y: 0.46296299, z: 1}
+  m_LocalPosition: {x: 8.560185, y: -0.6527778, z: 0}
+  m_LocalScale: {x: 0.46296296, y: 0.46296296, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2128213581}
@@ -2104,6 +2196,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HouseParty.PartySimulationManager
   observationFont: {fileID: 12800000, guid: 13021f6d58c6b9747900240a5af0bd04, type: 3}
+  neonOffSprite: {fileID: 21300000, guid: 3fa4507bbb899e5458d86bf7725efaff, type: 3}
+  neonOnSprite: {fileID: 21300000, guid: dc9c0ea383e99a34db5a2e28ea14f2b3, type: 3}
+  neonSwitchOffSprite: {fileID: -2045753263576516459, guid: c1505ef99fa8a7c41a6442f7a28f55b0, type: 3}
+  neonSwitchOnSprite: {fileID: 5467923175188880279, guid: c4a13f4436cd1b2468087f9754d9e58a, type: 3}
   guests:
   - {fileID: 493120021}
   - {fileID: 1988998843}
@@ -2119,9 +2215,9 @@ MonoBehaviour:
     Fan: {fileID: 1066497412}
     CoffeeTable: {fileID: 1981825589}
     Pizza: {fileID: 423709507}
-    NeonSign: {fileID: 1662106660}
+    NeonSign: {fileID: 1920529291}
     Speaker: {fileID: 1744159139}
-    NeonSwitch: {fileID: 757617883}
+    NeonSwitch: {fileID: 169821288}
     KitchenCounter: {fileID: 1478771155}
     PunchCounter: {fileID: 1542189439}
     Stairs_1F: {fileID: 1860989478}
@@ -2131,7 +2227,7 @@ MonoBehaviour:
     Chair_1: {fileID: 1469251503}
     Chair_2: {fileID: 2074236693}
     FrontDoor: {fileID: 675155659}
-    BackDoor: {fileID: 1674097450}
+    BackDoor: {fileID: 675155659}
     Stairs_2F: {fileID: 504472576}
     Closet_2F: {fileID: 1642533239}
     DividerWall_Top: {fileID: 1984735674}
@@ -4488,6 +4584,98 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1920529290
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1920529291}
+  - component: {fileID: 1920529292}
+  m_Layer: 0
+  m_Name: neon
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1920529291
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1920529290}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.8425927, y: 3.4629629, z: 0}
+  m_LocalScale: {x: 0.46296296, y: 0.46296296, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2128213581}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &1920529292
+SpriteRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1920529290}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: -5
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 5304152162228829391, guid: 3fa4507bbb899e5458d86bf7725efaff, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 3.45, y: 1.51}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 0
+  m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!1 &1929009390
 GameObject:
   m_ObjectHideFlags: 0
@@ -5093,6 +5281,8 @@ Transform:
   - {fileID: 881001446}
   - {fileID: 131828458}
   - {fileID: 1860989478}
+  - {fileID: 1920529291}
+  - {fileID: 169821288}
   m_Father: {fileID: 1762378778}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2142071339
