@@ -1,43 +1,34 @@
 fileFormatVersion: 2
-guid: 70bf1e9bf2b62ad4eb88b80f70357d75
+guid: 964f9fc82c0f8b24998db2579ad48d39
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -5912689451297993929
-    second: Ghost_Sheet_48x48_0
+      213: 8107976477792171545
+    second: KakaoTalk_261220_015621_21_0
   - first:
-      213: -3248256828656845633
-    second: Ghost_Sheet_48x48_1
+      213: -6357445947878136678
+    second: KakaoTalk_261220_015621_21_1
   - first:
-      213: 6786165894842945308
-    second: Ghost_Sheet_48x48_2
+      213: -5597268315274391022
+    second: KakaoTalk_261220_015621_21_2
   - first:
-      213: 2605420190653216031
-    second: Ghost_Sheet_48x48_3
+      213: 8070913637183321843
+    second: KakaoTalk_261220_015621_21_3
   - first:
-      213: 5384288166801586666
-    second: Ghost_Sheet_48x48_4
+      213: 6500546791503077837
+    second: KakaoTalk_261220_015621_21_4
   - first:
-      213: 3067854377947263795
-    second: Ghost_Sheet_48x48_5
+      213: 7058338149193935782
+    second: KakaoTalk_261220_015621_21_5
   - first:
-      213: 6823215732598721542
-    second: Ghost_Sheet_48x48_6
+      213: 6784402579124138263
+    second: KakaoTalk_261220_015621_21_6
   - first:
-      213: 1971362722453047098
-    second: Ghost_Sheet_48x48_7
+      213: -2421340495405652114
+    second: KakaoTalk_261220_015621_21_7
   - first:
-      213: -1864820442606290418
-    second: Ghost_Sheet_48x48_8
-  - first:
-      213: 1422355070330186196
-    second: Ghost_Sheet_48x48_9
-  - first:
-      213: 5139360721543842180
-    second: Ghost_Sheet_48x48_10
-  - first:
-      213: -3857683947341073043
-    second: Ghost_Sheet_48x48_11
+      213: -1440067563090585857
+    second: KakaoTalk_261220_015621_21_8
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -135,13 +126,145 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Ghost_Sheet_48x48_0
+      name: KakaoTalk_261220_015621_21_0
       rect:
         serializedVersion: 2
-        x: 7
+        x: 717
+        y: 857
+        width: 67
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 916760e06a1558070800000000000000
+      internalID: 8107976477792171545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KakaoTalk_261220_015621_21_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 716
+        width: 66
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a942af5f790d5c7a0800000000000000
+      internalID: -6357445947878136678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KakaoTalk_261220_015621_21_2
+      rect:
+        serializedVersion: 2
+        x: 763
+        y: 483
+        width: 67
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21255837f128252b0800000000000000
+      internalID: -5597268315274391022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KakaoTalk_261220_015621_21_3
+      rect:
+        serializedVersion: 2
+        x: 851
+        y: 441
+        width: 67
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f6fa250135a10070800000000000000
+      internalID: 8070913637183321843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KakaoTalk_261220_015621_21_4
+      rect:
+        serializedVersion: 2
+        x: 1365
+        y: 387
+        width: 67
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc1a8519dd4963a50800000000000000
+      internalID: 6500546791503077837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KakaoTalk_261220_015621_21_5
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 185
+        width: 67
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6abea47662144f160800000000000000
+      internalID: 7058338149193935782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KakaoTalk_261220_015621_21_6
+      rect:
+        serializedVersion: 2
+        x: 160
         y: 101
-        width: 31
-        height: 32
+        width: 67
+        height: 69
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -150,20 +273,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 73b0f245548e1fda0800000000000000
-      internalID: -5912689451297993929
+      spriteID: 71130fd433a072e50800000000000000
+      internalID: 6784402579124138263
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Ghost_Sheet_48x48_1
+      name: KakaoTalk_261220_015621_21_7
       rect:
         serializedVersion: 2
-        x: 55
-        y: 98
-        width: 31
-        height: 35
+        x: 2051
+        y: 65
+        width: 66
+        height: 68
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -172,20 +295,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: fbcfba4df9fdbe2d0800000000000000
-      internalID: -3248256828656845633
+      spriteID: e67e313f5aba56ed0800000000000000
+      internalID: -2421340495405652114
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Ghost_Sheet_48x48_2
+      name: KakaoTalk_261220_015621_21_8
       rect:
         serializedVersion: 2
-        x: 103
-        y: 101
-        width: 31
-        height: 32
+        x: 1983
+        y: 0
+        width: 67
+        height: 67
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -194,206 +317,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c1f0cfc3ded4d2e50800000000000000
-      internalID: 6786165894842945308
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Ghost_Sheet_48x48_3
-      rect:
-        serializedVersion: 2
-        x: 151
-        y: 104
-        width: 31
-        height: 29
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f15f38afbdf482420800000000000000
-      internalID: 2605420190653216031
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Ghost_Sheet_48x48_4
-      rect:
-        serializedVersion: 2
-        x: 7
-        y: 53
-        width: 31
-        height: 32
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ae93c8e7f85d8ba40800000000000000
-      internalID: 5384288166801586666
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Ghost_Sheet_48x48_5
-      rect:
-        serializedVersion: 2
-        x: 55
-        y: 50
-        width: 31
-        height: 35
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 3337c247d45339a20800000000000000
-      internalID: 3067854377947263795
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Ghost_Sheet_48x48_6
-      rect:
-        serializedVersion: 2
-        x: 103
-        y: 53
-        width: 31
-        height: 32
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 60c476fce8ee0be50800000000000000
-      internalID: 6823215732598721542
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Ghost_Sheet_48x48_7
-      rect:
-        serializedVersion: 2
-        x: 151
-        y: 56
-        width: 31
-        height: 29
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a37c24b83ffab5b10800000000000000
-      internalID: 1971362722453047098
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Ghost_Sheet_48x48_8
-      rect:
-        serializedVersion: 2
-        x: 7
-        y: 5
-        width: 31
-        height: 32
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e0ab09c00b3de16e0800000000000000
-      internalID: -1864820442606290418
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Ghost_Sheet_48x48_9
-      rect:
-        serializedVersion: 2
-        x: 55
-        y: 2
-        width: 31
-        height: 35
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 4d9a18786683db310800000000000000
-      internalID: 1422355070330186196
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Ghost_Sheet_48x48_10
-      rect:
-        serializedVersion: 2
-        x: 103
-        y: 5
-        width: 31
-        height: 32
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 4894734c85da25740800000000000000
-      internalID: 5139360721543842180
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Ghost_Sheet_48x48_11
-      rect:
-        serializedVersion: 2
-        x: 151
-        y: 8
-        width: 31
-        height: 29
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d65320783e0c67ac0800000000000000
-      internalID: -3857683947341073043
+      spriteID: ff65c616e2ad30ce0800000000000000
+      internalID: -1440067563090585857
       vertices: []
       indices: 
       edges: []
@@ -412,18 +337,15 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Ghost_Sheet_48x48_0: -5912689451297993929
-      Ghost_Sheet_48x48_1: -3248256828656845633
-      Ghost_Sheet_48x48_10: 5139360721543842180
-      Ghost_Sheet_48x48_11: -3857683947341073043
-      Ghost_Sheet_48x48_2: 6786165894842945308
-      Ghost_Sheet_48x48_3: 2605420190653216031
-      Ghost_Sheet_48x48_4: 5384288166801586666
-      Ghost_Sheet_48x48_5: 3067854377947263795
-      Ghost_Sheet_48x48_6: 6823215732598721542
-      Ghost_Sheet_48x48_7: 1971362722453047098
-      Ghost_Sheet_48x48_8: -1864820442606290418
-      Ghost_Sheet_48x48_9: 1422355070330186196
+      KakaoTalk_261220_015621_21_0: 8107976477792171545
+      KakaoTalk_261220_015621_21_1: -6357445947878136678
+      KakaoTalk_261220_015621_21_2: -5597268315274391022
+      KakaoTalk_261220_015621_21_3: 8070913637183321843
+      KakaoTalk_261220_015621_21_4: 6500546791503077837
+      KakaoTalk_261220_015621_21_5: 7058338149193935782
+      KakaoTalk_261220_015621_21_6: 6784402579124138263
+      KakaoTalk_261220_015621_21_7: -2421340495405652114
+      KakaoTalk_261220_015621_21_8: -1440067563090585857
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
