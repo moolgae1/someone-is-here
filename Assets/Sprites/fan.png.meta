@@ -4,7 +4,7 @@ TextureImporter:
   internalIDToNameTable:
   - first:
       213: 1710981365271166214
-    second: fan_0
+    second: fan
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -102,7 +102,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: fan_0
+      name: fan
       rect:
         serializedVersion: 2
         x: 0
@@ -137,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      fan_0: 1710981365271166214
+      fan: 1710981365271166214
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

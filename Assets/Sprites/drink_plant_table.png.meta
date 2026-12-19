@@ -4,7 +4,7 @@ TextureImporter:
   internalIDToNameTable:
   - first:
       213: 2432700805372511180
-    second: drink_plant_table_0
+    second: drink_plant_table
   - first:
       213: 788911073090192978
     second: drink_plant_table_1
@@ -207,7 +207,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: drink_plant_table_0
+      name: drink_plant_table
       rect:
         serializedVersion: 2
         x: 0
@@ -1012,7 +1012,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      drink_plant_table_0: 2432700805372511180
+      drink_plant_table: 2432700805372511180
       drink_plant_table_1: 788911073090192978
       drink_plant_table_10: 6222861717966719299
       drink_plant_table_11: -6101848339516257691

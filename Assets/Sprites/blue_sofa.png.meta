@@ -1,25 +1,37 @@
 fileFormatVersion: 2
-guid: 82fc690804cc7d041a7a51e0ca953915
+guid: 6451def57c667bf43a981d6795a521da
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2573264849587596255
-    second: KakaoTalk_261219_172716_81_0
+      213: -4384581302334594417
+    second: blue_sofa
   - first:
-      213: -6423056094693387829
-    second: KakaoTalk_261219_172716_81_1
+      213: -3613824934047861443
+    second: blue_sofa_1
   - first:
-      213: -5836671276847520966
-    second: KakaoTalk_261219_172716_81_2
+      213: 7757202813630808871
+    second: blue_sofa_2
   - first:
-      213: 7803216913128744862
-    second: KakaoTalk_261219_172716_81_3
+      213: -6292531758500476750
+    second: blue_sofa_3
   - first:
-      213: 7029550695210880214
-    second: KakaoTalk_261219_172716_81_4
+      213: -7103320030429918583
+    second: blue_sofa_4
   - first:
-      213: -2761956050681931315
-    second: KakaoTalk_261219_172716_81_5
+      213: 4349539773431823066
+    second: blue_sofa_5
+  - first:
+      213: 5559190195057969226
+    second: blue_sofa_6
+  - first:
+      213: -5760476295833271420
+    second: blue_sofa_7
+  - first:
+      213: 5106029558687634940
+    second: blue_sofa_8
+  - first:
+      213: 4608054103368755678
+    second: blue_sofa_9
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -117,122 +129,144 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: KakaoTalk_261219_172716_81_0
-      rect:
-        serializedVersion: 2
-        x: 6
-        y: 18
-        width: 246
-        height: 278
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 1241557c04de94cd0800000000000000
-      internalID: -2573264849587596255
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: KakaoTalk_261219_172716_81_1
-      rect:
-        serializedVersion: 2
-        x: 246
-        y: 256
-        width: 10
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: bc1946f3388bcd6a0800000000000000
-      internalID: -6423056094693387829
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: KakaoTalk_261219_172716_81_2
-      rect:
-        serializedVersion: 2
-        x: 269
-        y: 184
-        width: 9
-        height: 18
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a3327c0d56afffea0800000000000000
-      internalID: -5836671276847520966
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: KakaoTalk_261219_172716_81_3
-      rect:
-        serializedVersion: 2
-        x: 258
-        y: 112
-        width: 14
-        height: 34
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e97eb5470789a4c60800000000000000
-      internalID: 7803216913128744862
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: KakaoTalk_261219_172716_81_4
-      rect:
-        serializedVersion: 2
-        x: 9
-        y: 95
-        width: 10
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 6dc05a6fc1bfd8160800000000000000
-      internalID: 7029550695210880214
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: KakaoTalk_261219_172716_81_5
+      name: blue_sofa
       rect:
         serializedVersion: 2
         x: 11
-        y: 86
-        width: 6
+        y: 7
+        width: 767
+        height: 384
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f82e6893986d623c0800000000000000
+      internalID: -4384581302334594417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blue_sofa_1
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 9
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d35b0ad8e5d19ddc0800000000000000
+      internalID: -3613824934047861443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blue_sofa_2
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 14
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 723002d0cde17ab60800000000000000
+      internalID: 7757202813630808871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blue_sofa_3
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 6
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b807b474bf6ca8a0800000000000000
+      internalID: -6292531758500476750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blue_sofa_4
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 5
+        width: 17
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98ace4c3110fb6d90800000000000000
+      internalID: -7103320030429918583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blue_sofa_5
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 9
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ada36db016bac5c30800000000000000
+      internalID: 4349539773431823066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blue_sofa_6
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 7
+        width: 12
         height: 7
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -242,8 +276,74 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: dc9dcd9fa9f8ba9d0800000000000000
-      internalID: -2761956050681931315
+      spriteID: a48c34f4706362d40800000000000000
+      internalID: 5559190195057969226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blue_sofa_7
+      rect:
+        serializedVersion: 2
+        x: 467
+        y: 7
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 483ccc9445dae00b0800000000000000
+      internalID: -5760476295833271420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blue_sofa_8
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 8
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf5983aa4d24cd640800000000000000
+      internalID: 5106029558687634940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blue_sofa_9
+      rect:
+        serializedVersion: 2
+        x: 561
+        y: 14
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed96311eac813ff30800000000000000
+      internalID: 4608054103368755678
       vertices: []
       indices: 
       edges: []
@@ -262,12 +362,16 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      KakaoTalk_261219_172716_81_0: -2573264849587596255
-      KakaoTalk_261219_172716_81_1: -6423056094693387829
-      KakaoTalk_261219_172716_81_2: -5836671276847520966
-      KakaoTalk_261219_172716_81_3: 7803216913128744862
-      KakaoTalk_261219_172716_81_4: 7029550695210880214
-      KakaoTalk_261219_172716_81_5: -2761956050681931315
+      blue_sofa: -4384581302334594417
+      blue_sofa_1: -3613824934047861443
+      blue_sofa_2: 7757202813630808871
+      blue_sofa_3: -6292531758500476750
+      blue_sofa_4: -7103320030429918583
+      blue_sofa_5: 4349539773431823066
+      blue_sofa_6: 5559190195057969226
+      blue_sofa_7: -5760476295833271420
+      blue_sofa_8: 5106029558687634940
+      blue_sofa_9: 4608054103368755678
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

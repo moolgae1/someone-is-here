@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 18c0edf7b57ee374b9c2330a426e7f11
+guid: 0d737f1d4a59a9a418f86e6c9e14d79d
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -9029214898229511527
-    second: KakaoTalk_261219_172716_91_0
+      213: 4208970700530456205
+    second: retro_fridge
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: KakaoTalk_261219_172716_91_0
+      name: retro_fridge
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 280
-        height: 446
+        x: 9
+        y: 11
+        width: 262
+        height: 431
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 99a7d5e83e8c1b280800000000000000
-      internalID: -9029214898229511527
+      spriteID: d8615235d84496a30800000000000000
+      internalID: 4208970700530456205
       vertices: []
       indices: 
       edges: []
@@ -137,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      KakaoTalk_261219_172716_91_0: -9029214898229511527
+      retro_fridge: 4208970700530456205
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 319b46c606ef42e4d95924ff40809fc9
+guid: 2dfa921ff48149b43a315a4da7aab30f
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -7356188636165162345
-    second: KakaoTalk_261219_172715_11_0
+      213: -4342630041187377634
+    second: ping_pong_table
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: KakaoTalk_261219_172715_11_0
+      name: ping_pong_table
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 3840
-        height: 1822
+        x: 29
+        y: 29
+        width: 920
+        height: 406
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 79a3c90096199e990800000000000000
-      internalID: -7356188636165162345
+      spriteID: e1e161c5cf0ebb3c0800000000000000
+      internalID: -4342630041187377634
       vertices: []
       indices: 
       edges: []
@@ -137,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      KakaoTalk_261219_172715_11_0: -7356188636165162345
+      ping_pong_table: -4342630041187377634
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
