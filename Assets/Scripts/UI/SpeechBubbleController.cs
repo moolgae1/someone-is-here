@@ -19,6 +19,7 @@ namespace HouseParty.UI
         [SerializeField] float floor2ThresholdX = 12.5f;
 
         [Header("Timing")]
+        [SerializeField] bool singleBubbleMode = true;
         [SerializeField] float baseDisplaySeconds = 2.6f;
         [SerializeField] float secondsPerChar = 0.045f;
         [SerializeField] float maxDisplaySeconds = 4.2f;
@@ -71,6 +72,9 @@ namespace HouseParty.UI
                 : (npc.name, new Color(0.106f, 0.090f, 0.165f, 1f));
 
             float duration = Mathf.Clamp(baseDisplaySeconds + line.Length * secondsPerChar, baseDisplaySeconds, maxDisplaySeconds);
+            if (singleBubbleMode) HideAll();
+            if (simulationManager != null && simulationManager.State != null)
+                lastSimTick = simulationManager.State.Now;
             speakers[npc.identity] = npc;
             view.Show(style.label, style.color, line, duration);
             UpdateBubblePlacement(npc, view, GetCameraFloor());

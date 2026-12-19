@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -31,7 +31,8 @@ namespace HouseParty
             foreach (var item in new[] { Sofa, CoffeeTable, Fan, Speaker, KitchenCounter, PunchCounter,
                          BeerPongTable, Chair_1, Chair_2, Chalkboard })
             {
-                var bounds = item.GetComponent<SpriteRenderer>().bounds;
+                if (!item || !item.TryGetComponent<SpriteRenderer>(out var sprite) || !sprite.sprite) continue;
+                var bounds = sprite.bounds;
                 var rect = Rect.MinMaxRect(bounds.min.x - .30f, bounds.min.y - .23f,
                     bounds.max.x + .30f, bounds.max.y + .23f);
                 obstacles.Add(rect);
@@ -43,14 +44,6 @@ namespace HouseParty
             corners.RemoveAll(p => obstacles.Exists(r => r.Contains(p)));
         }
 
-        public bool OnGround(Vector2 point)
-        {
-            Vector2 local = point - (Vector2)Floor1.position;
-            return Mathf.Abs(local.x) <= 8.4f && local.y >= -4.4f && local.y <= 2.4f &&
-                   !obstacles.Exists(r => r.Contains(point));
-        }
-
-        public bool NearStairs(PartyNpc npc) => npc.Floor == 1 && (npc.Position - Landing1).sqrMagnitude < 5f;
         public bool Outside(PartyNpc npc) => npc.Floor == 1 && npc.Position.x > BackDoor.position.x;
         bool Occupied(Vector2 point, PartyNpc actor)
         {
@@ -58,12 +51,6 @@ namespace HouseParty
                 if (npc != actor && ((npc.Target - point).sqrMagnitude < .49f ||
                                      (!npc.Moving && (npc.Position - point).sqrMagnitude < .49f))) return true;
             return false;
-        }
-
-        public Transform FreeChair(PartyNpc actor)
-        {
-            if (!Occupied(At(Chair_1), actor)) return Chair_1;
-            return Occupied(At(Chair_2), actor) ? null : Chair_2;
         }
 
         Vector2 Slot(PartyNpc actor, Vector2 center)
@@ -76,50 +63,42 @@ namespace HouseParty
             return center;
         }
 
-        Vector2 Crowd(PartyNpc actor)
+        Vector2 NearestSeat(PartyNpc npc)
         {
-            // Assign each guest to their nearest zone. Array order resolves equal counts.
-            Vector2[] zones = { At(Sofa, 0, -1.1f), At(NeonSign, 0, -2.5f), At(KitchenCounter, 0, -1.25f),
-                At(BeerPongTable, 0, -1.45f), At(Stairs_1F, -1.65f, -1.8f),
-                At(PunchCounter, 0, -1.2f), At(Chair_1, .6f, 1.1f) };
-            int[] counts = new int[zones.Length];
-            foreach (var npc in guests)
+            var best = Slot(npc, At(Sofa, -.25f, -1.10f));
+            foreach (var chair in new[] { Chair_1, Chair_2 })
             {
-                if (npc == actor || npc.Floor != 1 || Outside(npc)) continue;
-                int nearest = 0;
-                for (int i = 1; i < zones.Length; i++)
-                    if ((npc.Position - zones[i]).sqrMagnitude < (npc.Position - zones[nearest]).sqrMagnitude)
-                        nearest = i;
-                counts[nearest]++;
+                var seat = At(chair);
+                if (!Occupied(seat, npc) && (seat - npc.Position).sqrMagnitude < (best - npc.Position).sqrMagnitude)
+                    best = seat;
             }
-            int winner = 0;
-            for (int i = 1; i < zones.Length; i++)
-                if (counts[i] > counts[winner]) winner = i;
-            return Slot(actor, zones[winner]);
+            return best;
         }
 
         Vector2 Resolve(PartyNpc npc, Place place) => place switch
         {
-            Place.Entrance => At(FrontDoor, .75f),
-            Place.Kitchen => Slot(npc, At(KitchenCounter, 0, -1.25f)),
-            Place.Pong => Slot(npc, At(BeerPongTable, npc.identity == Guest.Max ? 2.6f : -2.6f, 0)),
-            Place.Spectator => Slot(npc, At(BeerPongTable, 2.6f, -.82f)),
-            Place.Neon => Slot(npc, At(NeonSign, 0, -2.48f)),
-            Place.HoodieThenNeon => Slot(npc, At(Hoodie, 0, -1.2f)),
-            Place.Sofa => Slot(npc, At(Sofa, -.25f, -1.10f)),
-            Place.Stairs => At(Stairs_1F, -.47f, -1.68f),
+            Place.Hall => At(BeerPongTable, 0, -1.75f),
+            Place.Kitchen => At(KitchenCounter, 0, -1.25f),
+            Place.Pong => Slot(npc, At(BeerPongTable, npc.identity == Guest.Max ? 2.6f : -2.6f,
+                npc.identity is Guest.Noah or Guest.Dylan ? .75f : -.25f)),
+            Place.TableSide => At(BeerPongTable, 2.65f, -.15f),
+            Place.Neon => At(NeonSign, npc.identity switch { Guest.Jamie => -.9f, Guest.Max => .9f, _ => 0 }, -2.65f),
+            Place.Hoodie => At(Hoodie, 0, -.94f),
+            Place.Sofa => At(Sofa, -.25f, -.70f),
+            Place.Stairs => Landing1,
+            Place.Waiting => At(Stairs_1F, -1.32f, -1.65f),
             Place.Guard => At(Stairs_1F, .47f, -1.68f),
+            Place.PhotoEdge => At(Stairs_1F, -.45f, -1.85f),
+            Place.Rest => NearestSeat(npc),
+            Place.Bedroom => At(Bed_2F, 1.95f, -.6f),
             Place.Closet => At(Closet_2F, npc.identity == Guest.Dylan ? .44f : -.44f, -1.85f),
-            Place.Crowd => Crowd(npc),
-            Place.Chair => At(FreeChair(npc)),
-            Place.Phone => Slot(npc, At(Phone, -.1f, -.9f)),
+            Place.Hallway => At(Stairs_2F, -1.45f, -3.45f),
+            Place.Phone => At(Phone, -.28f, -.85f),
             Place.Outside => At(BackDoor, .78f),
-            Place.Patrol => At(Stairs_1F, -1.4f, -1.8f),
-            Place.DJ => Slot(npc, At(Speaker, 0, -1.38f)),
-            Place.Switch => Slot(npc, At(NeonSwitch, 0, -.78f)),
-            Place.Pizza => Slot(npc, At(Pizza, 0, -1.05f)),
-            Place.Ball => At(PingPongBall),
-            Place.Board => At(Chalkboard, 0, .95f),
+            Place.Door => At(BackDoor, -.6f),
+            Place.DJ => At(Speaker, 0, -1.38f),
+            Place.Switch => At(NeonSwitch, 0, -.78f),
+            Place.Board => At(Chalkboard, 0, 1.1f),
             _ => npc.Position
         };
 
@@ -128,23 +107,26 @@ namespace HouseParty
             if (place == Place.Here) return;
             var goal = Resolve(npc, place);
             if (goal == npc.Position) return;
-            if (place == Place.Closet)
+            var turn = At(Stairs_2F, -1, -3.45f);
+            if (place is Place.Closet or Place.Bedroom or Place.Hallway)
             {
                 if (npc.Floor == 1)
                 {
                     GroundRoute(npc, npc.Position, Landing1);
                     npc.Waypoint(Landing2, 2);
-                    npc.Waypoint(At(Stairs_2F, -1, -3.45f), 2);
-                    npc.Waypoint(Passage, 2);
+                    npc.Waypoint(turn, 2);
+                    if (place != Place.Hallway) npc.Waypoint(Passage, 2);
                 }
+                else if (place == Place.Hallway && npc.Position.x < Passage.x)
+                    npc.Waypoint(Passage, 2);
                 npc.Waypoint(goal, 2);
                 return;
             }
             Vector2 start = npc.Position;
             if (npc.Floor == 2)
             {
-                npc.Waypoint(Passage, 2);
-                npc.Waypoint(At(Stairs_2F, -1, -3.45f), 2);
+                if (start.x < Passage.x) npc.Waypoint(Passage, 2);
+                npc.Waypoint(turn, 2);
                 npc.Waypoint(Landing2, 2);
                 npc.Waypoint(Landing1, 1);
                 start = Landing1;

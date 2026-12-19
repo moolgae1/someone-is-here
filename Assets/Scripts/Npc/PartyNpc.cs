@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace HouseParty
@@ -12,63 +12,85 @@ namespace HouseParty
         public string ActionId => actionId;
         public string RootId => Action?.Parent ?? ActionId;
         public int Floor => floor;
-        public bool Moving => path.Count != 0;
+        public bool Moving => segment < path.Count;
         public Vector2 Target { get; private set; }
         public Vector2 Position => transform.position;
         public int Until { get; internal set; }
         public string LastLine { get; internal set; }
         internal PartyAction Action { get; private set; }
-        internal bool Returning, ViaSofa;
-        internal bool Performing => Action != null && !Moving && Until > 0;
-
-        readonly Queue<(Vector2 point, int floor)> path = new();
+        internal bool Free => Action == null || Action.Idle;
+        internal bool InPong => RootId is "M01" or "J20" or "D20" or "N20" or "S40";
+        internal bool NeedsSeat;
+        readonly List<(Vector2 point, int floor, float distance)> path = new();
+        int segment;
+        float length;
+        double startTime, endTime;
 
         internal void ResetActor()
         {
-            path.Clear();
             floor = 1;
-            Target = Position;
             LastLine = null;
             ClearAction();
         }
 
         internal void ClearAction()
         {
+            StopWalking();
             Action = null;
             actionId = actionName = "";
             Until = 0;
-            Returning = ViaSofa = false;
+            NeedsSeat = false;
         }
 
         internal void Select(PartyAction row)
         {
+            ClearAction();
             Action = row;
             actionId = row.Id;
             actionName = row.Title;
-            Until = 0;
+        }
+
+        internal void StopWalking()
+        {
+            path.Clear();
+            segment = 0;
+            Target = Position;
+            length = 0;
         }
 
         internal void Waypoint(Vector2 point, int level)
         {
-            if (path.Count == 0 && level == floor && (point - Position).sqrMagnitude < 0.000001f) return;
-            path.Enqueue((point, level));
+            if (path.Count == 0) path.Add((Position, floor, 0));
+            var last = path[^1];
+            // A stair portal changes floor without walking across the gap between backgrounds.
+            if (last.floor == level) length += Vector2.Distance(last.point, point);
+            path.Add((point, level, length));
             Target = point;
         }
 
-        internal void Walk(float distance)
+        internal void Travel(double start, double end)
         {
-            while (path.Count > 0)
+            startTime = start;
+            endTime = end;
+            segment = 1;
+            Walk(start);
+        }
+
+        internal void Walk(double time)
+        {
+            if (!Moving) return;
+            float distance = time >= endTime ? length : length * (float)((time - startTime) / (endTime - startTime));
+            while (segment < path.Count && path[segment].distance <= distance) segment++;
+            var previous = path[segment - 1];
+            Vector2 point = previous.point;
+            if (Moving)
             {
-                var step = path.Peek();
-                // Only a paired stair waypoint can change the floor. No walk across the map gap.
-                Vector2 old = Position;
-                Vector2 next = step.floor == floor ? Vector2.MoveTowards(old, step.point, distance) : step.point;
-                if (step.floor == floor) distance = Mathf.Max(0, distance - Vector2.Distance(old, next));
-                floor = step.floor;
-                transform.position = new Vector3(next.x, next.y, transform.position.z);
-                if (next != step.point) break;
-                path.Dequeue();
+                var next = path[segment];
+                point = Vector2.Lerp(previous.point, next.point,
+                    (distance - previous.distance) / (next.distance - previous.distance));
             }
+            floor = previous.floor;
+            transform.position = new Vector3(point.x, point.y, transform.position.z);
         }
     }
 }

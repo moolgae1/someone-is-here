@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: dea168ac91820f3479692dfcd71f1e61
+guid: 6cfbb30745b9ee140864bc11711fc87d
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6795464670352460960
-    second: fan_stopped
+      213: 1241325496183221755
+    second: fan_wings_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: fan_stopped
+      name: fan_wings_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 5
-        width: 250
-        height: 285
+        x: 5
+        y: 0
+        width: 156
+        height: 150
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 0ac43102d175e4e50800000000000000
-      internalID: 6795464670352460960
+      spriteID: bfde2a246f21a3110800000000000000
+      internalID: 1241325496183221755
       vertices: []
       indices: 
       edges: []
@@ -137,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      fan_stopped: 6795464670352460960
+      fan_wings_0: 1241325496183221755
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
