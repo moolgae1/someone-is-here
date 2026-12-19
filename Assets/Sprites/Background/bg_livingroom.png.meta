@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 2dfa921ff48149b43a315a4da7aab30f
+guid: b02f3f872c54aa9459e1a14ba71bd7c2
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -4342630041187377634
-    second: ping_pong_table
+      213: -1382281359626060756
+    second: bg_livingroom_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -34,7 +34,7 @@ TextureImporter:
   cubemapConvolution: 0
   seamlessCubemap: 0
   textureFormat: 1
-  maxTextureSize: 2048
+  maxTextureSize: 4096
   textureSettings:
     serializedVersion: 2
     filterMode: 1
@@ -74,7 +74,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 1
@@ -87,7 +87,7 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 1
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: ping_pong_table
+      name: bg_livingroom_0
       rect:
         serializedVersion: 2
-        x: 29
-        y: 29
-        width: 920
-        height: 406
+        x: 0
+        y: 0
+        width: 3840
+        height: 1820
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e1e161c5cf0ebb3c0800000000000000
-      internalID: -4342630041187377634
+      spriteID: c2c38d35d6621dce0800000000000000
+      internalID: -1382281359626060756
       vertices: []
       indices: 
       edges: []
@@ -137,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      ping_pong_table: -4342630041187377634
+      bg_livingroom_0: -1382281359626060756
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

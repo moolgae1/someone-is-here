@@ -1,12 +1,15 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using HouseParty;
 
 public class PlayerMove : MonoBehaviour
 {
-    private enum Facing { Front = 0, Back = 1, Left = 2, Right = 3 }
-    private static readonly int DirectionId = Animator.StringToHash("Direction");
-    private Animator animator;
     private InputAction moveAction;
+    private PartySprite visuals;
+    private PartySimulationManager party;
+
+    [Tooltip("유령의 앞·왼쪽·뒤 방향 이미지를 각각 01~04 순서로 연결합니다. 오른쪽은 왼쪽을 반전합니다.")]
+    [SerializeField] internal Sprite[] ghostFrames;
 
     // movement
     [Header("Movement")]
@@ -25,9 +28,12 @@ public class PlayerMove : MonoBehaviour
 
     private void Awake()
     {
-        animator = GetComponent<Animator>();
+        party = FindAnyObjectByType<PartySimulationManager>();
+        visuals = gameObject.AddComponent<PartySprite>();
         moveAction = InputSystem.actions?.FindAction("Player/Move");
     }
+
+    public void Interact(int objectId, Vector2 target) => visuals?.Interact(objectId, target);
 
     private void OnEnable()
     {
@@ -36,18 +42,16 @@ public class PlayerMove : MonoBehaviour
 
     private void Update()
     {
-        if (moveAction == null || !canMove) return;
+        if (moveAction == null || !canMove || (party && !party.CanUseWorld))
+        {
+            velocity = Vector2.zero;
+            return;
+        }
 
         Vector2 moveInput = moveAction.ReadValue<Vector2>();
         if (moveInput.sqrMagnitude > 0f)
         {
-            if (animator != null && animator.runtimeAnimatorController != null)
-            {
-                Facing facing = Mathf.Abs(moveInput.x) >= Mathf.Abs(moveInput.y)
-                    ? (moveInput.x < 0 ? Facing.Left : Facing.Right)
-                    : (moveInput.y < 0 ? Facing.Front : Facing.Back);
-                animator.SetInteger(DirectionId, (int)facing);
-            }
+            visuals.FaceMovement(moveInput);
             velocity = Vector2.ClampMagnitude(moveInput, 1f) * moveSpeed;
         }
         else if (moveDecelTime > 0f)
@@ -72,6 +76,8 @@ public class PlayerMove : MonoBehaviour
         Bounds bounds = mapBoundsRenderer.bounds;
         Vector2 min = (Vector2)bounds.min + boundsPadding;
         Vector2 max = (Vector2)bounds.max - boundsPadding;
+        // The ghost grows upward from its feet. Keep its head clear of the top HUD.
+        max.y -= 1.28f;
 
         if (min.x <= max.x)
         {
@@ -97,10 +103,11 @@ public class PlayerMove : MonoBehaviour
         mapBoundsRenderer = boundsRenderer;
     }
 
-    public void TeleportTo(Vector2 targetPos)
+    public void TeleportTo(Vector2 targetPos, bool viaStairs = true)
     {
         velocity = Vector2.zero;
         Vector2 clamped = ClampToBounds(targetPos);
         transform.position = new Vector3(clamped.x, clamped.y, transform.position.z);
+        if (viaStairs) Interact(13, clamped + Vector2.up);
     }
 }

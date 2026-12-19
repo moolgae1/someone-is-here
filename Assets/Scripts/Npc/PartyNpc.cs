@@ -13,18 +13,23 @@ namespace HouseParty
         public string RootId => Action?.Parent ?? ActionId;
         public int Floor => floor;
         public bool Moving => segment < path.Count;
+        internal float TravelProgress { get; private set; }
+        internal float RemainingDistance => length * (1f - TravelProgress);
+        internal double UnitsPerMinute => Moving && endTime > startTime ? length / (endTime - startTime) : 0;
         public Vector2 Target { get; private set; }
         public Vector2 Position => transform.position;
         public int Until { get; internal set; }
         public string LastLine { get; internal set; }
         internal PartyAction Action { get; private set; }
         internal bool Free => Action == null || Action.Idle;
-        internal bool InPong => RootId is "M01" or "J20" or "D20" or "N20" or "S40";
+        internal bool InPong => RootId == PartyActions.Data.Actors[(int)identity].MatchAction;
         internal bool NeedsSeat;
         readonly List<(Vector2 point, int floor, float distance)> path = new();
         int segment;
         float length;
         double startTime, endTime;
+
+        void Start() => gameObject.AddComponent<PartySprite>();
 
         internal void ResetActor()
         {
@@ -56,6 +61,7 @@ namespace HouseParty
             segment = 0;
             Target = Position;
             length = 0;
+            TravelProgress = 0;
         }
 
         internal void Waypoint(Vector2 point, int level)
@@ -79,7 +85,8 @@ namespace HouseParty
         internal void Walk(double time)
         {
             if (!Moving) return;
-            float distance = time >= endTime ? length : length * (float)((time - startTime) / (endTime - startTime));
+            TravelProgress = time >= endTime ? 1f : (float)((time - startTime) / (endTime - startTime));
+            float distance = length * TravelProgress;
             while (segment < path.Count && path[segment].distance <= distance) segment++;
             var previous = path[segment - 1];
             Vector2 point = previous.point;
