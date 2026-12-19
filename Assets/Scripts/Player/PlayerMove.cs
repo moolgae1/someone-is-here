@@ -3,6 +3,9 @@ using UnityEngine.InputSystem;
 
 public class PlayerMove : MonoBehaviour
 {
+    private enum Facing { Front = 0, Back = 1, Left = 2, Right = 3 }
+    private static readonly int DirectionId = Animator.StringToHash("Direction");
+    private Animator animator;
     private InputAction moveAction;
 
     // movement
@@ -22,6 +25,7 @@ public class PlayerMove : MonoBehaviour
 
     private void Awake()
     {
+        animator = GetComponent<Animator>();
         moveAction = InputSystem.actions?.FindAction("Player/Move");
     }
 
@@ -37,6 +41,13 @@ public class PlayerMove : MonoBehaviour
         Vector2 moveInput = moveAction.ReadValue<Vector2>();
         if (moveInput.sqrMagnitude > 0f)
         {
+            if (animator != null && animator.runtimeAnimatorController != null)
+            {
+                Facing facing = Mathf.Abs(moveInput.x) >= Mathf.Abs(moveInput.y)
+                    ? (moveInput.x < 0 ? Facing.Left : Facing.Right)
+                    : (moveInput.y < 0 ? Facing.Front : Facing.Back);
+                animator.SetInteger(DirectionId, (int)facing);
+            }
             velocity = Vector2.ClampMagnitude(moveInput, 1f) * moveSpeed;
         }
         else if (moveDecelTime > 0f)
