@@ -1,0 +1,1055 @@
+fileFormatVersion: 2
+guid: 6d0f99b1263974644ad8ccfa880d920d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2432700805372511180
+    second: drink_plant_table_0
+  - first:
+      213: 788911073090192978
+    second: drink_plant_table_1
+  - first:
+      213: -1382682367778577786
+    second: drink_plant_table_2
+  - first:
+      213: 599106012185600607
+    second: drink_plant_table_3
+  - first:
+      213: -5229051762184028129
+    second: drink_plant_table_4
+  - first:
+      213: -5181861230780074733
+    second: drink_plant_table_5
+  - first:
+      213: -8521777214949985058
+    second: drink_plant_table_6
+  - first:
+      213: 13197552930452946
+    second: drink_plant_table_7
+  - first:
+      213: -7248999022758782937
+    second: drink_plant_table_8
+  - first:
+      213: 1828137856085649692
+    second: drink_plant_table_9
+  - first:
+      213: 6222861717966719299
+    second: drink_plant_table_10
+  - first:
+      213: -6101848339516257691
+    second: drink_plant_table_11
+  - first:
+      213: -4400152560963182517
+    second: drink_plant_table_12
+  - first:
+      213: 3284345051868958583
+    second: drink_plant_table_13
+  - first:
+      213: -5273604174947587073
+    second: drink_plant_table_14
+  - first:
+      213: 5513345855214116250
+    second: drink_plant_table_15
+  - first:
+      213: -7620935512448950874
+    second: drink_plant_table_16
+  - first:
+      213: 6556020244239929239
+    second: drink_plant_table_17
+  - first:
+      213: 8450602322941793486
+    second: drink_plant_table_18
+  - first:
+      213: -6146321898968663725
+    second: drink_plant_table_19
+  - first:
+      213: 1590201367796886446
+    second: drink_plant_table_20
+  - first:
+      213: -6865165379261283904
+    second: drink_plant_table_21
+  - first:
+      213: -5129328029949803734
+    second: drink_plant_table_22
+  - first:
+      213: -1894261148592765369
+    second: drink_plant_table_23
+  - first:
+      213: -6536359532087723126
+    second: drink_plant_table_24
+  - first:
+      213: -1980373566954824077
+    second: drink_plant_table_25
+  - first:
+      213: -5333895041443049189
+    second: drink_plant_table_26
+  - first:
+      213: -4510117537258751497
+    second: drink_plant_table_27
+  - first:
+      213: 467845460492958035
+    second: drink_plant_table_28
+  - first:
+      213: 8436030818297294319
+    second: drink_plant_table_29
+  - first:
+      213: -5469253874059350958
+    second: drink_plant_table_30
+  - first:
+      213: 1299608087235366352
+    second: drink_plant_table_31
+  - first:
+      213: -5360515688047849710
+    second: drink_plant_table_32
+  - first:
+      213: 2768753222864736414
+    second: drink_plant_table_33
+  - first:
+      213: 2174091190401867858
+    second: drink_plant_table_34
+  - first:
+      213: 7539502306371531205
+    second: drink_plant_table_35
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: drink_plant_table_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 595
+        height: 412
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc309055e70b2c120800000000000000
+      internalID: 2432700805372511180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drink_plant_table_1
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 385
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 256c9eee076c2fa00800000000000000
+      internalID: 788911073090192978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drink_plant_table_2
+      rect:
+        serializedVersion: 2
+        x: 539
+        y: 353
+        width: 63
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 682ac5756b9bfcce0800000000000000
+      internalID: -1382682367778577786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drink_plant_table_3
+      rect:
+        serializedVersion: 2
+        x: 582
+        y: 387
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f52af1f6eb3705800800000000000000
+      internalID: 599106012185600607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drink_plant_table_4
+      rect:
+        serializedVersion: 2
+        x: 598
+        y: 322
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1004e2802dae67b0800000000000000
+      internalID: -5229051762184028129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drink_plant_table_5
+      rect:
+        serializedVersion: 2
+        x: 601
+        y: 299
+        width: 24
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3153cff4aa45618b0800000000000000
+      internalID: -5181861230780074733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drink_plant_table_6
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 263
+        width: 16
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed473e7f5c09cb980800000000000000
+      internalID: -8521777214949985058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drink_plant_table_7
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 275
+        width: 36
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d5f25eba13ee2000800000000000000
+      internalID: 13197552930452946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drink_plant_table_8
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 241
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7281f4fabc1666b90800000000000000
+      internalID: -7248999022758782937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drink_plant_table_9
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 247
+        width: 34
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c19ed68b1b9de5910800000000000000
+      internalID: 1828137856085649692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drink_plant_table_10
+      rect:
+        serializedVersion: 2
+        x: 607
+        y: 235
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34988c923cb0c5650800000000000000
+      internalID: 6222861717966719299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drink_plant_table_11
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 223
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56a83d1a341e15ba0800000000000000
+      internalID: -6101848339516257691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drink_plant_table_12
+      rect:
+        serializedVersion: 2
+        x: 604
+        y: 229
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b40a34e0f848fe2c0800000000000000
+      internalID: -4400152560963182517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drink_plant_table_13
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 211
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77f06786c66549d20800000000000000
+      internalID: 3284345051868958583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drink_plant_table_14
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 212
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffb6b3291f460d6b0800000000000000
+      internalID: -5273604174947587073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drink_plant_table_15
+      rect:
+        serializedVersion: 2
+        x: 607
+        y: 210
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9dd8e728d6538c40800000000000000
+      internalID: 5513345855214116250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drink_plant_table_16
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 207
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ad1254678ffc3690800000000000000
+      internalID: -7620935512448950874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drink_plant_table_17
+      rect:
+        serializedVersion: 2
+        x: 604
+        y: 193
+        width: 20
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79fc0364da9abfa50800000000000000
+      internalID: 6556020244239929239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drink_plant_table_18
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 174
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec4590d1a02964570800000000000000
+      internalID: 8450602322941793486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drink_plant_table_19
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 167
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 359b4c82cc0e3baa0800000000000000
+      internalID: -6146321898968663725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drink_plant_table_20
+      rect:
+        serializedVersion: 2
+        x: 603
+        y: 163
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eabafd008b7811610800000000000000
+      internalID: 1590201367796886446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drink_plant_table_21
+      rect:
+        serializedVersion: 2
+        x: 601
+        y: 152
+        width: 13
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c142d4f5780ab0a0800000000000000
+      internalID: -6865165379261283904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drink_plant_table_22
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 109
+        width: 13
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2343664557f0d8b0800000000000000
+      internalID: -5129328029949803734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drink_plant_table_23
+      rect:
+        serializedVersion: 2
+        x: 583
+        y: 126
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7460e46858b36b5e0800000000000000
+      internalID: -1894261148592765369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drink_plant_table_24
+      rect:
+        serializedVersion: 2
+        x: 586
+        y: 117
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8b3cadf2af2a45a0800000000000000
+      internalID: -6536359532087723126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drink_plant_table_25
+      rect:
+        serializedVersion: 2
+        x: 597
+        y: 119
+        width: 16
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37e951bbbbc4484e0800000000000000
+      internalID: -1980373566954824077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drink_plant_table_26
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 55
+        width: 23
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b11d19158b23af5b0800000000000000
+      internalID: -5333895041443049189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drink_plant_table_27
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 94
+        width: 8
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f9be68def7d861c0800000000000000
+      internalID: -4510117537258751497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drink_plant_table_28
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 60
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3593672b7fe1e7600800000000000000
+      internalID: 467845460492958035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drink_plant_table_29
+      rect:
+        serializedVersion: 2
+        x: 181
+        y: 2
+        width: 40
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fedabde455dc21570800000000000000
+      internalID: 8436030818297294319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drink_plant_table_30
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 4
+        width: 32
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25c6342349e4914b0800000000000000
+      internalID: -5469253874059350958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drink_plant_table_31
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 24
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dd83e27ba2290210800000000000000
+      internalID: 1299608087235366352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drink_plant_table_32
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 0
+        width: 123
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21fcff8026f9b95b0800000000000000
+      internalID: -5360515688047849710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drink_plant_table_33
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 20
+        width: 19
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e90129ff2669c6620800000000000000
+      internalID: 2768753222864736414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drink_plant_table_34
+      rect:
+        serializedVersion: 2
+        x: 525
+        y: 20
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 250a5393b6ceb2e10800000000000000
+      internalID: 2174091190401867858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drink_plant_table_35
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 2
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c17382d661b1a860800000000000000
+      internalID: 7539502306371531205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      drink_plant_table_0: 2432700805372511180
+      drink_plant_table_1: 788911073090192978
+      drink_plant_table_10: 6222861717966719299
+      drink_plant_table_11: -6101848339516257691
+      drink_plant_table_12: -4400152560963182517
+      drink_plant_table_13: 3284345051868958583
+      drink_plant_table_14: -5273604174947587073
+      drink_plant_table_15: 5513345855214116250
+      drink_plant_table_16: -7620935512448950874
+      drink_plant_table_17: 6556020244239929239
+      drink_plant_table_18: 8450602322941793486
+      drink_plant_table_19: -6146321898968663725
+      drink_plant_table_2: -1382682367778577786
+      drink_plant_table_20: 1590201367796886446
+      drink_plant_table_21: -6865165379261283904
+      drink_plant_table_22: -5129328029949803734
+      drink_plant_table_23: -1894261148592765369
+      drink_plant_table_24: -6536359532087723126
+      drink_plant_table_25: -1980373566954824077
+      drink_plant_table_26: -5333895041443049189
+      drink_plant_table_27: -4510117537258751497
+      drink_plant_table_28: 467845460492958035
+      drink_plant_table_29: 8436030818297294319
+      drink_plant_table_3: 599106012185600607
+      drink_plant_table_30: -5469253874059350958
+      drink_plant_table_31: 1299608087235366352
+      drink_plant_table_32: -5360515688047849710
+      drink_plant_table_33: 2768753222864736414
+      drink_plant_table_34: 2174091190401867858
+      drink_plant_table_35: 7539502306371531205
+      drink_plant_table_4: -5229051762184028129
+      drink_plant_table_5: -5181861230780074733
+      drink_plant_table_6: -8521777214949985058
+      drink_plant_table_7: 13197552930452946
+      drink_plant_table_8: -7248999022758782937
+      drink_plant_table_9: 1828137856085649692
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
