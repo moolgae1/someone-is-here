@@ -211,6 +211,98 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &122397277
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 122397279}
+  - component: {fileID: 122397278}
+  m_Layer: 0
+  m_Name: lightLayer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!212 &122397278
+SpriteRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 122397277}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 20
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 6882881068119623680, guid: 2d1eb7adc7242194f857353206adfc49, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 38.399998, y: 17.9625}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
+--- !u!4 &122397279
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 122397277}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.462963, y: 0.55671537, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &152179366
 GameObject:
   m_ObjectHideFlags: 0
@@ -222,7 +314,7 @@ GameObject:
   - component: {fileID: 152179368}
   - component: {fileID: 152179367}
   m_Layer: 0
-  m_Name: Background_1F
+  m_Name: PartyBackground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -277,8 +369,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -10
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.16509432, g: 0.1448469, b: 0.1448469, a: 1}
+  m_Sprite: {fileID: -7356188636165162345, guid: 319b46c606ef42e4d95924ff40809fc9, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -298,7 +390,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 17.93, y: 10.02, z: 1}
+  m_LocalScale: {x: 0.4630209, y: 0.5486969, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1762378778}
@@ -314,6 +406,7 @@ GameObject:
   - component: {fileID: 156014509}
   - component: {fileID: 156014508}
   - component: {fileID: 156014510}
+  - component: {fileID: 156014511}
   m_Layer: 0
   m_Name: Ghost
   m_TagString: Untagged
@@ -368,7 +461,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 10
   m_MaskInteraction: 0
   m_Sprite: {fileID: 3225408035937371463, guid: 479aa19726c6eb74183432c7a5c969f8, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -409,9 +502,33 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMove
   moveSpeed: 5
-  moveDecelTime: 0.2
-  mapBoundsRenderer: {fileID: 0}
+  moveDecelTime: 0.1
+  mapBoundsRenderer: {fileID: 152179367}
   boundsPadding: {x: 0.5, y: 0.5}
+--- !u!114 &156014511
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 156014507}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de19d4631f9ab254193b8a962118cd86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerFloorSwitcher
+  playerMove: {fileID: 156014510}
+  targetCamera: {fileID: 519420031}
+  floor1Root: {fileID: 1762378778}
+  floor2Root: {fileID: 1149132440}
+  stairs1F: {fileID: 527750325}
+  stairs2F: {fileID: 504472576}
+  bounds1F: {fileID: 152179367}
+  bounds2F: {fileID: 180255067}
+  interactKey: 1
+  interactRadius: 2.2
+  arrivalOffset: {x: 0, y: -1.6}
+  switchCooldown: 0.25
 --- !u!1 &180255065
 GameObject:
   m_ObjectHideFlags: 0
@@ -423,7 +540,7 @@ GameObject:
   - component: {fileID: 180255066}
   - component: {fileID: 180255067}
   m_Layer: 0
-  m_Name: Background_2F
+  m_Name: Background2F
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -515,7 +632,7 @@ GameObject:
   - component: {fileID: 191729718}
   - component: {fileID: 191729719}
   m_Layer: 0
-  m_Name: Wall_Top_2F
+  m_Name: TopWall2F
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -912,7 +1029,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 486980089}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -975,7 +1092,7 @@ GameObject:
   - component: {fileID: 489141853}
   - component: {fileID: 489141854}
   m_Layer: 0
-  m_Name: Pizza
+  m_Name: PizzaBoxStack
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -991,7 +1108,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -5.3, y: -0.4, z: 0}
-  m_LocalScale: {x: 0.7, y: 0.6, z: 1}
+  m_LocalScale: {x: 0.23983738, y: 0.23983738, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2128213581}
@@ -1045,8 +1162,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -3
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.9529412, g: 0.6117647, b: 0.07058824, a: 1}
+  m_Sprite: {fileID: -2573264849587596255, guid: 82fc690804cc7d041a7a51e0ca953915, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -1088,7 +1205,7 @@ GameObject:
   - component: {fileID: 504472576}
   - component: {fileID: 504472577}
   m_Layer: 0
-  m_Name: Stairs_2F
+  m_Name: Stairs2F
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1317,7 +1434,7 @@ GameObject:
   - component: {fileID: 527750325}
   - component: {fileID: 527750326}
   m_Layer: 0
-  m_Name: Stairs_1F
+  m_Name: Stairs1F
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1332,8 +1449,8 @@ Transform:
   m_GameObject: {fileID: 527750324}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 7.15, y: 3.15, z: 0}
-  m_LocalScale: {x: 1.85, y: 2.5, z: 1}
+  m_LocalPosition: {x: 7.2895, y: 3.2237, z: 0}
+  m_LocalScale: {x: 1.5041124, y: 3.210407, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2128213581}
@@ -1346,7 +1463,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 527750324}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -1486,7 +1603,11 @@ MonoBehaviour:
         m_SelectedSource:
           rid: -2
         m_Provider2DCache:
-          rid: -2
+          rid: 4923887283657506900
+    - rid: 4923887283657506900
+      type: {class: 'Provider2DCache`1[[UnityEngine.Rendering.Universal.Light2DProvider, Unity.RenderPipelines.Universal.2D.Runtime]]', ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
+      data:
+        m_Cache: []
 --- !u!4 &619394802
 Transform:
   m_ObjectHideFlags: 0
@@ -1542,7 +1663,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 690477963}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -1605,7 +1726,7 @@ GameObject:
   - component: {fileID: 720238105}
   - component: {fileID: 720238106}
   m_Layer: 0
-  m_Name: Hallway_Floor_2F
+  m_Name: HallwayFloor2F
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1697,7 +1818,7 @@ GameObject:
   - component: {fileID: 764045012}
   - component: {fileID: 764045013}
   m_Layer: 0
-  m_Name: Speaker
+  m_Name: StereoConsole
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1713,7 +1834,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -2, y: 2.75, z: 0}
-  m_LocalScale: {x: 2.8, y: 0.95, z: 1}
+  m_LocalScale: {x: 0.3581267, y: 0.3581267, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2128213581}
@@ -1767,8 +1888,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.2627451, g: 0.2, b: 0.30980393, a: 1}
+  m_Sprite: {fileID: 1854472012876769779, guid: 6796bf50ff3dd89498dfed5f508208e5, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -1789,7 +1910,7 @@ GameObject:
   - component: {fileID: 764972304}
   - component: {fileID: 764972305}
   m_Layer: 0
-  m_Name: Chair_2
+  m_Name: Chair2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1881,7 +2002,7 @@ GameObject:
   - component: {fileID: 767948478}
   - component: {fileID: 767948479}
   m_Layer: 0
-  m_Name: Chalkboard
+  m_Name: TournamentBracketBoard
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1897,7 +2018,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 1, y: -4.35, z: 0}
-  m_LocalScale: {x: 2.2, y: 0.45, z: 1}
+  m_LocalScale: {x: 0.27042255, y: 0.27042255, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2128213581}
@@ -1951,8 +2072,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.11764706, g: 0.3372549, b: 0.19215687, a: 1}
+  m_Sprite: {fileID: -8673271997824235748, guid: ab12f3d8ad63caf4aad98c77cd1a26d1, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -1972,7 +2093,7 @@ GameObject:
   m_Component:
   - component: {fileID: 817762266}
   m_Layer: 0
-  m_Name: Objects_2F
+  m_Name: Floor2Objects
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2203,7 +2324,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -7.55, y: 0.25, z: 0}
-  m_LocalScale: {x: 0.78, y: 1, z: 1}
+  m_LocalScale: {x: 0.352, y: 0.352, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2128213581}
@@ -2257,8 +2378,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.5882353, g: 0.6901961, b: 0.7411765, a: 1}
+  m_Sprite: {fileID: 1710981365271166214, guid: 3907e26e6bfd07c4b8c0269d7b9f73ad, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -2290,7 +2411,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5664804991187710085, guid: 652a2885563284e4496fd225c4baf63c, type: 3}
       propertyPath: m_Name
-      value: Max
+      value: "Max (\uC8FC\uD669\uC0C9)"
       objectReference: {fileID: 0}
     - target: {fileID: 7930989482438969827, guid: 652a2885563284e4496fd225c4baf63c, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2380,7 +2501,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 988158826}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -2472,7 +2593,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1006857398}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -2535,7 +2656,7 @@ GameObject:
   - component: {fileID: 1015157888}
   - component: {fileID: 1015157889}
   m_Layer: 0
-  m_Name: Desk_2F
+  m_Name: Desk2F
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2662,7 +2783,7 @@ GameObject:
   - component: {fileID: 1189103457}
   - component: {fileID: 1189103458}
   m_Layer: 0
-  m_Name: CoffeeTable
+  m_Name: SnackCabinet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2678,7 +2799,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -5.3, y: -0.45, z: 0}
-  m_LocalScale: {x: 2.2, y: 0.85, z: 1}
+  m_LocalScale: {x: 0.36243823, y: 0.36243823, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2128213581}
@@ -2732,8 +2853,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.54509807, g: 0.42745098, b: 0.36078432, a: 1}
+  m_Sprite: {fileID: 8351661079109130044, guid: e7900587bfa9fc146b8c936f3d167309, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -2754,7 +2875,7 @@ GameObject:
   - component: {fileID: 1226231039}
   - component: {fileID: 1226231040}
   m_Layer: 0
-  m_Name: Wall_Top_1F
+  m_Name: TopWall1F
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2783,7 +2904,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1226231038}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -2846,7 +2967,7 @@ GameObject:
   - component: {fileID: 1259451574}
   - component: {fileID: 1259451575}
   m_Layer: 0
-  m_Name: RecordDrawer_2F
+  m_Name: StereoConsole
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2862,7 +2983,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -0.75, y: -3.55, z: 0}
-  m_LocalScale: {x: 3.75, y: 0.9, z: 1}
+  m_LocalScale: {x: 0.46831957, y: 0.46831957, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 817762266}
@@ -2916,8 +3037,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.5529412, g: 0.2901961, b: 0.28627452, a: 1}
+  m_Sprite: {fileID: 1854472012876769779, guid: 6796bf50ff3dd89498dfed5f508208e5, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -2949,7 +3070,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5664804991187710085, guid: 652a2885563284e4496fd225c4baf63c, type: 3}
       propertyPath: m_Name
-      value: Jess
+      value: "Jess (\uCD08\uB85D\uC0C9)"
       objectReference: {fileID: 0}
     - target: {fileID: 7930989482438969827, guid: 652a2885563284e4496fd225c4baf63c, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3010,7 +3131,7 @@ GameObject:
   - component: {fileID: 1385616767}
   - component: {fileID: 1385616768}
   m_Layer: 0
-  m_Name: Chair_1
+  m_Name: Chair1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3102,7 +3223,7 @@ GameObject:
   - component: {fileID: 1455368080}
   - component: {fileID: 1455368081}
   m_Layer: 0
-  m_Name: Sofa
+  m_Name: BlueSofa
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3118,7 +3239,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -5.3, y: 1.7, z: 0}
-  m_LocalScale: {x: 3.6, y: 1.25, z: 1}
+  m_LocalScale: {x: 0.42372882, y: 0.42372882, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2128213581}
@@ -3172,8 +3293,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.56078434, g: 0.23921569, b: 0.3372549, a: 1}
+  m_Sprite: {fileID: -4384581302334594417, guid: 6451def57c667bf43a981d6795a521da, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -3226,7 +3347,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5664804991187710085, guid: 652a2885563284e4496fd225c4baf63c, type: 3}
       propertyPath: m_Name
-      value: Dylan
+      value: "Dylan (\uBE68\uAC04\uC0C9)"
       objectReference: {fileID: 0}
     - target: {fileID: 7930989482438969827, guid: 652a2885563284e4496fd225c4baf63c, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3379,7 +3500,7 @@ GameObject:
   - component: {fileID: 1642533239}
   - component: {fileID: 1642533240}
   m_Layer: 0
-  m_Name: Closet_2F
+  m_Name: Closet2F
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3482,7 +3603,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5664804991187710085, guid: 652a2885563284e4496fd225c4baf63c, type: 3}
       propertyPath: m_Name
-      value: Noah
+      value: "Noah (\uBCF4\uB77C\uC0C9)"
       objectReference: {fileID: 0}
     - target: {fileID: 7930989482438969827, guid: 652a2885563284e4496fd225c4baf63c, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3543,7 +3664,7 @@ GameObject:
   - component: {fileID: 1738307030}
   - component: {fileID: 1738307031}
   m_Layer: 0
-  m_Name: RecordPlayer_2F
+  m_Name: RecordPlayer2F
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3572,7 +3693,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1738307029}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -3658,6 +3779,210 @@ Transform:
   - {fileID: 1226231039}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1788911916
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1788911921}
+  - component: {fileID: 1788911920}
+  - component: {fileID: 1788911919}
+  - component: {fileID: 1788911918}
+  - component: {fileID: 1788911917}
+  m_Layer: 0
+  m_Name: SpeechBubbleCanvas
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1788911917
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1788911916}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3a58baa56df9644c85935cb88d1ea23, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HouseParty.UI.SpeechBubbleController
+  simulationManager: {fileID: 918465204}
+  targetCamera: {fileID: 519420031}
+  canvasRect: {fileID: 1788911921}
+  bubblePrefab: {fileID: 9140220358503793491, guid: 953e7986b9dbf404b844e3ee634f9a72, type: 3}
+  worldHeadOffset: {x: 0, y: 0.82, z: 0}
+  screenSafeMargin: {x: 28, y: 28}
+  floor2ThresholdX: 12.5
+  baseDisplaySeconds: 2.6
+  secondsPerChar: 0.045
+  maxDisplaySeconds: 4.2
+--- !u!114 &1788911918
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1788911916}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GraphicRaycaster
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+--- !u!114 &1788911919
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1788911916}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
+  m_UiScaleMode: 1
+  m_ReferencePixelsPerUnit: 100
+  m_ScaleFactor: 1
+  m_ReferenceResolution: {x: 1920, y: 1080}
+  m_ScreenMatchMode: 0
+  m_MatchWidthOrHeight: 0.5
+  m_PhysicalUnit: 3
+  m_FallbackScreenDPI: 96
+  m_DefaultSpriteDPI: 96
+  m_DynamicPixelsPerUnit: 1
+  m_PresetInfoIsWorld: 0
+--- !u!223 &1788911920
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1788911916}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 0
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 0
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_UseReflectionProbes: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 10
+  m_TargetDisplay: 0
+--- !u!224 &1788911921
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1788911916}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0, y: 0, z: 0}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0, y: 0}
+--- !u!1 &1903616823
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1903616826}
+  - component: {fileID: 1903616825}
+  - component: {fileID: 1903616824}
+  m_Layer: 0
+  m_Name: EventSystem
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1903616824
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1903616823}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01614664b831546d2ae94a42149d80ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.UI.InputSystemUIInputModule
+  m_SendPointerHoverToParent: 1
+  m_MoveRepeatDelay: 0.5
+  m_MoveRepeatRate: 0.1
+  m_XRTrackingOrigin: {fileID: 0}
+  m_ActionsAsset: {fileID: -944628639613478452, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_PointAction: {fileID: -1654692200621890270, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_MoveAction: {fileID: -8784545083839296357, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_SubmitAction: {fileID: 392368643174621059, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_CancelAction: {fileID: 7727032971491509709, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_LeftClickAction: {fileID: 3001919216989983466, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_MiddleClickAction: {fileID: -2185481485913320682, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_RightClickAction: {fileID: -4090225696740746782, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_ScrollWheelAction: {fileID: 6240969308177333660, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_TrackedDevicePositionAction: {fileID: 6564999863303420839, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_TrackedDeviceOrientationAction: {fileID: 7970375526676320489, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_DeselectOnBackgroundClick: 1
+  m_PointerBehavior: 0
+  m_CursorLockBehavior: 0
+  m_ScrollDeltaPerTick: 6
+--- !u!114 &1903616825
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1903616823}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76c392e42b5098c458856cdf6ecaaaa1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventSystem
+  m_FirstSelected: {fileID: 0}
+  m_sendNavigationEvents: 1
+  m_DragThreshold: 10
+--- !u!4 &1903616826
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1903616823}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1929009390
 GameObject:
   m_ObjectHideFlags: 0
@@ -3669,7 +3994,7 @@ GameObject:
   - component: {fileID: 1929009391}
   - component: {fileID: 1929009392}
   m_Layer: 0
-  m_Name: DividerWall_Bottom
+  m_Name: DividerWallBottom
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3761,7 +4086,7 @@ GameObject:
   - component: {fileID: 1984735674}
   - component: {fileID: 1984735675}
   m_Layer: 0
-  m_Name: DividerWall_Top
+  m_Name: DividerWallTop
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3874,7 +4199,7 @@ GameObject:
   - component: {fileID: 2040162498}
   - component: {fileID: 2040162499}
   m_Layer: 0
-  m_Name: Bed_2F
+  m_Name: Bed2F
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3966,7 +4291,7 @@ GameObject:
   - component: {fileID: 2066596747}
   - component: {fileID: 2066596748}
   m_Layer: 0
-  m_Name: BeerPongTable
+  m_Name: PingPongTable
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3982,7 +4307,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 1, y: -0.4, z: 0}
-  m_LocalScale: {x: 3.85, y: 1.55, z: 1}
+  m_LocalScale: {x: 0.41847825, y: 0.41847825, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2128213581}
@@ -4036,8 +4361,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.18039216, g: 0.49019608, b: 0.46666667, a: 1}
+  m_Sprite: {fileID: -4342630041187377634, guid: 2dfa921ff48149b43a315a4da7aab30f, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -4099,7 +4424,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2128213581}
   m_Layer: 0
-  m_Name: Objects_1F
+  m_Name: Floor1Objects
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4162,7 +4487,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5664804991187710085, guid: 652a2885563284e4496fd225c4baf63c, type: 3}
       propertyPath: m_Name
-      value: Jamie
+      value: "Jamie (\uD558\uC580\uC0C9)"
       objectReference: {fileID: 0}
     - target: {fileID: 7930989482438969827, guid: 652a2885563284e4496fd225c4baf63c, type: 3}
       propertyPath: m_LocalPosition.x
@@ -4227,3 +4552,6 @@ SceneRoots:
   - {fileID: 1762378778}
   - {fileID: 1149132440}
   - {fileID: 918465205}
+  - {fileID: 1903616826}
+  - {fileID: 1788911921}
+  - {fileID: 122397279}

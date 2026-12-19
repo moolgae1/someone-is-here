@@ -80,4 +80,16 @@ public class PlayerMove : MonoBehaviour
 
         return pos;
     }
+
+    public void SetMapBounds(SpriteRenderer boundsRenderer)
+    {
+        mapBoundsRenderer = boundsRenderer;
+    }
+
+    public void TeleportTo(Vector2 targetPos)
+    {
+        velocity = Vector2.zero;
+        Vector2 clamped = ClampToBounds(targetPos);
+        transform.position = new Vector3(clamped.x, clamped.y, transform.position.z);
+    }
 }
