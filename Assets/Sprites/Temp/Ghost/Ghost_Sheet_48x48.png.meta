@@ -1,0 +1,431 @@
+fileFormatVersion: 2
+guid: 70bf1e9bf2b62ad4eb88b80f70357d75
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5912689451297993929
+    second: Ghost_Sheet_48x48_0
+  - first:
+      213: -3248256828656845633
+    second: Ghost_Sheet_48x48_1
+  - first:
+      213: 6786165894842945308
+    second: Ghost_Sheet_48x48_2
+  - first:
+      213: 2605420190653216031
+    second: Ghost_Sheet_48x48_3
+  - first:
+      213: 5384288166801586666
+    second: Ghost_Sheet_48x48_4
+  - first:
+      213: 3067854377947263795
+    second: Ghost_Sheet_48x48_5
+  - first:
+      213: 6823215732598721542
+    second: Ghost_Sheet_48x48_6
+  - first:
+      213: 1971362722453047098
+    second: Ghost_Sheet_48x48_7
+  - first:
+      213: -1864820442606290418
+    second: Ghost_Sheet_48x48_8
+  - first:
+      213: 1422355070330186196
+    second: Ghost_Sheet_48x48_9
+  - first:
+      213: 5139360721543842180
+    second: Ghost_Sheet_48x48_10
+  - first:
+      213: -3857683947341073043
+    second: Ghost_Sheet_48x48_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Ghost_Sheet_48x48_0
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 101
+        width: 31
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73b0f245548e1fda0800000000000000
+      internalID: -5912689451297993929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost_Sheet_48x48_1
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 98
+        width: 31
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbcfba4df9fdbe2d0800000000000000
+      internalID: -3248256828656845633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost_Sheet_48x48_2
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 101
+        width: 31
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1f0cfc3ded4d2e50800000000000000
+      internalID: 6786165894842945308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost_Sheet_48x48_3
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 104
+        width: 31
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f15f38afbdf482420800000000000000
+      internalID: 2605420190653216031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost_Sheet_48x48_4
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 53
+        width: 31
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae93c8e7f85d8ba40800000000000000
+      internalID: 5384288166801586666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost_Sheet_48x48_5
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 50
+        width: 31
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3337c247d45339a20800000000000000
+      internalID: 3067854377947263795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost_Sheet_48x48_6
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 53
+        width: 31
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60c476fce8ee0be50800000000000000
+      internalID: 6823215732598721542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost_Sheet_48x48_7
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 56
+        width: 31
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a37c24b83ffab5b10800000000000000
+      internalID: 1971362722453047098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost_Sheet_48x48_8
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 5
+        width: 31
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0ab09c00b3de16e0800000000000000
+      internalID: -1864820442606290418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost_Sheet_48x48_9
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 2
+        width: 31
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d9a18786683db310800000000000000
+      internalID: 1422355070330186196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost_Sheet_48x48_10
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 5
+        width: 31
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4894734c85da25740800000000000000
+      internalID: 5139360721543842180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost_Sheet_48x48_11
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 8
+        width: 31
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d65320783e0c67ac0800000000000000
+      internalID: -3857683947341073043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Ghost_Sheet_48x48_0: -5912689451297993929
+      Ghost_Sheet_48x48_1: -3248256828656845633
+      Ghost_Sheet_48x48_10: 5139360721543842180
+      Ghost_Sheet_48x48_11: -3857683947341073043
+      Ghost_Sheet_48x48_2: 6786165894842945308
+      Ghost_Sheet_48x48_3: 2605420190653216031
+      Ghost_Sheet_48x48_4: 5384288166801586666
+      Ghost_Sheet_48x48_5: 3067854377947263795
+      Ghost_Sheet_48x48_6: 6823215732598721542
+      Ghost_Sheet_48x48_7: 1971362722453047098
+      Ghost_Sheet_48x48_8: -1864820442606290418
+      Ghost_Sheet_48x48_9: 1422355070330186196
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
