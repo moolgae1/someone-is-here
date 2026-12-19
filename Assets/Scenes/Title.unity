@@ -205,6 +205,7 @@ GameObject:
   - component: {fileID: 100000202}
   - component: {fileID: 100000203}
   - component: {fileID: 100000204}
+  - component: {fileID: 100000205}
   m_Layer: 5
   m_Name: start_ghost
   m_TagString: Untagged
@@ -228,7 +229,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 863, y: -196}
+  m_AnchoredPosition: {x: 863, y: -242}
   m_SizeDelta: {x: 519, y: 580}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &100000203
@@ -269,6 +270,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &100000205
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100000201}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 441755dee54868c4698222247c23a6cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  amplitude: 0.03
+  period: 3
+  startDelay: 0
 --- !u!1 &100000301
 GameObject:
   m_ObjectHideFlags: 0
@@ -357,6 +373,7 @@ GameObject:
   - component: {fileID: 100000404}
   - component: {fileID: 100000405}
   - component: {fileID: 100000406}
+  - component: {fileID: 100000407}
   m_Layer: 5
   m_Name: btn_gamestart
   m_TagString: Untagged
@@ -480,6 +497,21 @@ MonoBehaviour:
   transitionManager: {fileID: 1361893577}
   blackoutTime: 1
   delay: 0.5
+--- !u!114 &100000407
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100000401}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af69a1d71851bc641a52b887d026eb14, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonPop
+  hoverScale: 1.06
+  pressedScale: 0.97
+  duration: 0.13
 --- !u!1 &100000501
 GameObject:
   m_ObjectHideFlags: 0
@@ -492,6 +524,7 @@ GameObject:
   - component: {fileID: 100000503}
   - component: {fileID: 100000504}
   - component: {fileID: 100000505}
+  - component: {fileID: 100000506}
   m_Layer: 5
   m_Name: btn_howto
   m_TagString: Untagged
@@ -600,6 +633,21 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &100000506
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100000501}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af69a1d71851bc641a52b887d026eb14, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonPop
+  hoverScale: 1.06
+  pressedScale: 0.97
+  duration: 0.13
 --- !u!1 &100000601
 GameObject:
   m_ObjectHideFlags: 0
@@ -612,6 +660,7 @@ GameObject:
   - component: {fileID: 100000603}
   - component: {fileID: 100000604}
   - component: {fileID: 100000605}
+  - component: {fileID: 100000606}
   m_Layer: 5
   m_Name: btn_achievements
   m_TagString: Untagged
@@ -720,6 +769,21 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &100000606
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100000601}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af69a1d71851bc641a52b887d026eb14, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonPop
+  hoverScale: 1.06
+  pressedScale: 0.97
+  duration: 0.13
 --- !u!1 &100000701
 GameObject:
   m_ObjectHideFlags: 0
@@ -732,6 +796,7 @@ GameObject:
   - component: {fileID: 100000703}
   - component: {fileID: 100000704}
   - component: {fileID: 100000705}
+  - component: {fileID: 100000706}
   m_Layer: 5
   m_Name: btn_exit
   m_TagString: Untagged
@@ -840,6 +905,21 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &100000706
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100000701}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af69a1d71851bc641a52b887d026eb14, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonPop
+  hoverScale: 1.06
+  pressedScale: 0.97
+  duration: 0.13
 --- !u!1 &1030832956
 GameObject:
   m_ObjectHideFlags: 0
