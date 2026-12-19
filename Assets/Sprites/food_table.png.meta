@@ -1337,7 +1337,6 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      food_table: 4719427449082297515
       food_table_0: -1344546765006209691
       food_table_1: -1694055295790363136
       food_table_10: 8524387233144504799
@@ -1372,6 +1371,7 @@ TextureImporter:
       food_table_37: -5581031366364593975
       food_table_38: -6084386529044367371
       food_table_39: -8033981568345192087
+      food_table: 4719427449082297515
       food_table_40: 7816349546654100795
       food_table_41: -229885364231378429
       food_table_42: 1434796097905445696

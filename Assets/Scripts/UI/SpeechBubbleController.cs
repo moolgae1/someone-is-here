@@ -138,6 +138,8 @@ namespace HouseParty.UI
             if (cam == null || canvasRect == null) return;
 
             Vector3 worldPos = npc.transform.position + worldHeadOffset;
+            if (simulationManager != null)
+                worldPos.y += (simulationManager.characterScale - 1f) * 1.08f;
             Vector3 screenPos = cam.WorldToScreenPoint(worldPos);
             if (screenPos.z < 0f)
             {

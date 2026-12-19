@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 2d1eb7adc7242194f857353206adfc49
+guid: 1708be7274ad45b38bb072f0db74fe00
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6882881068119623680
-    second: light_layer
+      213: 6715018334100204000
+    second: Turntable
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -48,7 +48,7 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
@@ -77,7 +77,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -90,7 +90,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: light_layer
+      name: Turntable
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 3840
-        height: 1796
+        width: 1705
+        height: 922
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 00808884dd7e48f50800000000000000
-      internalID: 6882881068119623680
+      spriteID: 0e92740e899803d50800000000000000
+      internalID: 6715018334100204000
       vertices: []
       indices: 
       edges: []
@@ -137,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      light_layer: 6882881068119623680
+      Turntable: 6715018334100204000
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

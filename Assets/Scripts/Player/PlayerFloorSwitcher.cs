@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using HouseParty;
 
 public class PlayerFloorSwitcher : MonoBehaviour
 {
@@ -12,6 +13,8 @@ public class PlayerFloorSwitcher : MonoBehaviour
     [SerializeField] private Transform stairs2F;
     [SerializeField] private SpriteRenderer bounds1F;
     [SerializeField] private SpriteRenderer bounds2F;
+    [Tooltip("회차가 시작될 때 유령이 깨어나는 2층 월드 좌표")]
+    [SerializeField] private Vector2 startPosition2F = new Vector2(21.15f, 0.4f);
 
     [Header("Interaction")]
     [SerializeField] private Key interactKey = Key.Space;
@@ -19,66 +22,72 @@ public class PlayerFloorSwitcher : MonoBehaviour
     [SerializeField] private Vector2 arrivalOffset = new Vector2(0f, -1.6f);
     [SerializeField] private float switchCooldown = 0.25f;
 
-    private int currentFloor = 1;
     private float nextSwitchTime;
+    private PartySimulationManager party;
 
-    public int CurrentFloor => currentFloor;
+    public int CurrentFloor { get; private set; } = 2;
+
+    public bool InStairRange
+    {
+        get
+        {
+            Transform stairs = CurrentFloor == 1 ? stairs1F : stairs2F;
+            return stairs != null &&
+                ((Vector2)(transform.position - stairs.position)).sqrMagnitude <= interactRadius * interactRadius;
+        }
+    }
 
     private void Awake()
     {
-        if (playerMove == null) playerMove = GetComponent<PlayerMove>();
-        if (targetCamera == null) targetCamera = Camera.main;
+        party = FindAnyObjectByType<PartySimulationManager>();
+        ResetToStart();
+    }
 
-        if (floor1Root != null && floor2Root != null)
-        {
-            float midX = (floor1Root.position.x + floor2Root.position.x) * 0.5f;
-            currentFloor = transform.position.x >= midX ? 2 : 1;
-        }
+    public void ResetToStart()
+    {
+        nextSwitchTime = 0f;
+        MoveToFloor(2, startPosition2F, viaStairs: false);
     }
 
     private void Update()
     {
-        if (Time.time < nextSwitchTime) return;
+        if (Time.time < nextSwitchTime || (party != null && !party.CanUseWorld)) return;
         Keyboard kb = Keyboard.current;
-        if (kb == null || !kb[interactKey].wasPressedThisFrame) return;
-
-        Transform activeStairs = currentFloor == 1 ? stairs1F : stairs2F;
-        if (activeStairs == null) return;
-
-        float distSqr = ((Vector2)transform.position - (Vector2)activeStairs.position).sqrMagnitude;
-        if (distSqr > interactRadius * interactRadius) return;
-
-        SwitchFloor(currentFloor == 1 ? 2 : 1);
+        if (kb == null || !kb[interactKey].wasPressedThisFrame || !InStairRange) return;
+        SwitchFloor(CurrentFloor == 1 ? 2 : 1);
     }
 
     public void SwitchFloor(int targetFloor)
     {
         targetFloor = targetFloor == 2 ? 2 : 1;
         Transform targetStairs = targetFloor == 1 ? stairs1F : stairs2F;
-        Transform targetRoot = targetFloor == 1 ? floor1Root : floor2Root;
-        SpriteRenderer targetBounds = targetFloor == 1 ? bounds1F : bounds2F;
-
-        if (targetStairs == null || targetRoot == null) return;
-
-        currentFloor = targetFloor;
+        if (targetStairs == null) return;
         nextSwitchTime = Time.time + switchCooldown;
+        MoveToFloor(targetFloor, (Vector2)targetStairs.position + arrivalOffset, viaStairs: true);
+    }
 
-        Vector2 destination = (Vector2)targetStairs.position + arrivalOffset;
+    private void MoveToFloor(int floor, Vector2 destination, bool viaStairs)
+    {
+        // PartySimulationManager.OnEnable can reset the run before this component's Awake.
+        if (playerMove == null) playerMove = GetComponent<PlayerMove>();
+        if (targetCamera == null) targetCamera = Camera.main;
+        CurrentFloor = floor;
         if (playerMove != null)
         {
-            playerMove.SetMapBounds(targetBounds);
-            playerMove.TeleportTo(destination);
+            playerMove.SetMapBounds(floor == 1 ? bounds1F : bounds2F);
+            playerMove.TeleportTo(destination, viaStairs);
         }
         else
         {
             transform.position = new Vector3(destination.x, destination.y, transform.position.z);
         }
 
-        Camera cam = targetCamera != null ? targetCamera : Camera.main;
-        if (cam != null)
+        Transform targetRoot = floor == 1 ? floor1Root : floor2Root;
+        if (targetCamera != null && targetRoot != null)
         {
-            Vector3 camPos = cam.transform.position;
-            cam.transform.position = new Vector3(targetRoot.position.x, targetRoot.position.y, camPos.z);
+            Vector3 center = targetRoot.position;
+            center.z = targetCamera.transform.position.z;
+            targetCamera.transform.position = center;
         }
     }
 
