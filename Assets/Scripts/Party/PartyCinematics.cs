@@ -293,6 +293,46 @@ namespace HouseParty
             if (done > .03f) Round(new Rect(bar.x, bar.y, bar.width * done, bar.height), late ? Peach : Amber, 3);
             clockNote.normal.textColor = new Color32(214, 198, 210, 255);
             GUI.Label(new Rect(bar.x, pill.y + 15, 104, 15), $"{Loop}회차   자정까지 {left}분", clockNote);
+            if (clockIn >= 1 && !InCinematic) DrawSpeed(pill);
+        }
+
+        static readonly string[] SpeedNames = { "II", "0.5", "1", "1.5" };
+        static readonly float[] SpeedValues = { 0, .5f, 1f, 1.5f };
+
+        // Four round buttons right of the clock. Keys: P holds, 1 2 3 pick a speed.
+        void DrawSpeed(Rect pill)
+        {
+            chunkyText ??= new GUIStyle(label) { font = RoundFont, fontStyle = FontStyle.Normal, wordWrap = false };
+            chunkyText.fontSize = 12;
+            for (int i = 0; i < SpeedNames.Length; i++)
+            {
+                var r = new Rect(pill.xMax + 10 + i * 33, pill.y + 3, 29, 27);
+                bool chosen = i == 0 ? held : !held && Mathf.Approximately(speed, SpeedValues[i]);
+                Round(Grow(r, 2), Ink, 15);
+                Round(r, chosen ? Amber : Plum, 13);
+                chunkyText.normal.textColor = chosen ? Ink : new Color32(214, 198, 210, 255);
+                GUI.Label(r, SpeedNames[i], chunkyText);
+                if (!GUI.Button(r, GUIContent.none, GUIStyle.none)) continue;
+                Sfx("ui_click");
+                if (i == 0) held = !held;
+                else SetSpeed(SpeedValues[i]);
+            }
+        }
+
+        void SetSpeed(float value)
+        {
+            held = false;
+            speed = value;
+        }
+
+        void SpeedKeys()
+        {
+            var kb = Keyboard.current;
+            if (kb == null || InCinematic || clockHeld || popup != 0 || menuOpen || notebook || boardOpen) return;
+            if (kb.pKey.wasPressedThisFrame) held = !held;
+            else if (kb.digit1Key.wasPressedThisFrame) SetSpeed(SpeedValues[1]);
+            else if (kb.digit2Key.wasPressedThisFrame) SetSpeed(SpeedValues[2]);
+            else if (kb.digit3Key.wasPressedThisFrame) SetSpeed(SpeedValues[3]);
         }
     }
 }

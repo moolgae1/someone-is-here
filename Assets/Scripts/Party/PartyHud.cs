@@ -7,7 +7,7 @@ namespace HouseParty
     {
         [SerializeField] Texture2D hudAtlas;
         GUIStyle small, floorName;
-        bool statusOpen, menuOpen, wasPaused, muted, confirmTitle, loadingTitle;
+        bool statusOpen, menuOpen, wasPaused, muted, confirmTitle, confirmRetry, loadingTitle;
         float savedVolume;
         static readonly Color Wine = new Color32(47, 27, 42, 255);
         static readonly Color Paper = new Color32(255, 252, 244, 255);
@@ -15,7 +15,7 @@ namespace HouseParty
 
         void OpenMenu()
         {
-            wasPaused = Paused;
+            wasPaused = paused;
             Paused = menuOpen = true;
             notebook = boardOpen = statusOpen = false;
         }
@@ -23,7 +23,7 @@ namespace HouseParty
         void CloseMenu()
         {
             if (!menuOpen) return;
-            menuOpen = confirmTitle = false;
+            menuOpen = confirmTitle = confirmRetry = false;
             Paused = wasPaused;
         }
 
@@ -53,11 +53,16 @@ namespace HouseParty
 
         static Rect Grow(Rect r, float by) => new Rect(r.x - by, r.y - by, r.width + 2 * by, r.height + 2 * by);
 
+        // How solid card backgrounds are. Lower shows more of the room behind.
+        const float PanelAlpha = .80f, BackdropAlpha = .22f;
+        static readonly Color Backdrop = new Color(.06f, .03f, .06f, BackdropAlpha);
+
+        // The outline is drawn as a ring so the see-through body is not darkened by it.
         static void Panel(Rect r, float radius = 20)
         {
-            Round(new Rect(r.x + 4, r.y + 7, r.width, r.height), new Color(0, 0, 0, .35f), radius + 3);
-            Round(Grow(r, 4), Ink, radius + 4);
-            Round(r, Plum, radius);
+            var outline = Grow(r, 4);
+            GUI.DrawTexture(outline, Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, Ink, 4, radius + 4);
+            Round(r, new Color(Plum.r, Plum.g, Plum.b, PanelAlpha), radius);
         }
 
         GUIStyle chunkyText;
@@ -73,7 +78,9 @@ namespace HouseParty
             Round(face, live ? Amber : Ash, 12);
             chunkyText.normal.textColor = live ? Ink : new Color32(206, 194, 204, 255);
             GUI.Label(face, text, chunkyText);
-            return GUI.Button(Grow(r, 3), GUIContent.none, GUIStyle.none) && live;
+            bool pressed = GUI.Button(Grow(r, 3), GUIContent.none, GUIStyle.none) && live;
+            if (pressed) Sfx("ui_click");
+            return pressed;
         }
 
         bool CloseButton(Vector2 center)
@@ -85,7 +92,9 @@ namespace HouseParty
             chunkyText.fontSize = 15;
             chunkyText.normal.textColor = Ink;
             GUI.Label(r, "X", chunkyText);
-            return GUI.Button(Grow(r, 3), GUIContent.none, GUIStyle.none);
+            bool closed = GUI.Button(Grow(r, 3), GUIContent.none, GUIStyle.none);
+            if (closed) Sfx("ui_back");
+            return closed;
         }
 
         // The artwork uses a 3840 × 2160 reference. Only sample its upper 172 pixels.
@@ -206,8 +215,8 @@ namespace HouseParty
                 small.alignment = TextAnchor.MiddleCenter;
             }
             if (!menuOpen) return;
-            Fill(new Rect(0, 43, w, h - 86), new Color(.06f, .03f, .06f, .55f));
-            var box = new Rect(w / 2 - 150, h / 2 - 110, 300, 220);
+            Fill(new Rect(0, 43, w, h - 86), Backdrop);
+            var box = new Rect(w / 2 - 150, h / 2 - 132, 300, 264);
             Panel(box);
             CardStyles();
             cardTitle.normal.textColor = Gold;
@@ -235,7 +244,25 @@ namespace HouseParty
                 else CloseMenu();
             }
             if (Chunky(new Rect(box.xMax - 142, box.y + 104, 120, 34), "기억 노트", true)) ToggleNotebook();
-            if (Chunky(new Rect(box.x + 22, box.y + 156, box.width - 44, 34), "타이틀로 돌아가기", true)) confirmTitle = true;
+            // Back to 21:00 of this same night. Asks once more before throwing the night away.
+            if (!State.Ended && Chunky(new Rect(box.x + 22, box.y + 156, box.width - 44, 34),
+                    confirmRetry ? "정말 21:00으로? 한 번 더 누르기" : "이 회차 다시 하기", true, confirmRetry ? 13 : 16))
+            {
+                if (confirmRetry) RetryLoop();
+                else confirmRetry = true;
+            }
+            if (Chunky(new Rect(box.x + 22, box.y + 208, box.width - 44, 34), "타이틀로 돌아가기", true)) confirmTitle = true;
+        }
+
+        /// <summary>Start the current night over without counting a new loop.</summary>
+        public void RetryLoop()
+        {
+            Loop--;
+            Restart();
+            CloseMenu();
+            paused = false;
+            held = false;
+            Notice("이 회차를 21:00부터 다시 시작한다.");
         }
     }
 }

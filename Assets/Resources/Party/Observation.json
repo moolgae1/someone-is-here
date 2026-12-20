@@ -1,4 +1,19 @@
 {
+ "Broadcast": [
+  "…오늘 밤 폭설로 시 외곽 도로가 모두 통제되고 있습니다.",
+  "기상청은 자정 무렵 눈발이 더 굵어질 것으로 내다봤습니다.",
+  "집에 계신 분들은 창문을 닫고 따뜻하게 지내시기 바랍니다.",
+  "잠시 후, 크리스마스 특선 영화가 이어집니다.",
+  "…가족이나 친구와 연락이 닿지 않으면 가까운 경찰서로…",
+  "지금 듣고 계신 곡은 징글벨, 8비트 버전입니다.",
+  "자정을 알리는 종소리까지, 채널 고정!"
+ ],
+ "BroadcastStatic": [
+  "<지지직>",
+  "<치직> …잘 안 들립… <지직>",
+  "<파지직>",
+  "…여기… <지직> …사람…"
+ ],
  "Version": 3,
  "Rules": {
   "Start": 1260,
@@ -11,7 +26,6 @@
   "FirstRound": 1270,
   "RoundInterval": 20,
   "StairsFreeDuring": [
-   "D20",
    "D21",
    "D30",
    "D34",
@@ -53,7 +67,8 @@
   "ColdStep": 6,
   "ColdMax": 3,
   "ColdRetry": 5,
-  "HintAfter": 1280
+  "HintAfter": 1280,
+  "TvStaticMinutes": 3
  },
  "Actors": [
   {
@@ -68,7 +83,7 @@
    "Name": "딜런",
    "Role": "집주인 · 범인",
    "SpriteId": "dylan",
-   "MatchAction": "D20"
+   "MatchAction": ""
   },
   {
    "Id": "Jess",
@@ -682,6 +697,32 @@
    ]
   },
   {
+   "Id": "J73",
+   "Actor": "Jamie",
+   "Title": "쏟은 음료 치우기 (O20)",
+   "Parent": "",
+   "Parents": [],
+   "Category": "반응",
+   "Preference": 320,
+   "Enabled": true,
+   "Condition": "빨간 컵이 쏟아져 있고 경기가 끝남. 깨어 있고 한가함",
+   "Location": "탁구대 위쪽",
+   "Destination": "Cup",
+   "Timing": "Fixed",
+   "Minutes": 2,
+   "OtherMinutes": 0,
+   "DurationText": "2",
+   "LinkText": "컵을 다시 세워 둔다. 제이미가 못 하면 맥스 M45.",
+   "NextId": "",
+   "Line": "누가 여기 쏟았어? 내가 닦을게.",
+   "AlternateLine": "",
+   "DialogueText": "누가 여기 쏟았어? 내가 닦을게.",
+   "SpriteId": "jamie",
+   "Clips": [
+    "wipe"
+   ]
+  },
+  {
    "Id": "J72",
    "Actor": "Jamie",
    "Title": "물 마시며 앉아 있기",
@@ -791,27 +832,27 @@
   {
    "Id": "D20",
    "Actor": "Dylan",
-   "Title": "비어퐁 선수 (O06)",
+   "Title": "비어퐁 거절 (O06)",
    "Parent": "",
    "Parents": [],
-   "Category": "약속",
-   "Preference": 900,
+   "Category": "반응",
+   "Preference": 300,
    "Enabled": true,
-   "Condition": "M02가 딜런을 부름. D01 중",
-   "Location": "비어퐁 테이블",
-   "Destination": "Pong",
-   "Timing": "Fixed",
-   "Minutes": 8,
+   "Condition": "M02가 딜런을 부름. 딜런이 계단에 있음",
+   "Location": "1층 계단 앞",
+   "Destination": "Guard",
+   "Timing": "Instant",
+   "Minutes": 0,
    "OtherMinutes": 0,
-   "DurationText": "8",
-   "LinkText": "관문 G2: 8분 동안 계단과 방이 빈다. 사진 소집으로 끝난다. [L21]",
+   "DurationText": "0",
+   "LinkText": "부를 때마다 거절하고 계단을 지킨다. 상대는 혼자 연습한다. 경기로는 딜런을 비울 수 없다.",
    "NextId": "",
-   "Line": "",
+   "Line": "아....나는....몸이 좀 안 좋네....",
    "AlternateLine": "",
-   "DialogueText": "",
+   "DialogueText": "아....나는....몸이 좀 안 좋네....",
    "SpriteId": "dylan",
    "Clips": [
-    "play"
+    "talk"
    ]
   },
   {
@@ -1852,26 +1893,76 @@
   {
    "Id": "N22",
    "Actor": "Noah",
-   "Title": "젖은 헤드폰 말리기 (O21)",
-   "Parent": "N20",
-   "Parents": [
-    "N20"
-   ],
-   "Category": "하위",
-   "Preference": -1,
+   "Title": "젖은 헤드폰 말리러 가기 (O21)",
+   "Parent": "",
+   "Parents": [],
+   "Category": "반응",
+   "Preference": 850,
    "Enabled": true,
    "Condition": "O20으로 음료가 쏟아짐",
-   "Location": "탁구대 옆",
-   "Destination": "Here",
-   "Timing": "Instant",
-   "Minutes": 0,
+   "Location": "탁구대 → 계단 쪽 협탁(바)",
+   "Destination": "Bar",
+   "Timing": "Fixed",
+   "Minutes": 2,
    "OtherMinutes": 0,
-   "DurationText": "0",
-   "LinkText": "회귀 전까지 쓰지 않으므로 제스의 말이 들린다. [L13]",
+   "DurationText": "2",
+   "LinkText": "경기에서 빠져 헤드폰을 바에 널어 둔다. 회귀 전까지 쓰지 않으므로 제스의 말이 들린다. 쏟은 컵은 J73·M45가 치운다. [L13]",
    "NextId": "",
    "Line": "아, 내 헤드폰! 일단 말려야겠다…",
    "AlternateLine": "",
    "DialogueText": "아, 내 헤드폰! 일단 말려야겠다…",
+   "SpriteId": "noah",
+   "Clips": [
+    "reach"
+   ]
+  },
+  {
+   "Id": "N26",
+   "Actor": "Noah",
+   "Title": "TV 채널 돌리기 (O23)",
+   "Parent": "",
+   "Parents": [],
+   "Category": "반응",
+   "Preference": 350,
+   "Enabled": true,
+   "Condition": "TV가 지직거림. 노아가 소파 근처에서 한가함",
+   "Location": "TV 앞",
+   "Destination": "Tv",
+   "Timing": "Fixed",
+   "Minutes": 1,
+   "OtherMinutes": 0,
+   "DurationText": "1",
+   "LinkText": "소파에서 일어나 채널을 돌린다. 그 1분은 추위를 세지 않는다. 화면이 돌아온다. [L25]",
+   "NextId": "",
+   "Line": "이거 왜 이래?",
+   "AlternateLine": "",
+   "DialogueText": "이거 왜 이래?",
+   "SpriteId": "noah",
+   "Clips": [
+    "reach"
+   ]
+  },
+  {
+   "Id": "N27",
+   "Actor": "Noah",
+   "Title": "TV 끄기 (O23)",
+   "Parent": "",
+   "Parents": [],
+   "Category": "반응",
+   "Preference": 780,
+   "Enabled": true,
+   "Condition": "제이미가 소파에서 잠듦. 노아가 한가함",
+   "Location": "TV 앞",
+   "Destination": "Tv",
+   "Timing": "Fixed",
+   "Minutes": 1,
+   "OtherMinutes": 0,
+   "DurationText": "1",
+   "LinkText": "TV를 끈다. 노아가 바쁘면 제스가 S13 때 함께 끈다. [L18]",
+   "NextId": "",
+   "Line": "자니까 TV는 끄자.",
+   "AlternateLine": "",
+   "DialogueText": "자니까 TV는 끄자.",
    "SpriteId": "noah",
    "Clips": [
     "reach"
@@ -2152,11 +2243,11 @@
    "Minutes": 1,
    "OtherMinutes": 0,
    "DurationText": "1",
-   "LinkText": "칠판 순서대로 부른다. 바쁜 사람과 ‘나’는 빼고 남은 사람이 연습한다. M03",
+   "LinkText": "칠판 순서대로 부른다. 바쁜 사람과 ‘나’는 빼고 남은 사람이 연습한다. 딜런은 불러도 D20으로 거절한다. M03",
    "NextId": "M03",
    "Line": "자는 애는 패스! 이번 판은 연습이야.",
-   "AlternateLine": "",
-   "DialogueText": "자는 애는 패스! 이번 판은 연습이야.",
+   "AlternateLine": "야 딜런, 너도 얼른 와서 한판 하자!",
+   "DialogueText": "“자는 애는 패스! 이번 판은 연습이야.”\n“야 딜런, 너도 얼른 와서 한판 하자!”",
    "SpriteId": "max",
    "Clips": [
     "call"
@@ -2570,6 +2661,32 @@
    ]
   },
   {
+   "Id": "M45",
+   "Actor": "Max",
+   "Title": "쏟은 컵 치우기 (O20)",
+   "Parent": "",
+   "Parents": [],
+   "Category": "반응",
+   "Preference": 250,
+   "Enabled": true,
+   "Condition": "빨간 컵이 쏟아져 있고 경기가 끝남. 제이미가 바쁘거나 잠듦",
+   "Location": "탁구대 위쪽",
+   "Destination": "Cup",
+   "Timing": "Fixed",
+   "Minutes": 1,
+   "OtherMinutes": 0,
+   "DurationText": "1",
+   "LinkText": "컵을 다시 세워 둔다.",
+   "NextId": "",
+   "Line": "컵은 내가 치울게.",
+   "AlternateLine": "",
+   "DialogueText": "컵은 내가 치울게.",
+   "SpriteId": "max",
+   "Clips": [
+    "pickup"
+   ]
+  },
+  {
    "Id": "M44",
    "Actor": "Max",
    "Title": "덥다",
@@ -2735,7 +2852,7 @@
    "Condition": "언제나",
    "Effect": "다음 호출부터 반영",
    "Stimulus": "대진 변경",
-   "Response": "딜런 선수 → G2, 노아 선수 → O20 기회, 맥스 선수 → 열기 +1",
+   "Response": "노아 선수 → O20 기회, 맥스 선수 → 열기 +1, 딜런은 불러도 거절",
    "Undo": "다시 바꾸기",
    "Limit": "-",
    "Anchor": "Chalkboard",
@@ -2751,7 +2868,7 @@
     "S40",
     "N20"
    ],
-   "Info": "비어퐁 대진표. 맥스는 칠판에 적힌 대로만 부른다. 선수로 불린 사람은 한동안 자기 자리를 비운다.",
+   "Info": "비어퐁 대진표. 맥스는 칠판에 적힌 대로만 부른다. 선수로 불린 사람은 한동안 자기 자리를 비운다. 딜런만 빼고.",
    "Button": "이름 두 개 바꾸기",
    "AltButton": "",
    "Disabled": ""
@@ -3046,13 +3163,13 @@
   {
    "Id": "O20",
    "Title": "빨간 음료 컵",
-   "Location": "홀 탁구대 오른쪽 옆",
+   "Location": "홀 탁구대 위, 네트 왼쪽",
    "Command": "넘어뜨리기",
    "Condition": "노아의 경기 중이고 옆에 헤드폰이 놓임",
-   "Effect": "헤드폰 젖음",
+   "Effect": "가득 참 → 쏟아짐 → 누군가 치우면 다시 섬",
    "Stimulus": "-",
-   "Response": "노아 N22",
-   "Undo": "회귀",
+   "Response": "노아 N22가 헤드폰을 말리러 간다. 경기가 끝나면 제이미 J73 또는 맥스 M45가 치운다.",
+   "Undo": "J73 · M45",
    "Limit": "성공 1회",
    "Anchor": "SpareHanger",
    "TargetAnchor": "",
@@ -3061,9 +3178,11 @@
    "ActionIds": [
     "N21",
     "N22",
-    "N24"
+    "N24",
+    "J73",
+    "M45"
    ],
-   "Info": "탁구대 옆에 놓인 음료 컵. 경기하는 사람은 소지품을 이 옆에 내려놓곤 한다. 젖으면 한동안 못 쓰겠지.",
+   "Info": "탁구대 위에 놓인 음료 컵. 경기하는 사람은 소지품을 이 옆에 내려놓곤 한다. 젖으면 한동안 못 쓰겠지.",
    "Button": "컵 넘어뜨리기",
    "AltButton": "",
    "Disabled": "지금 쏟아 봐야 젖을 게 없다."
@@ -3071,12 +3190,12 @@
   {
    "Id": "O21",
    "Title": "노아의 헤드폰",
-   "Location": "노아 → 빨간 컵 옆",
+   "Location": "노아 → 빨간 컵 옆 → 계단 쪽 협탁(바)",
    "Command": "없음 (컵과 함께 표시)",
    "Condition": "-",
-   "Effect": "착용 / 놓임 / 젖음",
+   "Effect": "착용 / 컵 옆 / 들고 감 / 바에서 건조",
    "Stimulus": "-",
-   "Response": "벗고 있으면 S51을 듣는다.",
+   "Response": "벗고 있으면 S51을 듣는다. 벗은 동안 노아는 맨머리 스프라이트.",
    "Undo": "회귀",
    "Limit": "-",
    "Anchor": "SpareHanger",
@@ -3120,6 +3239,31 @@
    "Button": "",
    "AltButton": "",
    "Disabled": ""
+  },
+  {
+   "Id": "O23",
+   "Title": "TV",
+   "Location": "거실 소파 맞은편 (러그 아래, 뒷면이 보임)",
+   "Command": "지직거리게 하기",
+   "Condition": "켜져 있고 지직거리는 중이 아님",
+   "Effect": "방송 → 3분 지직 → 방송 / 꺼짐",
+   "Stimulus": "TV 잡음",
+   "Response": "소파의 노아 N26이 채널을 돌린다. 제이미가 잠들면 노아 N27 또는 제스가 끈다.",
+   "Undo": "N26 또는 3분 뒤 자동",
+   "Limit": "-",
+   "Anchor": "Sofa",
+   "TargetAnchor": "",
+   "Floor": 1,
+   "GhostClip": "touch",
+   "ActionIds": [
+    "N26",
+    "N27",
+    "S13"
+   ],
+   "Info": "소파를 향해 켜져 있는 TV. 건드리면 화면이 지직거린다. 소파에 앉은 사람은 일어나서 채널을 돌리러 올 것이다. 누가 자고 있으면 꺼 버릴지도.",
+   "Button": "지직거리게 하기",
+   "AltButton": "",
+   "Disabled": "지금은 건드려도 소용없다."
   }
  ],
  "Forks": [
@@ -3202,7 +3346,7 @@
    "Result": "딜런이 돌아오고 휴대폰은 더 울릴 수 없다.",
    "Severity": "위험",
    "Signal": "딜런이 정문으로 들어옴",
-   "Recovery": "G2 경기(칠판)와 G3 물 챙기기로 대신한다."
+   "Recovery": "남은 빈틈은 G3 물 챙기기뿐이다. 휴대폰은 출발 직전에 쓴다."
   },
   {
    "Id": "F14",
@@ -3247,7 +3391,7 @@
    "Name": "제이미",
    "Reason": "사진 전에 얼룩진 티를 갈아입으려고 남자친구 방에 둔 티를 찾는다.",
    "Condition": "깨어 있음, 얼룩, 후드집업은 노아가 입음. 23시 이후 사진 소집.",
-   "Opportunity": "G1 휴대폰. (G3는 본인이 못 쓰고, 사진이 경기를 끝내 G2도 안 됨)",
+   "Opportunity": "G1 휴대폰. (G3는 본인이 못 씀)",
    "RouteText": "L05 또는 L03 → L14 → L16 → (L07 → L09 → L10 노아 후드) → L20 → L19",
    "Recovery": "딜런이 티를 가져다준다. 갈아입고 E1 닫힘.",
    "Discovery": "“잠깐, 이게 뭐야… 여기 사람 있어요!”",
@@ -3267,7 +3411,7 @@
    "Name": "맥스",
    "Reason": "공을 주우며 땀 범벅이 됐는데 창문은 노아가 닫았다. 딜런 티를 빌리러 간다.",
    "Condition": "열기 4, 노아가 닫은 창문.",
-   "Opportunity": "G1, G3 (G2는 맥스가 심판이라 불가)",
+   "Opportunity": "G1, G3",
    "RouteText": "L01·L02 → L07 → L09 → L10 → L11(닫힘) → L08 + L20",
    "Recovery": "딜런이 티를 가져다준다. 열기 0, E2 닫힘.",
    "Discovery": "“티 하나만… 어? 여기 사람 있어요!”",
@@ -3287,7 +3431,7 @@
    "Name": "제스",
    "Reason": "제이미가 잠들어 스피커를 끈 뒤 위층에서 음악이 들린다. 자던 친구가 깼다고 생각한다.",
    "Condition": "제이미 잠, 레코드가 새로 재생, 그 순간 딜런이 계단에 없음.",
-   "Opportunity": "G1, G2, G3",
+   "Opportunity": "G1, G3",
    "RouteText": "L05·L03·L06 → L17 → L18 → L23 → L24",
    "Recovery": "막히거나 덜컹을 놓치면 10분 뒤 레코드를 껐다 켜 다시.",
    "Discovery": "“잠깐, 옷장 안에서 났어. 괜찮아? … 여기 사람 있어요!”",
@@ -3307,7 +3451,7 @@
    "Name": "노아",
    "Reason": "바람 때문에 추워 견딜 수 없는데 제스가 딜런 방 옷장에 담요가 있다고 알려 준다.",
    "Condition": "헤드폰 젖음, 추위 3, 담요를 받지 않음.",
-   "Opportunity": "G2 (기본 :30 경기), G1, G3",
+   "Opportunity": "G1, G3",
    "RouteText": "L13 + L04·L07 → L09 → (L15 제이미 후드 또는 L11 거절) → L12",
    "Recovery": "안내를 못 들으면 5분마다 다시. 계단에서 막히면 담요를 받고 E4 닫힘.",
    "Discovery": "“담요가 어디… 어? 여기 사람 있어요!”",

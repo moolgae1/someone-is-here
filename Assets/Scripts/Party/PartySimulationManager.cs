@@ -23,7 +23,11 @@ namespace HouseParty
         public event Action Ending;
         bool paused;
         // Reading an object's card (PartyControls) holds the clock like the pause menu does.
-        public bool Paused { get => paused || popup != 0 || InCinematic; set => paused = value; }
+        public bool Paused { get => paused || held || popup != 0 || InCinematic; set => paused = value; }
+        // Clock controls beside the timer: hold, half speed, normal, one and a half.
+        bool held;
+        float speed = 1f;
+        public float Speed => held ? 0 : speed;
         public int Loop { get; private set; }
         public readonly List<string> Journal = new();
         public readonly HashSet<EndingId> Discoveries = new();
@@ -108,10 +112,13 @@ namespace HouseParty
         void Update()
         {
             UpdateCinematic();
+            UpdateMusic();
+            UpdateSound();
+            SpeedKeys();
             HandleControls();
             // On the first night the party clock waits for the ghost to come downstairs.
             if (!Paused && !State.Ended && ClockRunning)
-                AdvanceFrame(Time.deltaTime);
+                AdvanceFrame(Time.deltaTime * speed);
             UpdateProps();
         }
 
@@ -260,6 +267,7 @@ namespace HouseParty
             else Move(npc, destination, travel);
             ActionStarted?.Invoke(npc, id);
             if (!row.Idle) Log(who, id + " " + row.Title);
+            if (Opening(npc)) Sfx("wardrobe_open", 2);
             if (row.Idle || Opening(npc) || id is "S62" or "N41" or "J52" or "M21" or "M14") return;
             Speak(who, line ?? row.Line, id is "S31" or "D70" or "J50" or "S60" or "N40" or "M20" ? 3 : 1);
         }
@@ -312,6 +320,7 @@ namespace HouseParty
             {
                 State.OnSofa = true;
                 State.Shush = true;
+                State.TvOffPending = State.TvOn;
                 npc.Until = 0;
                 if (State.Hoodie == HoodieState.Sofa)
                 {
@@ -378,19 +387,35 @@ namespace HouseParty
                     RestoreBall();
                     AddHeat(); // L01
                     break;
+                case "J11": Sfx("bottle_pour", 1, .5f); break;
                 case "M40":
+                    Sfx("window_open", 1);
                     State.WindowOpen = true;
                     State.CoolAt = Now + Rules.CoolMinutes;
                     break;
                 case "S12":
+                    Sfx("fan_start", 1);
                     State.Wind = true;
                     State.JessHotUntil = Now + Rules.JessHotMinutes;
                     break;
                 case "S13":
                     State.SpeakerOff = true;
                     State.FastUntil = 0;
+                    // If Noah has not got to the TV yet, Jess switches it off with the music.
+                    if (State.TvOn && this[Noah].ActionId != "N27")
+                    {
+                        State.TvOn = State.TvOffPending = false;
+                        Log(Jess, "TV도 껐다.");
+                    }
                     break;
-                case "S20": State.NeonAt = -1; break;
+                case "N22": State.Headphones = HeadphoneState.Drying; break;
+                case "N26": State.TvStaticUntil = 0; break;
+                case "N27": State.TvOn = State.TvOffPending = false; break;
+                case "J73": case "M45": State.CupSpilt = false; break;
+                case "S20":
+                    State.NeonAt = -1;
+                    Sfx("neon_off", 1);
+                    break;
                 case "S32": FinishPhoto(); break;
                 case "S61": State.JessRetryAt = Now + Rules.SearchCooldown; break;
                 case "S62": ReturnJess(false); return;

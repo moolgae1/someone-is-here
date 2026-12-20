@@ -81,6 +81,7 @@ namespace HouseParty
         void FinishPhoto()
         {
             State.PhotoAt = Now + Rules.PhotoCooldown;
+            Sfx("neon_off", 1);
             State.NeonAt = State.PhotoStart = -1;
             foreach (var who in State.Ready)
             {
@@ -126,8 +127,11 @@ namespace HouseParty
             State.Round = true;
             State.RoundEnd = Now + PartyActions.Get("M01").Minutes;
             Pulse(Max, "M01");
-            string call = State.Practice ? PartyActions.Get("M02").Line :
-                $"{NameOf(State.First)}, {NameOf(State.SecondPlayer)}! 너희 차례야!";
+            // Dylan is always asked and always begs off, so his partner plays alone.
+            bool dylanUp = State.First == PongPlayer.Dylan || State.SecondPlayer == PongPlayer.Dylan;
+            string call = dylanUp ? PartyActions.Get("M02").AlternateLine
+                : State.Practice ? PartyActions.Get("M02").Line
+                : $"{NameOf(State.First)}, {NameOf(State.SecondPlayer)}! 너희 차례야!";
             Begin(Max, "M02", line: call);
             Invite(State.First);
             Invite(State.SecondPlayer);
@@ -137,6 +141,12 @@ namespace HouseParty
         {
             if (player == PongPlayer.Me) return;
             var who = (Guest)player;
+            if (who == Dylan)
+            {
+                // He will not leave the stairs for a game.
+                if (DylanAtStairs) Pulse(Dylan, "D20");
+                return;
+            }
             if (who != Max && !this[who].Free) return;
             State.Players.Add(player);
             if (who != Max) Begin(who, PartyActions.Data.Actors[(int)who].MatchAction);
@@ -369,6 +379,7 @@ namespace HouseParty
                 {
                     State.WindowOpen = false;
                     State.NoahClosedWindow = true;
+                    Sfx("window_close", 1);
                 }
             }
             else if (State.WindStage == 2 && State.Wind)
@@ -390,6 +401,33 @@ namespace HouseParty
                     line: State.Ball == BallState.UnderFridge ? null : "");
             HeatReactions();
             ColdReactions();
+            TvReactions();
+            CupReactions();
+        }
+
+        // Noah watches from the sofa. He fixes a scrambled picture, and switches the set off
+        // once Jamie is asleep beside him.
+        void TvReactions()
+        {
+            var noah = this[Noah];
+            bool seated = noah.Free && noah.Floor == 1 && !State.Active(Signal.Photo);
+            if (State.TvOffPending && State.TvOn)
+            {
+                if (!seated) return;
+                State.TvOffPending = false;
+                Begin(Noah, "N27");
+                return;
+            }
+            if (State.TvStatic && seated) Begin(Noah, "N26");
+        }
+
+        // Someone mops up the spilt cup once the match is over: Jamie if she is free, otherwise Max.
+        void CupReactions()
+        {
+            if (!State.CupSpilt || State.Round || State.Active(Signal.Photo)) return;
+            if (this[Jamie].ActionId == "J73" || this[Max].ActionId == "M45") return;
+            if (this[Jamie].Free && !State.Asleep && this[Jamie].Floor == 1) Begin(Jamie, "J73");
+            else if (this[Max].Free && this[Max].Floor == 1 && State.Ball == BallState.Table) Begin(Max, "M45");
         }
 
         void Hints()
@@ -423,6 +461,7 @@ namespace HouseParty
                 StairEntered?.Invoke(npc);
                 if (CanBlockStairs) { Block(who, false); return; }
                 if (this[Dylan].RootId == "D30") State.PhoneHelped = true;
+                Sfx("stairs_up", 1, .6f);
                 Begin(who, route.Upstairs);
                 return;
             }

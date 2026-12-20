@@ -78,6 +78,9 @@ namespace HouseParty
             }
             effects = new PartyEffects(transform);
             InitRoomProps();
+            // These objects get their places from props created at run time.
+            if (map.CupSpot) anchors[20] = anchors[21] = map.CupSpot;
+            if (map.Tv) anchors[23] = map.Tv;
         }
 
         static AudioClip CreateRattle()
@@ -134,8 +137,15 @@ namespace HouseParty
 
         void UpdateProps()
         {
+            // Two short rattles, each the length of the knock sound.
             float t = Time.time - shakeTime;
-            map.Closet_2F.position = closetOrigin + Vector3.right * (t < .32f ? Mathf.Sin(t * 74) * .045f : 0);
+            bool rattling = t >= 0 && t < ShakeLength || t >= ShakeGap && t < ShakeGap + ShakeLength;
+            map.Closet_2F.position = closetOrigin + Vector3.right * (rattling ? Mathf.Sin(t * 74) * .045f : 0);
+            if (shakeAgain && t >= ShakeGap)
+            {
+                shakeAgain = false;
+                Sfx("wardrobe_shake", 2);
+            }
             // Dylan pockets the phone and takes it outside with him.
             bool taken = State.PhoneUsed && this[Dylan].ActionId != "D30";
             phoneView.sortingOrder = phoneOrder;
@@ -147,7 +157,8 @@ namespace HouseParty
                 else if (!Paused && !State.Ended) map.FanWings.Rotate(0, 0, 380f * Time.deltaTime);
             }
             ballView.sortingOrder = State.Ball is BallState.Carried or BallState.Placing ? 2 : ballOrder;
-            if (punchBowl) punchBowl.sprite = State.BottleUsed && spikedPunch ? spikedPunch : plainPunch;
+            // Cloudy only while the strong drink is waiting in the bowl. Clear again once Jamie has drunk it.
+            if (punchBowl) punchBowl.sprite = State.StrongPunch && spikedPunch ? spikedPunch : plainPunch;
             bool lit = State.Active(Signal.NeonOn);
             neon.sprite = lit ? neonOnSprite : neonOffSprite;
             neonSwitch.sprite = lit ? neonSwitchOnSprite : neonSwitchOffSprite;
@@ -161,7 +172,7 @@ namespace HouseParty
         bool CanAct(int id) => id switch
         {
             2 => CanSkip, 4 => CanStrengthen, 5 => CanNeon, 6 => true, 7 => CanRoll, 8 => CanBuzz,
-            9 => !State.Ended, 10 => CanShake, 20 => CanSpill, _ => false
+            9 => !State.Ended, 10 => CanShake, 20 => CanSpill, 23 => CanGlitch, _ => false
         };
 
         void Act(int id)
@@ -184,6 +195,7 @@ namespace HouseParty
                 case 9: SetRecordPlaying(!State.Record); break;
                 case 10: ShakeCloset(); break;
                 case 20: SpillCup(); break;
+                case 23: GlitchTv(); break;
             }
         }
 
@@ -203,7 +215,8 @@ namespace HouseParty
             17 => State.Ball == BallState.UnderFridge ? "밑에 탁구공이 보인다" : "밑은 비어 있다",
             18 => WindowStatus,
             19 => "담요, " + BlanketStatus,
-            20 => HeadphoneStatus,
+            20 => (State.CupSpilt ? "쏟아져 있다" : "가득 차 있다") + ", 헤드폰은 " + HeadphoneStatus,
+            23 => TvStatus,
             _ => ""
         };
 
@@ -279,7 +292,11 @@ namespace HouseParty
             if (popup != 0)
             {
                 // The clock is held while the card is open. Space or Enter presses its button.
-                if (State.Ended || kb.escapeKey.wasPressedThisFrame) popup = 0;
+                if (State.Ended || kb.escapeKey.wasPressedThisFrame)
+                {
+                    popup = 0;
+                    Sfx("ui_back");
+                }
                 else if (Time.frameCount != popupFrame &&
                          (kb.spaceKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame)) PressCard();
                 return;
@@ -302,6 +319,7 @@ namespace HouseParty
             if (Paused) return;
             bool changed = Floor != lastFloor;
             lastFloor = Floor;
+            if (changed) Sfx(Floor == 2 ? "stairs_up" : "stairs_down");
             if (changed && Floor == 1 && !State.Visited)
             {
                 if (BeginDescent()) return;
@@ -322,6 +340,7 @@ namespace HouseParty
             if (!kb.spaceKey.wasPressedThisFrame) return;
             popup = selected;
             popupFrame = Time.frameCount;
+            Sfx("ui_click");
         }
 
         void PressCard()
@@ -329,7 +348,12 @@ namespace HouseParty
             int id = popup;
             var row = PartyActions.Data.ObjectFor(id);
             popup = 0;
-            if (row != null && !string.IsNullOrEmpty(row.Button) && CanAct(id)) Act(id);
+            if (row != null && !string.IsNullOrEmpty(row.Button) && CanAct(id))
+            {
+                Sfx("ui_confirm");
+                Act(id);
+            }
+            else Sfx("ui_back");
         }
 
         string Prompt => selected == 13 ? (Floor == 1 ? "2층으로 올라가기" : "1층으로 내려가기")
@@ -370,6 +394,7 @@ namespace HouseParty
             }
             if (!loadingTitle && !menuOpen && !notebook) DrawClock(w);
             var cam = Camera.main;
+            if (cam && !notebook && !menuOpen) DrawBroadcast(cam, scale);
             if (cam && !notebook && !menuOpen) DrawGauges(cam, scale);
             if (CanUseWorld && selected != 0 && cam)
             {
@@ -404,7 +429,7 @@ namespace HouseParty
                 : popup == 9 && State.Record && !string.IsNullOrEmpty(row.AltButton) ? row.AltButton : row.Button;
             if (string.IsNullOrEmpty(action)) action = "내 힘으론 움직일 수 없을 것 같다.";
 
-            Fill(new Rect(0, 43, w, h - 86), new Color(.06f, .03f, .06f, .55f));
+            Fill(new Rect(0, 43, w, h - 86), Backdrop);
             var box = new Rect(w / 2 - 160, h / 2 - 140, 320, 280);
             Panel(box);
             float x = box.x + 20, width = box.width - 40;
@@ -420,6 +445,32 @@ namespace HouseParty
             GUI.Label(new Rect(x, box.yMax - 26, width, 18), live ? "Space  실행     Esc  닫기" : "Esc  닫기", small);
             small.normal.textColor = Paper;
             if (CloseButton(new Vector2(box.xMax - 8, box.y + 8))) popup = 0;
+        }
+
+        // Faint lines above the TV, one at a time, like a set left on in the next room.
+        GUIStyle airText;
+        void DrawBroadcast(Camera cam, float scale)
+        {
+            if (Floor != 1 || !map.Tv || !State.TvOn) return;
+            var data = PartyActions.Data;
+            var lines = State.TvStatic ? data.BroadcastStatic : data.Broadcast;
+            if (lines == null || lines.Length == 0) return;
+            // A new line every 2.5 game minutes (five seconds), fading in and out. Static flickers faster.
+            float period = State.TvStatic ? .6f : 2.5f;
+            double clock = TimeInMinutes / period;
+            int index = (int)(clock % lines.Length);
+            float phase = (float)(clock - System.Math.Floor(clock));
+            float fade = Mathf.Clamp01(Mathf.Min(phase, 1 - phase) * 5);
+            if (State.TvStatic) fade = .55f + .45f * Mathf.Sin(Time.unscaledTime * 31);
+            airText ??= new GUIStyle(label) { font = RoundFont, fontSize = 12, wordWrap = true, alignment = TextAnchor.LowerCenter };
+            Vector3 p = cam.WorldToScreenPoint(map.Tv.position + new Vector3(0, .95f, 0)) / scale;
+            var rect = new Rect(p.x - 130, Screen.height / scale - p.y - 44, 260, 44);
+            // Two soft offset copies under the text make it look out of focus.
+            airText.normal.textColor = new Color(.05f, .1f, .08f, .30f * fade);
+            GUI.Label(new Rect(rect.x - 1.5f, rect.y + 1, rect.width, rect.height), lines[index], airText);
+            GUI.Label(new Rect(rect.x + 1.5f, rect.y + 1, rect.width, rect.height), lines[index], airText);
+            airText.normal.textColor = State.TvStatic ? new Color(.85f, .9f, 1f, .62f * fade) : new Color(.78f, 1f, .86f, .58f * fade);
+            GUI.Label(rect, lines[index], airText);
         }
 
         // Gauges ride above the three guests whose state the chains pass through.
@@ -453,7 +504,7 @@ namespace HouseParty
         void DrawBoard(float w, float h)
         {
             CardStyles();
-            Fill(new Rect(0, 43, w, h - 86), new Color(.06f, .03f, .06f, .55f));
+            Fill(new Rect(0, 43, w, h - 86), Backdrop);
             var box = new Rect(w / 2 - 160, h / 2 - 140, 320, 280);
             Panel(box);
             float x = box.x + 20, width = box.width - 40;
@@ -461,9 +512,19 @@ namespace HouseParty
             GUI.Label(new Rect(x, box.y + 14, width - 16, 32), "차례 칠판", cardTitle);
             cardButton.normal.textColor = Peach;
             GUI.Label(new Rect(x, box.y + 50, width, 36), State.Schedule + "\n바꿀 두 이름을 고르세요", cardButton);
+            // Each row reads  name  VS  name.
+            const float gap = 44;
+            float side = (width - gap) / 2;
+            cardTitle.fontSize = 17;
+            cardTitle.alignment = TextAnchor.MiddleCenter;
+            cardTitle.normal.textColor = Peach;
+            for (int row = 0; row < 3; row++)
+                GUI.Label(new Rect(x + side, box.y + 98 + row * 50, gap, 38), "VS", cardTitle);
+            cardTitle.fontSize = 24;
+            cardTitle.alignment = TextAnchor.MiddleLeft;
             for (int i = 0; i < 6; i++)
             {
-                var r = new Rect(x + (i % 2) * (width / 2 + 4), box.y + 98 + (i / 2) * 50, width / 2 - 4, 34);
+                var r = new Rect(x + (i % 2) * (side + gap), box.y + 98 + (i / 2) * 50, side, 34);
                 bool picked = boardFirst == i;
                 bool pressed = Chunky(r, NameOf(State.Board[i]), !picked, 16);
                 if (picked && GUI.Button(r, GUIContent.none, GUIStyle.none)) pressed = true;
@@ -493,7 +554,7 @@ namespace HouseParty
         {
             CardStyles();
             noteText ??= new GUIStyle(label) { fontSize = 12, alignment = TextAnchor.UpperLeft, normal = { textColor = Paper } };
-            Fill(new Rect(0, 43, w, h - 86), new Color(.06f, .03f, .06f, .55f));
+            Fill(new Rect(0, 43, w, h - 86), Backdrop);
             var box = new Rect(w / 2 - 250, 62, 500, h - 124);
             Panel(box);
             float x = box.x + 22, width = box.width - 44, y = box.y + 14;

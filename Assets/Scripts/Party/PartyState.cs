@@ -15,7 +15,8 @@ namespace HouseParty
     }
     public enum HoodieState { Sofa, Jamie, Noah, Cover }
     public enum BlanketState { Upstairs, Worn }
-    public enum HeadphoneState { Worn, Table, Drying }
+    // Worn → Table (beside the cup during his match) → Carried (soaked, on the way to the bar) → Drying.
+    public enum HeadphoneState { Worn, Table, Carried, Drying }
     public enum BallState { Table, Falling, Rolling, UnderFridge, Carried, Placing }
     public enum Zone { Hall, Living, Kitchen, Upstairs, Outside }
     internal enum RetrievalStep { None, Pull, ToTable, Place }
@@ -71,6 +72,13 @@ namespace HouseParty
         public int JessHotUntil { get; internal set; }
         public bool JessGuardsFan => Wind && Now < JessHotUntil;
         internal bool Shush;
+
+        // The TV faces the sofa. The ghost can only scramble it; the guests fix it or switch it off.
+        public bool TvOn { get; internal set; } = true;
+        public bool TvStatic => TvOn && Now < TvStaticUntil;
+        internal int TvStaticUntil;
+        internal bool TvOffPending;
+        public bool CupSpilt { get; internal set; }
 
         public HoodieState Hoodie { get; internal set; }
         public BlanketState Blanket { get; internal set; }

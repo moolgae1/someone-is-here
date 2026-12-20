@@ -98,6 +98,22 @@ static class Scenarios
             At(2359); Assert(m[Jamie].ActionId == "J54", "door still opening");
             m.AdvanceMinutes(1); Assert(m.Loop > 1 || s().Now == 21 * 60, "regress");
         }, false);
+        Test("13 TV 잡음과 컵 치우기", () =>
+        {
+            At(2105); Assert(m.CanGlitch, "tv on"); m.GlitchTv();
+            Assert(m[Noah].ActionId == "N26" && s().TvStatic, "noah goes to the tv");
+            At(2107); Assert(!s().TvStatic && s().TvOn && Find("이거 왜 이래?") == 2105, "fixed");
+            At(2112); m.SpillCup();
+            Assert(s().CupSpilt && s().Headphones == HeadphoneState.Carried && m[Noah].ActionId == "N22", "noah leaves to dry");
+            At(2115); Assert(s().Headphones == HeadphoneState.Drying && s().CanHear, "drying at the bar");
+            At(2122); Assert(!s().CupSpilt && (Find("J73") > 0 || Find("M45") > 0), "someone cleaned the cup");
+        }, false);
+        Test("14 제이미가 잠들면 TV를 끈다", () =>
+        {
+            At(2140); m.StrengthenPunch();
+            At(2226); m.SkipSong(); At(2236); m.SkipSong();
+            At(2250); Assert(s().Asleep && !s().TvOn && !m.CanGlitch, "tv off");
+        }, false);
         // 무작위 입력으로도 예외 없이 돌고, 기본 불변식을 지키는지 본다.
         Test("12 무작위 입력 200회차", () =>
         {
@@ -109,7 +125,7 @@ static class Scenarios
                 for (int t = 0; t < 180 && !m.State.Ended; t++)
                 {
                     var st = m.State;
-                    if (r.Next(3) == 0) switch (r.Next(9))
+                    if (r.Next(3) == 0) switch (r.Next(10))
                     {
                         case 0: m.SkipSong(); break;
                         case 1: m.SpillCup(); break;
@@ -120,6 +136,7 @@ static class Scenarios
                         case 6: m.BuzzPhone(); break;
                         case 7: m.SetRecordPlaying(!st.Active(Signal.RecordPlaying)); break;
                         case 8: m.ShakeCloset(); break;
+                        case 9: m.GlitchTv(); break;
                     }
                     for (int k = 0; k < 2; k++) m.Advance(30);
                     if (m.Loop > 0 && m.State.Now == 21 * 60 && t > 0) break; // midnight regress

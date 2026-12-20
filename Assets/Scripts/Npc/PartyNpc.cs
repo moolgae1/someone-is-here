@@ -22,7 +22,7 @@ namespace HouseParty
         public string LastLine { get; internal set; }
         internal PartyAction Action { get; private set; }
         internal bool Free => Action == null || Action.Idle;
-        internal bool InPong => RootId == PartyActions.Data.Actors[(int)identity].MatchAction;
+        internal bool InPong => RootId.Length > 0 && RootId == PartyActions.Data.Actors[(int)identity].MatchAction;
         internal bool NeedsSeat;
         readonly List<(Vector2 point, int floor, float distance)> path = new();
         int segment;

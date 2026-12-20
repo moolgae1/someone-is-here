@@ -127,6 +127,11 @@ namespace HouseParty
         public bool ClockRunning => true;
         void BeginIntro() { }
         void UpdateCinematic() { }
+        void UpdateMusic() { }
+        void SpeedKeys() { }
+        void UpdateSound() { }
+        bool shakeAgain;
+        bool Sfx(string name, int floor = 0, float volume = 1f) => false;
         public readonly List<string> Notices = new();
         void InitializeControls() { }
         void ResetControls() { }

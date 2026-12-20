@@ -16,6 +16,12 @@ namespace HouseParty
         public Transform Desk_2F, Bed_2F, Nightstand, HallCabinet, RecordDrawer_2F;
         public Transform BedsidePlant, RecordConsole, HallSideboard, LaundryBasket;
 
+        // Created at run time by PartyRoomProps: the TV in front of the sofa and the spot on the
+        // table where the red cup and Noah's headphones sit.
+        [System.NonSerialized] public Transform Tv, CupSpot;
+
+        public void AddFurniture(Transform item) => Register(Floor1, downstairs, item);
+
         public Transform InteractionAnchor(string field) => field switch
         {
             nameof(Fan) => Fan, nameof(Speaker) => Speaker, nameof(PunchCounter) => Bottle ? Bottle : PunchCounter,
@@ -126,7 +132,7 @@ namespace HouseParty
         Vector2 Resolve(PartyNpc npc, Place place) => place switch
         {
             // Jamie watches from the left of the table, away from the front door.
-            Place.Hall => At(BeerPongTable, -3.65f, -.1f),
+            Place.Hall => At(BeerPongTable, -3.15f, -.45f),
             Place.Kitchen => Approach(At(KitchenCounter, 0, -1.60f), above: false),
             Place.Fridge => At(FridgeGapAnchor, 0, -.55f),
             Place.TableSide => At(BeerPongTable, 3.55f, .64f),
@@ -139,7 +145,11 @@ namespace HouseParty
             Place.SpareHanger => At(SpareHanger, .60f, .47f),
             Place.Window => At(Window, -.45f, -1.75f),
             Place.Fan => At(Fan, 1.3f, -.3f),
-            Place.Cup => At(SpareHanger, .60f, .47f),
+            Place.Cup => At(BeerPongTable, -.65f, 1.07f),
+            // Between the rug and the TV, facing the screen.
+            Place.Tv => Tv ? At(Tv, 0, 1.45f) : At(Sofa, 0, -1.9f),
+            // The side table by the stairs wall where wet headphones are left to dry.
+            Place.Bar => At(CoffeeTable, -.3f, 2.05f),
             Place.Sofa or Place.Hoodie => Approach(At(Hoodie, 0, -1.48f), above: false),
             Place.Stairs => Landing1,
             Place.Waiting => At(Stairs_1F, -.45f, -2.36f),

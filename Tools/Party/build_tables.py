@@ -14,11 +14,12 @@ ACTOR = {"J": "Jamie", "D": "Dylan", "S": "Jess", "N": "Noah", "M": "Max"}
 SPRITE = {a["Id"]: a["SpriteId"] for a in OLD["Actors"]}
 
 PLACES = {
-    "Here": "J10 J14 J30 J51 J64 J65 J71 D10 D51 D61 D72 S03 S30 S50 S51 N11 N13 N16 N19 N21 N22 N23 N24 N25 N41 M01 M10 M12 M21 M42 M44 S11",
-    "Hall": "J01 J61", "Kitchen": "J11 J12 J13 J52 J60 D21", "Pong": "J20 D20 S40 N20 M02 M03",
+    "Tv": "N26 N27", "Bar": "N22", "Cup": "J73 M45",
+    "Here": "J10 J14 J30 J51 J64 J65 J71 D10 D51 D61 D72 S03 S30 S50 S51 N11 N13 N16 N19 N21 N23 N24 N25 N41 M01 M10 M12 M21 M42 M44 S11",
+    "Hall": "J01 J61", "Kitchen": "J11 J12 J13 J52 J60 D21", "Pong": "J20 S40 N20 M02 M03", "Guard": "D01 D02 D36 D20",
     "Neon": "J40 S31 S32 M13", "Hoodie": "J41", "Sofa": "N01 N02 N10 N30",
     "Stairs": "J50 S60 N40 M20", "Closet": "J53 J54 D50 S63 N42 N43 M22 M23",
-    "Rest": "J70 J72", "Guard": "D01 D02 D36", "PhotoEdge": "D40", "Phone": "D30",
+    "Rest": "J70 J72", "PhotoEdge": "D40", "Phone": "D30",
     "Outside": "D34 D35", "Hallway": "D70", "Window": "N15 M40", "Fan": "S12",
     "DJ": "S01 S02 S13 S61", "Switch": "S20", "Bedroom": "S62", "Fridge": "M11 M14 M43",
     "TableSide": "M30", "Board": "M31",
@@ -28,15 +29,15 @@ NEXT = {"J11": "J12", "J12": "J13", "J51": "J52", "D30": "D34", "D34": "D35", "D
         "M02": "M03", "M11": "M14", "S11": "S12"}
 CLIPS = {
     "J41": ["hood_on", "hood_walk"], "J52": ["wipe", "idle"], "J72": ["sit", "stain_sit"],
-    "D21": ["carry", "give"], "D34": ["walk"], "D35": ["idle"], "D36": ["walk"], "D70": ["carry", "give"], "D72": ["give"],
+    "D20": ["talk"], "D21": ["carry", "give"], "D34": ["walk"], "D35": ["idle"], "D36": ["walk"], "D70": ["carry", "give"], "D72": ["give"],
     "S12": ["switch"], "S13": ["switch", "dj"], "S51": ["talk"],
     "N13": ["idle"], "N15": ["reach"], "N16": ["shiver"], "N19": ["shiver", "hood_shiver"],
-    "N21": ["reach"], "N22": ["reach"], "N23": ["walk"], "N24": ["listen"], "N25": ["listen"],
+    "N21": ["reach"], "N22": ["reach"], "N26": ["reach"], "N27": ["reach"], "J73": ["wipe"], "M45": ["pickup"], "N23": ["walk"], "N24": ["listen"], "N25": ["listen"],
     "N41": ["blocked", "blanket_idle", "blanket_walk", "blanket_sit"],
     "M11": ["idle", "walk"], "M14": ["pickup", "walk", "reach"], "M20": ["walk"], "M21": ["blocked", "idle"],
     "M22": ["walk"], "M23": ["open", "shock"], "M40": ["walk", "reach"], "M42": ["idle"], "M43": ["toast"], "M44": ["idle"],
 }
-TWO_LINES = {"S61", "N15", "N16"}
+TWO_LINES = {"S61", "N15", "N16", "M02"}
 ROUTES = {
     "E1": ("Jamie", "J50", "J53", "J54", "J51", ["흰 티와 사진", "얼룩은 23시 칵테일에서, 후드집업은 노아에게", "딜런이 계단을 비운 사이 네온 켜기"]),
     "E2": ("Max", "M20", "M22", "M23", "M21", ["공을 주울수록 더운 맥스", "노아가 창문을 닫게 두기", "열기 4가 될 때 딜런 비우기"]),
@@ -53,7 +54,7 @@ BIND = {  # 오브젝트 → (PartyMap 기준점, TargetAnchor, 층, 관련 행�
     "O11": ("Hoodie", "", 1, "N10 J41 J70"), "O12": ("KitchenCounter", "", 1, "J10 J11 J12 J13"),
     "O13": ("Stairs_1F", "", 0, "D01 D10 J50 M20 S60 N40"), "O15": ("FrontDoor", "", 1, "D34 D35 D36"),
     "O17": ("Fridge", "", 1, "M11 M14 M43"), "O18": ("Window", "", 1, "M40 M42 N15 N16"),
-    "O19": ("HallCabinet", "", 2, "D70 D72 N41"), "O20": ("SpareHanger", "", 1, "N21 N22 N24"),
+    "O19": ("HallCabinet", "", 2, "D70 D72 N41"), "O20": ("SpareHanger", "", 1, "N21 N22 N24 J73 M45"), "O23": ("Sofa", "", 1, "N26 N27 S13"),
     "O21": ("SpareHanger", "", 1, "N21 N22 N23 N24 N25"), "O22": ("HallCabinet", "", 2, "D70 D72 J52 M21"),
 }
 
@@ -116,10 +117,15 @@ for (i, who, reason, cond, gap, chain, fail, moment) in R.ENDINGS:
                     "Blocked": b, "Hints": hints})
 rules = dict(OLD["Rules"])
 for k in ("ColdAfter", "WarmAfter", "RemindAt"): rules.pop(k, None)
-rules.update(StairsFreeDuring=["D20", "D21", "D30", "D34", "D35", "D36", "D50"], ClosetGuard="D50", ClosetGuards=["D50"],
+rules.update(StairsFreeDuring=["D21", "D30", "D34", "D35", "D36", "D50"], ClosetGuard="D50", ClosetGuards=["D50"],
              HeatWindow=2, HeatToast=3, HeatMax=4, CoolMinutes=8, JessHotMinutes=8,
-             ColdStep=6, ColdMax=3, ColdRetry=5, HintAfter=21 * 60 + 20)
-data = {"Version": 3, "Rules": rules, "Actors": OLD["Actors"], "Actions": actions, "Objects": objects,
+             ColdStep=6, ColdMax=3, ColdRetry=5, HintAfter=21 * 60 + 20, TvStaticMinutes=3)
+air = {"Broadcast": R.BROADCAST, "BroadcastStatic": R.BROADCAST_STATIC}
+if OUT.exists() and "--reset-cards" not in sys.argv:
+    saved = json.loads(OUT.read_text(encoding="utf-8"))
+    air = {k: saved.get(k) or v for k, v in air.items()}
+actors = [dict(a, MatchAction="") if a["Id"] == "Dylan" else a for a in OLD["Actors"]]  # 딜런은 경기에 나오지 않는다
+data = {**air, "Version": 3, "Rules": rules, "Actors": actors, "Actions": actions, "Objects": objects,
         "Forks": forks, "Endings": endings}
 OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 print(len(actions), "actions", len(objects), "objects", len(forks), "forks")

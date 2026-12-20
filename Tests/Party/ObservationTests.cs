@@ -121,6 +121,59 @@ Test("11 자정에 걸림", () =>
     At(2359); Assert(m[Jamie].ActionId == "J54", "door still opening");
     m.AdvanceMinutes(1); Assert(m.Loop > 1 || s().Now == 21 * 60, "regress");
 });
+Test("13 TV 잡음과 컵 치우기", () =>
+{
+    At(2105); Assert(m.CanGlitch, "tv on"); m.GlitchTv();
+    Assert(m[Noah].ActionId == "N26" && s().TvStatic, "noah goes to the tv");
+    At(2107); Assert(!s().TvStatic && s().TvOn && Find("이거 왜 이래?") == 2105, "fixed");
+    At(2112); m.SpillCup();
+    Assert(s().CupSpilt && s().Headphones == HeadphoneState.Carried && m[Noah].ActionId == "N22", "noah leaves to dry");
+    At(2115); Assert(s().Headphones == HeadphoneState.Drying && s().CanHear, "drying at the bar");
+    At(2122); Assert(!s().CupSpilt && (Find("J73") > 0 || Find("M45") > 0), "someone cleaned the cup");
+});
+Test("14 제이미가 잠들면 TV를 끈다", () =>
+{
+    At(2140); m.StrengthenPunch();
+    At(2226); m.SkipSong(); At(2236); m.SkipSong();
+    At(2250); Assert(s().Asleep && !s().TvOn && !m.CanGlitch, "tv off");
+});
+// 무작위 입력으로도 예외 없이 돌고, 기본 불변식을 지키는지 본다.
+Test("12 무작위 입력 200회차", () =>
+{
+    var endings = new int[5];
+    for (int seed = 0; seed < 200; seed++)
+    {
+        m.Restart();
+        var r = new Random(seed);
+        for (int t = 0; t < 180 && !m.State.Ended; t++)
+        {
+            var st = m.State;
+            if (r.Next(3) == 0) switch (r.Next(10))
+            {
+                case 0: m.SkipSong(); break;
+                case 1: m.SpillCup(); break;
+                case 2: m.SetNeon(true); break;
+                case 3: m.StrengthenPunch(); break;
+                case 4: m.SwapBoard(r.Next(6), r.Next(6)); break;
+                case 5: m.RollBall(); break;
+                case 6: m.BuzzPhone(); break;
+                case 7: m.SetRecordPlaying(!st.Active(Signal.RecordPlaying)); break;
+                case 8: m.ShakeCloset(); break;
+                case 9: m.GlitchTv(); break;
+            }
+            for (int k = 0; k < 2; k++) m.Advance(30);
+            if (m.Loop > 0 && m.State.Now == 21 * 60 && t > 0) break; // midnight regress
+            st = m.State;
+            Assert(st.Heat is >= 0 and <= 4 && st.Cold is >= 0 and <= 3 && st.Drunkenness <= 5 && st.FastSongsLeft >= 0, $"seed {seed} gauges");
+            Assert(!(st.Round && st.Ball != BallState.Table), $"seed {seed} ball in round");
+            foreach (Guest g in Enum.GetValues(typeof(Guest)))
+                Assert(!string.IsNullOrEmpty(m[g].ActionId) && !float.IsNaN(m[g].Position.x), $"seed {seed} {g} idle state");
+            Assert(!(st.Asleep && m[Jamie].RootId == "J50"), $"seed {seed} asleep jamie climbing");
+        }
+        endings[(int)m.State.Ending]++;
+    }
+    Console.WriteLine($"    무작위 200회차 결과: 미발견 {endings[0]}, E1 {endings[1]}, E2 {endings[2]}, E3 {endings[3]}, E4 {endings[4]}");
+});
 
 m.Restart();
 output.AppendLine(passed+" passed, "+failed+" failed");

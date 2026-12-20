@@ -17,13 +17,16 @@ namespace HouseParty
 
         public void StrengthenPunch()
         {
-            if (CanStrengthen) State.BottleUsed = State.StrongPunch = true;
+            if (!CanStrengthen) return;
+            State.BottleUsed = State.StrongPunch = true;
+            Sfx("bottle_pour", 1);
         }
 
         public void SetNeon(bool on)
         {
             if (!on || !CanNeon) return;
             State.NeonAt = Now;
+            Sfx("neon_on", 1);
             Photo();
         }
 
@@ -42,8 +45,22 @@ namespace HouseParty
         public void SpillCup()
         {
             if (!CanSpill) return;
-            State.Headphones = HeadphoneState.Drying;
-            Pulse(Noah, "N22", priority: 3); // L13
+            State.CupSpilt = true;
+            Sfx("beerpong_plop", 1);
+            // L13: Noah grabs the soaked headphones and leaves the match to dry them at the bar.
+            State.Headphones = HeadphoneState.Carried;
+            Begin(Noah, "N22");
+        }
+
+        // O23: the picture breaks up for a few minutes unless someone on the sofa fixes it.
+        public bool CanGlitch => !State.Ended && State.TvOn && !State.TvStatic;
+        public void GlitchTv()
+        {
+            if (!CanGlitch) return;
+            State.TvStaticUntil = Now + PartyState.Rules.TvStaticMinutes;
+            Notice("TV 화면이 지직거린다.");
+            Sfx("neon_on", 1, .6f); // click and crackle
+            TvReactions();
         }
 
         public void RollBall()
@@ -52,6 +69,7 @@ namespace HouseParty
             State.Rolled = true;
             State.RoundAt += PartyState.Rules.BounceDelay;
             State.Ball = BallState.Falling;
+            Sfx("pingpong_bounces", 1);
             rollStart = TimeInMinutes;
             landingTime = rollStart + (1 - fraction) * .30;
             gapTime = rollStart + (1 - fraction) * .55;
@@ -150,6 +168,7 @@ namespace HouseParty
         {
             if (!CanBuzz) return;
             State.BuzzUntil = Now + PartyState.Rules.BuzzMinutes;
+            Sfx("phone_vibrate_ring", 1);
             var noah = this[Noah];
             if (noah.ActionId is "N01" or "N02" or "N30" && noah.Floor == 1 &&
                 (noah.Position - (Vector2)map.Sofa.position).sqrMagnitude <= 3)
@@ -162,6 +181,7 @@ namespace HouseParty
         {
             if (State.Ended || State.Record == on) return;
             State.Record = on;
+            if (on) Sfx("record_needle", 2);
             Music();
         }
 
@@ -170,7 +190,9 @@ namespace HouseParty
             if (!CanShake) return;
             State.ShakeAt = Now;
             shakeTime = Time.time;
-            sound.PlayOneShot(rattle);
+            // The door rattles twice. The second knock is played from UpdateProps.
+            shakeAgain = Sfx("wardrobe_shake", 2);
+            if (!shakeAgain) sound.PlayOneShot(rattle);
             if (!State.Listening) return;
             State.ListenUntil = 0;
             if (ClosetGuarded) Block(Jess, true);
@@ -188,9 +210,11 @@ namespace HouseParty
         public string FanStatus => !State.Wind ? "벽 쪽, 제스가 춤춘 뒤에 튼다"
             : State.JessGuardsFan ? $"소파 쪽, 제스가 {State.JessHotUntil - Now}분 더 못 끄게 한다" : "소파 쪽, 노아가 추우면 끈다";
         public string BlanketStatus => State.HasBlanket ? "노아가 두르고 있다" : "2층 복도 수납장";
+        public string TvStatus => !State.TvOn ? "꺼져 있다" : State.TvStatic ? "지직거리는 중" : "방송이 나오고 있다";
         public string HeadphoneStatus => State.Headphones switch
         {
-            HeadphoneState.Table => "빨간 컵 옆에 놓여 있다", HeadphoneState.Drying => "젖어서 말리는 중, 노아가 말을 듣는다",
+            HeadphoneState.Table => "빨간 컵 옆에 놓여 있다", HeadphoneState.Carried => "젖었다. 노아가 말리러 들고 간다",
+            HeadphoneState.Drying => "바에서 말리는 중, 노아가 말을 듣는다",
             _ => "노아가 쓰고 있다, 말이 안 들린다"
         };
         public string PunchStatus => (State.StrongPunch ? "독함" : "보통") + ", " +

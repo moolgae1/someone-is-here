@@ -16,6 +16,8 @@ namespace HouseParty
             public int fps = 0;
             public bool loop = false;
             [NonSerialized] public Sprite[] frames;
+            // Noah only: the same row drawn without his headphones.
+            [NonSerialized] public Sprite[] bare;
         }
 
         readonly Dictionary<(string clip, string direction), Row> rows = new();
@@ -115,6 +117,19 @@ namespace HouseParty
                         variants[(prefix, row.clip.Substring(prefix.Length))] = row.clip;
             }
 
+            if (npc.identity == Guest.Noah)
+            {
+                try
+                {
+                    foreach (var row in ReadAtlas(id + "_off"))
+                        if (rows.TryGetValue((row.clip, row.direction), out var worn)) worn.bare = row.frames;
+                }
+                catch (Exception error)
+                {
+                    Debug.LogWarning("헤드폰을 벗은 노아 시트를 읽지 못했습니다. " + error.Message, this);
+                }
+            }
+
             // The old NPC boxes have a nonuniform scale and a per-guest tint. Keep the scene anchors,
             // material and sorting intact, with the actual art centred over the old footprint.
             view = new GameObject(id + " sprites").AddComponent<SpriteRenderer>();
@@ -163,6 +178,9 @@ namespace HouseParty
             view.flipX = false;
             view.sprite = ghostFrames[0];
         }
+
+        Sprite[] Frames(Row row) =>
+            row.bare != null && game != null && game.State != null && game.State.CanHear ? row.bare : row.frames;
 
         // Cinematics turn the ghost toward the camera while the game is held.
         internal void FaceFront()
@@ -252,7 +270,7 @@ namespace HouseParty
                     case "D21" when left > 1: return "carry";
                     case "M14" when arriving: return "reach";
                     case "S61" when !arriving: return "blocked";
-                    case "D30" or "N10" or "N15" or "S12" or "S13" or "S20" or "S63" or "M02" or "M40" or "M43" when arriving:
+                    case "D30" or "N10" or "N15" or "N22" or "N26" or "N27" or "J73" or "M45" or "S12" or "S13" or "S20" or "S63" or "M02" or "M40" or "M43" when arriving:
                         return npc.Action.Clips[0];
                 }
                 return "walk";
@@ -311,7 +329,7 @@ namespace HouseParty
             if (game == null || !game.Paused || game.InCinematic) elapsed += Time.deltaTime;
             if (reaction != null && elapsed * reaction.fps < 8 && state?.Ended != true)
             {
-                view.sprite = reaction.frames[(int)(elapsed * reaction.fps)];
+                view.sprite = Frames(reaction)[(int)(elapsed * reaction.fps)];
                 return;
             }
             reaction = null;
@@ -334,7 +352,7 @@ namespace HouseParty
                 }
             }
             int frame = (int)(elapsed * playing.fps);
-            view.sprite = playing.frames[playing.loop ? frame % 8 : Mathf.Min(frame, 7)];
+            view.sprite = Frames(playing)[playing.loop ? frame % 8 : Mathf.Min(frame, 7)];
         }
     }
 }

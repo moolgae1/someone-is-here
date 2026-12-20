@@ -11,7 +11,10 @@ namespace HouseParty
         readonly Sprite[] openWindows = new Sprite[4];
         readonly Sprite[] snowfall = new Sprite[12];
         SpriteRenderer windowGlass, snow, breeze, frontDoorView;
-        SpriteRenderer carriedItem, storedBlanket, storedTee, redCup, headphones;
+        SpriteRenderer carriedItem, storedBlanket, storedTee, redCup, headphones, dryingHeadphones, tvView;
+        Sprite headphonesDrying;
+        // One art pixel of the supplied props, in world units (1 / 27.57).
+        const float PropPixelsPerUnit = 27.57f;
         SpriteRenderer sofaHoodie, movingHoodie, noahView, jamieView, closetOpen;
         Sprite doorShut, doorAjar, blanketArt, teeArt, cupFull, cupSpilt, headphonesDry, headphonesWet;
         SpriteRenderer ActiveHoodieView { get; set; }
@@ -84,13 +87,43 @@ namespace HouseParty
             storedTee.transform.localPosition = new Vector3(.44f, -.55f, 0);
 
             // O20 and O21 share the anchor beside the table (formerly the spare hanger).
-            cupFull = CupArt(false);
-            cupSpilt = CupArt(true);
-            headphonesDry = HeadphoneArt(false);
-            headphonesWet = HeadphoneArt(true);
-            redCup = RoomLayer(map.SpareHanger, cupFull, -1);
-            headphones = RoomLayer(map.SpareHanger, headphonesDry, 0, "Noah's headphones");
-            headphones.transform.localPosition = new Vector3(.42f, -.06f, 0);
+            // Supplied art when present, the old code-drawn props otherwise.
+            cupFull = PropArt("cup_full") ?? CupArt(false);
+            cupSpilt = PropArt("cup_spilled") ?? CupArt(true);
+            headphonesDry = PropArt("headphones_dry") ?? HeadphoneArt(false);
+            headphonesWet = PropArt("headphones_wet") ?? HeadphoneArt(true);
+            headphonesDrying = PropArt("headphones_drying") ?? headphonesWet;
+
+            // The cup stands on the table left of the net; the headphones lie beside it.
+            map.CupSpot = new GameObject("Red cup spot").transform;
+            map.CupSpot.SetParent(map.BeerPongTable.parent, true);
+            map.CupSpot.position = map.BeerPongTable.position + new Vector3(-.62f, .42f, 0);
+            roomLayers.Add(map.CupSpot.gameObject);
+            redCup = RoomLayer(map.CupSpot, cupFull, 1);
+            headphones = RoomLayer(map.CupSpot, headphonesDry, 1, "Noah's headphones");
+            headphones.transform.localPosition = new Vector3(-.62f, -.02f, 0);
+            // Soaked headphones dry on the side table by the stairs.
+            dryingHeadphones = RoomLayer(map.CoffeeTable, headphonesDrying, 1, "Headphones drying");
+            dryingHeadphones.transform.position = map.CoffeeTable.position + new Vector3(-.3f, .95f, 0);
+            dryingHeadphones.transform.localScale = InverseScale(map.CoffeeTable);
+            dryingHeadphones.enabled = false;
+
+            // The TV stands in front of the sofa with its back to the camera, 80 % of the sofa's width.
+            var tvArt = PropArt("tv_back");
+            if (tvArt)
+            {
+                var tv = new GameObject("TV");
+                tv.transform.SetParent(map.Sofa.parent, true);
+                tv.transform.position = new Vector3(map.Sofa.position.x, map.Sofa.position.y - 3.26f, map.Sofa.position.z);
+                roomLayers.Add(tv);
+                tvView = tv.AddComponent<SpriteRenderer>();
+                tvView.sharedMaterial = sofaHoodie.sharedMaterial;
+                tvView.sortingLayerID = sofaHoodie.sortingLayerID;
+                tvView.sortingOrder = -1;
+                tvView.sprite = tvArt;
+                map.Tv = tv.transform;
+                map.AddFurniture(tv.transform);
+            }
 
             // The closet is painted shut. Its open door is laid over it once someone opens it.
             var openArt = Resources.Load<Texture2D>("Party/ClosetOpen");
@@ -179,9 +212,10 @@ namespace HouseParty
             }
             storedBlanket.enabled = !State.HasBlanket && !blanketOut;
 
-            redCup.sprite = State.Headphones == HeadphoneState.Drying ? cupSpilt : cupFull;
-            headphones.enabled = State.Headphones != HeadphoneState.Worn;
-            headphones.sprite = State.Headphones == HeadphoneState.Drying ? headphonesWet : headphonesDry;
+            redCup.sprite = State.CupSpilt ? cupSpilt : cupFull;
+            headphones.enabled = State.Headphones == HeadphoneState.Table;
+            dryingHeadphones.enabled = State.Headphones == HeadphoneState.Drying;
+            if (tvView) tvView.color = State.TvOn ? Color.white : new Color(.78f, .78f, .82f, 1);
             UpdateHoodieArt();
         }
 
@@ -201,6 +235,23 @@ namespace HouseParty
             movingHoodie.transform.position = this[Jamie].transform.position + new Vector3(0, -.10f, 0);
             Vector3 size = sofaHoodie.transform.lossyScale;
             movingHoodie.transform.localScale = new Vector3(size.x * 1.47f, size.y * .82f, 1);
+        }
+
+        // Props supplied as PNGs in Resources/Party/Props.
+        Sprite PropArt(string file)
+        {
+            var art = Resources.Load<Texture2D>("Party/Props/" + file);
+            if (!art) return null;
+            art.filterMode = FilterMode.Point;
+            var sprite = Sprite.Create(art, new Rect(0, 0, art.width, art.height), new Vector2(.5f, .5f), PropPixelsPerUnit);
+            sprite.name = file;
+            return sprite;
+        }
+
+        static Vector3 InverseScale(Transform parent)
+        {
+            var s = parent.lossyScale;
+            return new Vector3(s.x == 0 ? 1 : 1 / s.x, s.y == 0 ? 1 : 1 / s.y, 1);
         }
 
         Sprite CupArt(bool spilt)

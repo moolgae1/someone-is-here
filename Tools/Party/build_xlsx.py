@@ -82,7 +82,7 @@ header(ws, 1, RULES_HEAD)
 r = 2
 for i, row in enumerate(RULES):
     body(ws, r, row, W, i % 2 == 0, ID_FILL); r += 1
-for title, head, rows in [('게이지 — 반복 입력이 쌓이는 곳', GAUGE_HEAD, GAUGES), ('관문 — 딜런이 계단을 비우는 세 가지와 함정', GATE_HEAD, GATES)]:
+for title, head, rows in [('게이지 — 반복 입력이 쌓이는 곳', GAUGE_HEAD, GAUGES), ('관문 — 딜런이 계단을 비우는 두 가지와 함정', GATE_HEAD, GATES)]:
     r += 1
     header(ws, r, (title, '', ''), SEC_FILL, Alignment(vertical='center', horizontal='left')); ws.merge_cells(start_row=r, start_column=1, end_row=r, end_column=3); r += 1
     header(ws, r, head, SEC_FILL); r += 1

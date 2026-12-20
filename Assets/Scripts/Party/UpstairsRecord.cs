@@ -10,7 +10,7 @@ namespace HouseParty
         PlayerFloorSwitcher player;
         AudioSource source;
         AudioClip loop;
-        bool paused;
+        bool paused, generated;
 
         void Awake()
         {
@@ -38,10 +38,16 @@ namespace HouseParty
             if (paused) { source.UnPause(); paused = false; }
             if (!source.isPlaying)
             {
-                if (!loop) loop = MakeLoop();
+                if (!loop)
+                {
+                    // Window Seat from Resources. The old synthesised loop is the fallback.
+                    loop = Resources.Load<AudioClip>("Party/Music/WindowSeat");
+                    if (!loop) { loop = MakeLoop(); generated = true; }
+                }
                 source.clip = loop;
                 source.volume = 0;
-                source.Play();
+                // The needle drops first (PartySound), then the music comes in.
+                source.PlayDelayed(.38f);
             }
             float volume = player && player.CurrentFloor == 2 ? .48f :
                 game.State.Active(Signal.UpstairsMusic) ? .14f : 0;
@@ -78,7 +84,7 @@ namespace HouseParty
 
         void OnDestroy()
         {
-            if (loop) Destroy(loop);
+            if (loop && generated) Destroy(loop);
             if (source) Destroy(source);
         }
     }

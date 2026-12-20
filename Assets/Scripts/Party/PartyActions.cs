@@ -10,7 +10,7 @@ namespace HouseParty
         Here, Hall, Kitchen, Pong, Neon, Hoodie, Sofa, Stairs, Closet, Rest, Guard, Phone,
         Outside, Hallway, DJ, Switch, Bedroom, TableSide, Board, Waiting, PhotoEdge,
         Fridge, FrontDoor, Nightstand, SofaSide, Hanger, Window, UpstairsLanding, TableEdge, SpareHanger,
-        Fan, Cup
+        Fan, Cup, Tv, Bar
     }
 
     [Serializable]
@@ -39,7 +39,7 @@ namespace HouseParty
         public int SpillAt, SleepAt, WarningAt, StrongDrink, KitchenAfter, BoardAt, AnnounceAt, LastHintAt;
         // Heat (Max), cold (Noah) and the two draught keepers.
         public int HeatWindow, HeatToast, HeatMax, CoolMinutes, JessHotMinutes;
-        public int ColdStep, ColdMax, ColdRetry, HintAfter;
+        public int ColdStep, ColdMax, ColdRetry, HintAfter, TvStaticMinutes;
     }
 
     [Serializable]
@@ -86,6 +86,8 @@ namespace HouseParty
         public PartyObject[] Objects;
         public PartyFork[] Forks;
         public PartyEnding[] Endings;
+        // Lines that drift above the TV, and what it shows while scrambled.
+        public string[] Broadcast, BroadcastStatic;
         Dictionary<string, PartyAction> byId;
         Dictionary<Guest, PartyEnding> routes;
         Dictionary<int, PartyObject> objects;
@@ -178,7 +180,8 @@ namespace HouseParty
                 Check(Get(id).Idle && Get(id).Minutes > 0, $"{id} / idle cycle");
             foreach (var actor in Actors)
             {
-                if (actor.Id == "Me") continue;
+                // The ghost and Dylan never take a turn at the table.
+                if (string.IsNullOrEmpty(actor.MatchAction)) continue;
                 var match = Get(actor.MatchAction);
                 Check(match.Actor == actor.Id && match.Enabled && match.Minutes == round, $"{actor.Id} / MatchAction");
             }
