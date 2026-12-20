@@ -35,6 +35,7 @@ namespace HouseParty
             nameof(Fridge) => Fridge, nameof(FridgeGapAnchor) => FridgeGapAnchor,
             nameof(Nightstand) => Nightstand, nameof(SpareHanger) => SpareHanger,
             nameof(HallCabinet) => HallCabinet,
+            nameof(Sofa) => Sofa,
             _ => throw new ArgumentException($"알 수 없는 상호작용 위치입니다. {field}")
         };
 
@@ -132,7 +133,7 @@ namespace HouseParty
         Vector2 Resolve(PartyNpc npc, Place place) => place switch
         {
             // Jamie watches from the left of the table, away from the front door.
-            Place.Hall => At(BeerPongTable, -3.15f, -.45f),
+            Place.Hall => At(BeerPongTable, -2.96f, -.45f),
             Place.Kitchen => Approach(At(KitchenCounter, 0, -1.60f), above: false),
             Place.Fridge => At(FridgeGapAnchor, 0, -.55f),
             Place.TableSide => At(BeerPongTable, 3.55f, .64f),
