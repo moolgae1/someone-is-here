@@ -35,6 +35,34 @@ namespace HouseParty.UI
             if (rootRect == null) rootRect = (RectTransform)transform;
             if (canvasGroup == null) canvasGroup = GetComponent<CanvasGroup>();
             DisableRaycasts();
+            UseSharedFont();
+        }
+
+        // Bubbles use the same typeface as the HUD. The original font asset stays as the
+        // fallback for glyphs Jua lacks, such as the ellipsis.
+        static TMP_FontAsset sharedFont;
+        static bool sharedFontTried;
+        void UseSharedFont()
+        {
+            if (!sharedFontTried)
+            {
+                sharedFontTried = true;
+                try
+                {
+                    var source = PartyFont.Round;
+                    if (source != null) sharedFont = TMP_FontAsset.CreateFontAsset(source);
+                    if (sharedFont != null && messageText != null && messageText.font != null)
+                        sharedFont.fallbackFontAssetTable = new System.Collections.Generic.List<TMP_FontAsset> { messageText.font };
+                }
+                catch (System.Exception error)
+                {
+                    sharedFont = null;
+                    Debug.LogWarning("말풍선 폰트를 바꾸지 못했습니다. " + error.Message, this);
+                }
+            }
+            if (sharedFont == null) return;
+            if (speakerText != null) speakerText.font = sharedFont;
+            if (messageText != null) messageText.font = sharedFont;
         }
 
         public void ConfigureReferences(

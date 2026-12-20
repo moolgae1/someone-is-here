@@ -121,7 +121,7 @@ namespace HouseParty
         internal readonly PongPlayer[] Order = (PongPlayer[])Rules.Order.Clone();
         public IReadOnlyList<PongPlayer> Board => Order;
         public int NextPlayer { get; internal set; }
-        public string Schedule => (Ball == BallState.Table ? "" : "공 회수 중 · ") +
+        public string Schedule => (Ball == BallState.Table ? "" : "공 회수 중, ") +
             (RoundAt >= Midnight ? "경기 종료" :
             $"{TimeOf(RoundAt)}  {NameOf(Order[NextPlayer])} / {NameOf(Order[NextPlayer + 1])}");
         public static string NameOf(PongPlayer player) => player == PongPlayer.Me ? "나" :

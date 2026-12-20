@@ -45,9 +45,8 @@ namespace HouseParty
         static readonly Color AmberDeep = new Color32(190, 122, 44, 255);
         static readonly Color Ash = new Color32(118, 100, 114, 255);
         static readonly Color AshDeep = new Color32(84, 68, 82, 255);
-        Font roundFont;
-        // Jua (SIL Open Font License). Falls back to the HUD font if the asset is missing.
-        Font RoundFont => roundFont ? roundFont : roundFont = Resources.Load<Font>("Party/Jua-Regular") ?? observationFont;
+        // Falls back to the old HUD font if the asset is missing.
+        Font RoundFont => PartyFont.Round ? PartyFont.Round : observationFont;
 
         static void Round(Rect r, Color c, float radius) =>
             GUI.DrawTexture(r, Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, c, 0, radius);
@@ -98,7 +97,7 @@ namespace HouseParty
                 return;
             }
             small ??= new GUIStyle(label) { fontSize = 11, normal = { textColor = Paper } };
-            floorName ??= new GUIStyle(small) { fontStyle = FontStyle.Bold, normal = { textColor = Color.black } };
+            floorName ??= new GUIStyle(small) { normal = { textColor = Color.black } };
             if (InCinematic) return;
             Fill(new Rect(0, 0, w, 43), Wine);
             Fill(new Rect(0, h - 43, w, 43), Wine);
@@ -124,9 +123,10 @@ namespace HouseParty
                 {
                     if (guest.Floor == Floor || guest.Free || guest.InPong || guest.ActionId is "J01" or "D02") continue;
                     if (events.Length > 0) events += "     ";
-                    events += PartyState.NameOf((PongPlayer)guest.identity) + " · " + guest.Action.Title;
+                    events += PartyState.NameOf((PongPlayer)guest.identity) + "   " + guest.Action.Title;
                 }
-                if (events.Length > 0) GUI.Label(new Rect(120, 2, w - 320, 39), events, small);
+                // Left of the clock, which sits in the middle of the bar.
+                if (events.Length > 0) GUI.Label(new Rect(120, 2, w / 2 - 230, 39), events, small);
             }
 
             // Clock on the blank left tile. Its details replace the old always-on debug text.
@@ -178,11 +178,11 @@ namespace HouseParty
             }
 
             if (Floor == 2 && State.Active(Signal.RecordPlaying) && !State.Ended)
-                GUI.Label(new Rect(w - 104, h - 43, 96, 43), "♫  레코드 재생 중", small);
+                GUI.Label(new Rect(w - 104, h - 43, 96, 43), "레코드 재생 중", small);
             string hint = menuOpen || boardOpen || notebook ? "Esc  닫기" :
                 popup != 0 ? "Space  버튼 누르기     Esc  닫기" :
                 selected == 0 ? "WASD / 방향키 이동" : $"Space   {Prompt}" + (selected == 13 ? "" : " 살피기") + (nearby.Count > 1 ? "     Tab  다른 물건" : "");
-            if (State.Listening) hint += $"    ·    제스가 듣는 중  {State.ListenUntil - Now}분";
+            if (State.Listening) hint += $"         제스가 듣는 중  {State.ListenUntil - Now}분";
             if (Time.time < noticeUntil) hint = notice;
             if (State.Ended) hint = $"{State.Ending}   {LastDialogue}     Enter  새 회차    Esc  메뉴";
             GUI.Label(new Rect(114, h - 43, w - 228, 43), hint, small);

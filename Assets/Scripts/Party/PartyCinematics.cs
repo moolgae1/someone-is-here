@@ -136,6 +136,8 @@ namespace HouseParty
             if (descentPlayed || !clockHeld || !ghostView) return false;
             descentPlayed = true;
             cine = Cine.Descent;
+            // He arrives facing the stairs. Turn him to the room for his line.
+            ghost.GetComponent<PartySprite>()?.FaceFront();
             cineT = ghostChars = 0;
             clockIn = 0;
             return true;
@@ -263,33 +265,34 @@ namespace HouseParty
             cardTitle.fontSize = 24;
         }
 
-        // The night as a timer: clock face, time, and how much of 21:00–00:00 has passed.
+        // The night as a timer in the middle of the top bar: clock face, time, progress to midnight.
+        GUIStyle clockNote;
         void DrawClock(float w)
         {
             if (clockIn <= 0) return;
             CardStyles();
-            float y = Mathf.LerpUnclamped(-46, 49, EaseOutBack(clockIn));
-            var pill = new Rect(w / 2 - 92, y, 184, 34);
-            Round(new Rect(pill.x + 2, pill.y + 4, pill.width, pill.height), new Color(0, 0, 0, .35f), 19);
-            Round(Grow(pill, 3), Ink, 20);
+            clockNote ??= new GUIStyle(label) { font = RoundFont, fontSize = 11, wordWrap = false, alignment = TextAnchor.MiddleLeft };
+            float y = Mathf.LerpUnclamped(-40, 5, EaseOutBack(clockIn));
+            var pill = new Rect(w / 2 - 105, y, 210, 33);
+            Round(Grow(pill, 2), Ink, 19);
             Round(pill, Plum, 17);
             int left = PartyState.Midnight - Now;
             bool late = left <= 30 && !State.Ended;
-            var face = new Rect(pill.x + 7, pill.y + 6, 22, 22);
-            Round(face, late ? Peach : Gold, 11);
-            Fill(new Rect(face.x + 10, face.y + 4, 2, 8), Ink);
-            Fill(new Rect(face.x + 10, face.y + 10, 6, 2), Ink);
-            cardTitle.fontSize = 19;
-            cardTitle.normal.textColor = late ? Peach : Gold;
-            GUI.Label(new Rect(pill.x + 35, pill.y + 1, 60, 32), State.Clock, cardTitle);
+            Color accent = late ? Peach : Gold;
+            var face = new Rect(pill.x + 6, pill.y + 5, 23, 23);
+            Round(face, accent, 12);
+            Fill(new Rect(face.x + 10.5f, face.y + 5, 2, 8), Ink);
+            Fill(new Rect(face.x + 10.5f, face.y + 11, 6, 2), Ink);
+            cardTitle.fontSize = 20;
+            cardTitle.normal.textColor = accent;
+            GUI.Label(new Rect(pill.x + 35, pill.y, 62, 33), State.Clock, cardTitle);
             cardTitle.fontSize = 24;
-            var bar = new Rect(pill.x + 94, pill.y + 9, 80, 7);
-            Round(bar, new Color(0, 0, 0, .45f), 4);
+            var bar = new Rect(pill.x + 98, pill.y + 8, 100, 6);
+            Round(bar, new Color(0, 0, 0, .45f), 3);
             float done = Mathf.Clamp01((float)((TimeInMinutes - PartyState.Start) / (PartyState.Midnight - PartyState.Start)));
-            if (done > .02f) Round(new Rect(bar.x, bar.y, bar.width * done, bar.height), late ? Peach : Amber, 4);
-            small.alignment = TextAnchor.MiddleLeft;
-            GUI.Label(new Rect(bar.x, pill.y + 16, 84, 16), $"{Loop}회차  자정까지 {left}분", small);
-            small.alignment = TextAnchor.MiddleCenter;
+            if (done > .03f) Round(new Rect(bar.x, bar.y, bar.width * done, bar.height), late ? Peach : Amber, 3);
+            clockNote.normal.textColor = new Color32(214, 198, 210, 255);
+            GUI.Label(new Rect(bar.x, pill.y + 15, 104, 15), $"{Loop}회차   자정까지 {left}분", clockNote);
         }
     }
 }

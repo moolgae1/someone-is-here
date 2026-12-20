@@ -24,6 +24,8 @@ public sealed class TitleMenu : MonoBehaviour
 
     void Awake()
     {
+        // Same typeface as the game scene.
+        if (PartyFont.Round) regular = bold = PartyFont.Round;
         titleButtons = GetComponentsInChildren<Button>();
         if (sparkleFrames == null || sparkleFrames.Length == 0) return;
         sparkles = GraphicAt<RawImage>(transform, "Title sparkles", 0, 0, 1190, 540, Color.clear);

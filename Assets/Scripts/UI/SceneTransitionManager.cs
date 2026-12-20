@@ -111,7 +111,7 @@ public class SceneTransitionManager : MonoBehaviour
     {
         if (!loading) return;
         if (tip < 0) tip = loadingTips.Length > 0 ? Random.Range(0, loadingTips.Length) : 0;
-        if (!loadingFont) loadingFont = Resources.Load<Font>("Party/Jua-Regular");
+        if (!loadingFont) loadingFont = HouseParty.PartyFont.Round;
         loadingBig ??= new GUIStyle(GUI.skin.label) { font = loadingFont, fontSize = 30, alignment = TextAnchor.MiddleCenter, wordWrap = false };
         loadingSmall ??= new GUIStyle(GUI.skin.label) { font = loadingFont, fontSize = 15, alignment = TextAnchor.MiddleCenter, wordWrap = true };
         var matrix = GUI.matrix;

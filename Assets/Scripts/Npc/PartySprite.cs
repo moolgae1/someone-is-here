@@ -164,6 +164,16 @@ namespace HouseParty
             view.sprite = ghostFrames[0];
         }
 
+        // Cinematics turn the ghost toward the camera while the game is held.
+        internal void FaceFront()
+        {
+            if (ghostFrames == null) return;
+            facing = "down";
+            ghostSample = 0;
+            view.flipX = false;
+            view.sprite = ghostFrames[0];
+        }
+
         // Use input even at a wall. Interactions take priority over movement in the same frame.
         internal void FaceMovement(Vector2 input)
         {

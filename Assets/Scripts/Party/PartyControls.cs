@@ -193,16 +193,16 @@ namespace HouseParty
             1 => FanStatus,
             2 => State.SpeakerOff ? "꺼져 있다" : State.Active(Signal.FastSong) ? "신나는 곡이 나오는 중" : $"남은 신나는 곡 {State.FastSongsLeft}",
             4 => State.BottleUsed ? "빈 병이 쓰러져 있다" : "아직 서 있다",
-            5 => State.Active(Signal.NeonOn) ? "켜져 있다" : Now < State.PhotoAt ? $"다음 사진까지 {State.PhotoAt - Now}분" : Now < PhotoTime ? "꺼짐 · 아직 열한 시 전" : "꺼짐",
+            5 => State.Active(Signal.NeonOn) ? "켜져 있다" : Now < State.PhotoAt ? $"다음 사진까지 {State.PhotoAt - Now}분" : Now < PhotoTime ? "꺼짐, 아직 열한 시 전" : "꺼짐",
             6 or 7 => State.Schedule,
             8 => State.Active(Signal.PhoneBuzz) ? "울리는 중" : "조용하다",
-            9 => (State.Record ? "재생 중" : "멈춤") + (State.SpeakerOff ? " · 아래층이 조용하다" : " · 아래층 음악에 묻힌다"),
-            10 => State.Listening ? $"제스가 귀 기울이는 중 · {State.ListenUntil - Now}분" : "방에 듣는 사람이 없다",
+            9 => (State.Record ? "재생 중" : "멈춤") + (State.SpeakerOff ? ", 아래층이 조용하다" : ", 아래층 음악에 묻힌다"),
+            10 => State.Listening ? $"제스가 귀 기울이는 중, {State.ListenUntil - Now}분" : "방에 듣는 사람이 없다",
             11 => HoodieStatus,
             12 => PunchStatus,
             17 => State.Ball == BallState.UnderFridge ? "밑에 탁구공이 보인다" : "밑은 비어 있다",
             18 => WindowStatus,
-            19 => "담요 · " + BlanketStatus,
+            19 => "담요, " + BlanketStatus,
             20 => HeadphoneStatus,
             _ => ""
         };
@@ -337,7 +337,7 @@ namespace HouseParty
 
         void DrawAction(Vector3 point, float w, float h)
         {
-            actionLabel ??= new GUIStyle(label) { fontSize = 14, fontStyle = FontStyle.Bold, wordWrap = false };
+            actionLabel ??= new GUIStyle(label) { fontSize = 14, fontStyle = FontStyle.Normal, wordWrap = false };
             string text = $"[{Prompt}]";
             float width = actionLabel.CalcSize(new GUIContent(text)).x + 10;
             float x = Mathf.Clamp(point.x - width / 2, 5, w - width - 5);
@@ -353,9 +353,9 @@ namespace HouseParty
         void OnGUI()
         {
             if (State == null) return;
-            label ??= new GUIStyle(GUI.skin.label) { font = observationFont, fontSize = 15, richText = true,
+            label ??= new GUIStyle(GUI.skin.label) { font = RoundFont, fontSize = 15, richText = true,
                 alignment = TextAnchor.MiddleCenter, wordWrap = true };
-            button ??= new GUIStyle(GUI.skin.button) { font = observationFont, fontSize = 15 };
+            button ??= new GUIStyle(GUI.skin.button) { font = RoundFont, fontSize = 15 };
             var matrix = GUI.matrix;
             float scale = Mathf.Min(Screen.width / 960f, Screen.height / 540f);
             GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1));
@@ -412,7 +412,7 @@ namespace HouseParty
             GUI.Label(new Rect(x, box.y + 14, width - 16, 32), row.Title, cardTitle);
             cardButton.normal.textColor = Peach;
             // The round font has no middle dot.
-            GUI.Label(new Rect(x, box.y + 50, width, 36), StatusOf(popup).Replace(" · ", ",  "), cardButton);
+            GUI.Label(new Rect(x, box.y + 50, width, 36), StatusOf(popup), cardButton);
             cardText.normal.textColor = Paper;
             GUI.Label(new Rect(x, box.y + 90, width, 110), row.Info, cardText);
             if (Chunky(new Rect(x, box.yMax - 72, width, 36), action, live, live ? 17 : 13)) PressCard();
@@ -426,7 +426,7 @@ namespace HouseParty
         GUIStyle gaugeLabel;
         void DrawGauges(Camera cam, float scale)
         {
-            gaugeLabel ??= new GUIStyle(label) { fontSize = 11, fontStyle = FontStyle.Bold, wordWrap = false };
+            gaugeLabel ??= new GUIStyle(label) { fontSize = 11, fontStyle = FontStyle.Normal, wordWrap = false };
             Gauge(cam, scale, Jamie, "취기", State.Drunkenness, Rules.SleepAt, new Color32(255, 150, 190, 255));
             Gauge(cam, scale, Max, "열기", State.Heat, Rules.HeatMax, new Color32(255, 170, 70, 255));
             if (!State.HasBlanket) Gauge(cam, scale, Noah, "추위", State.Cold, Rules.ColdMax, new Color32(140, 215, 255, 255));
@@ -460,7 +460,7 @@ namespace HouseParty
             cardTitle.normal.textColor = Gold;
             GUI.Label(new Rect(x, box.y + 14, width - 16, 32), "차례 칠판", cardTitle);
             cardButton.normal.textColor = Peach;
-            GUI.Label(new Rect(x, box.y + 50, width, 36), State.Schedule.Replace(" · ", ",  ") + "\n바꿀 두 이름을 고르세요", cardButton);
+            GUI.Label(new Rect(x, box.y + 50, width, 36), State.Schedule + "\n바꿀 두 이름을 고르세요", cardButton);
             for (int i = 0; i < 6; i++)
             {
                 var r = new Rect(x + (i % 2) * (width / 2 + 4), box.y + 98 + (i / 2) * 50, width / 2 - 4, 34);
@@ -485,7 +485,7 @@ namespace HouseParty
             var forks = PartyActions.Data.Forks;
             for (int i = 0; i < forks.Length; i++)
                 if ((flags & (1 << i)) != 0) found.Add(forks[i].Title);
-            return found.Count == 0 ? "아직 없음" : string.Join(" · ", found);
+            return found.Count == 0 ? "아직 없음" : string.Join(", ", found);
         }
 
         GUIStyle noteText;

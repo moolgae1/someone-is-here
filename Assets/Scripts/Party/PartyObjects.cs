@@ -55,7 +55,7 @@ namespace HouseParty
             rollStart = TimeInMinutes;
             landingTime = rollStart + (1 - fraction) * .30;
             gapTime = rollStart + (1 - fraction) * .55;
-            Notice($"경기 +{PartyState.Rules.BounceDelay}분   ·   {State.Schedule}");
+            Notice($"경기 +{PartyState.Rules.BounceDelay}분  ,   {State.Schedule}");
             Reactions();
         }
 
@@ -180,20 +180,20 @@ namespace HouseParty
         public string HoodieStatus => State.Hoodie switch
         {
             HoodieState.Noah => "노아가 입고 있다", HoodieState.Jamie => "제이미가 입고 있다",
-            HoodieState.Cover => "잠든 제이미가 덮고 있다", _ => "소파 오른쪽 · 먼저 집는 사람이 밤새 입는다"
+            HoodieState.Cover => "잠든 제이미가 덮고 있다", _ => "소파 오른쪽, 먼저 집는 사람이 밤새 입는다"
         };
         public string WindowStatus => !State.WindowOpen
-            ? (State.NoahClosedWindow ? "노아가 닫았다. 맥스는 다시 열지 않는다" : "닫힘 · 맥스가 더워지면 연다")
-            : State.MaxGuardsWindow ? "열림 · 더운 맥스가 못 닫게 한다" : "열림 · 노아가 추우면 닫는다";
-        public string FanStatus => !State.Wind ? "벽 쪽 · 제스가 춤춘 뒤에 튼다"
-            : State.JessGuardsFan ? $"소파 쪽 · 제스가 {State.JessHotUntil - Now}분 더 못 끄게 한다" : "소파 쪽 · 노아가 추우면 끈다";
+            ? (State.NoahClosedWindow ? "노아가 닫았다. 맥스는 다시 열지 않는다" : "닫힘, 맥스가 더워지면 연다")
+            : State.MaxGuardsWindow ? "열림, 더운 맥스가 못 닫게 한다" : "열림, 노아가 추우면 닫는다";
+        public string FanStatus => !State.Wind ? "벽 쪽, 제스가 춤춘 뒤에 튼다"
+            : State.JessGuardsFan ? $"소파 쪽, 제스가 {State.JessHotUntil - Now}분 더 못 끄게 한다" : "소파 쪽, 노아가 추우면 끈다";
         public string BlanketStatus => State.HasBlanket ? "노아가 두르고 있다" : "2층 복도 수납장";
         public string HeadphoneStatus => State.Headphones switch
         {
-            HeadphoneState.Table => "빨간 컵 옆에 놓여 있다", HeadphoneState.Drying => "젖어서 말리는 중 · 노아가 말을 듣는다",
-            _ => "노아가 쓰고 있다 · 말이 안 들린다"
+            HeadphoneState.Table => "빨간 컵 옆에 놓여 있다", HeadphoneState.Drying => "젖어서 말리는 중, 노아가 말을 듣는다",
+            _ => "노아가 쓰고 있다, 말이 안 들린다"
         };
-        public string PunchStatus => (State.StrongPunch ? "독함" : "보통") + " · " +
+        public string PunchStatus => (State.StrongPunch ? "독함" : "보통") + ", " +
             (this[Jamie].RootId == "J10" ? "정각 음료 준비 중" :
             State.CocktailAt < PartyState.Midnight && !State.Asleep ? PartyState.TimeOf(State.CocktailAt) : "남은 음료 없음");
     }
