@@ -150,14 +150,14 @@ TextureImporter:
       name: 2floor_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 172
+        x: 6
+        y: 163
         width: 3828
         height: 1816
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -165,7 +165,7 @@ TextureImporter:
       spriteID: c5fbb7673fdfff140800000000000000
       internalID: 4755798953633234780
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
@@ -179,7 +179,7 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -187,7 +187,7 @@ TextureImporter:
       spriteID: 17fbb7673fdfff140800000000000000
       internalID: 4755798953633234801
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
@@ -201,7 +201,7 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -209,7 +209,7 @@ TextureImporter:
       spriteID: 27fbb7673fdfff140800000000000000
       internalID: 4755798953633234802
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
@@ -223,7 +223,7 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -231,7 +231,7 @@ TextureImporter:
       spriteID: 37fbb7673fdfff140800000000000000
       internalID: 4755798953633234803
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
@@ -240,12 +240,12 @@ TextureImporter:
         serializedVersion: 2
         x: 1290
         y: 1254
-        width: 668
+        width: 602
         height: 630
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -253,7 +253,7 @@ TextureImporter:
       spriteID: 47fbb7673fdfff140800000000000000
       internalID: 4755798953633234804
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
@@ -267,7 +267,7 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -275,21 +275,21 @@ TextureImporter:
       spriteID: 57fbb7673fdfff140800000000000000
       internalID: 4755798953633234805
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
       name: Upstairs_hall_cabinet
       rect:
         serializedVersion: 2
-        x: 2788
-        y: 1236
-        width: 448
-        height: 452
+        x: 2805
+        y: 1260
+        width: 431
+        height: 167
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      border: {x: 50, y: 51, z: 40, w: 15}
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -297,7 +297,7 @@ TextureImporter:
       spriteID: 67fbb7673fdfff140800000000000000
       internalID: 4755798953633234806
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
@@ -311,7 +311,7 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -319,7 +319,7 @@ TextureImporter:
       spriteID: 77fbb7673fdfff140800000000000000
       internalID: 4755798953633234807
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
@@ -333,7 +333,7 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -341,7 +341,7 @@ TextureImporter:
       spriteID: 87fbb7673fdfff140800000000000000
       internalID: 4755798953633234808
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
@@ -355,7 +355,7 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -363,7 +363,7 @@ TextureImporter:
       spriteID: 97fbb7673fdfff140800000000000000
       internalID: 4755798953633234809
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
@@ -377,7 +377,7 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -385,7 +385,7 @@ TextureImporter:
       spriteID: a7fbb7673fdfff140800000000000000
       internalID: 4755798953633234810
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
@@ -399,7 +399,7 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -407,7 +407,7 @@ TextureImporter:
       spriteID: b7fbb7673fdfff140800000000000000
       internalID: 4755798953633234811
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
@@ -421,7 +421,7 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -429,7 +429,7 @@ TextureImporter:
       spriteID: c7fbb7673fdfff140800000000000000
       internalID: 4755798953633234812
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
@@ -443,7 +443,7 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -451,7 +451,7 @@ TextureImporter:
       spriteID: d7fbb7673fdfff140800000000000000
       internalID: 4755798953633234813
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
@@ -465,7 +465,7 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -473,7 +473,7 @@ TextureImporter:
       spriteID: e7fbb7673fdfff140800000000000000
       internalID: 4755798953633234814
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
@@ -487,7 +487,7 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -495,17 +495,17 @@ TextureImporter:
       spriteID: f7fbb7673fdfff140800000000000000
       internalID: 4755798953633234815
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     outline: []
-    customData:
+    customData: 
     physicsShape: []
     bones: []
-    spriteID:
+    spriteID: 26ba79983ea1b1547ac62782d08b3620
     internalID: 0
     vertices: []
-    indices:
+    indices: 
     edges: []
     weights: []
     secondaryTextures: []
@@ -514,22 +514,22 @@ TextureImporter:
     nameFileIdTable:
       2floor_0: 4755798953633234780
       Upstairs_bed: 4755798953633234801
-      Upstairs_nightstand: 4755798953633234802
+      Upstairs_bedroom_rug: 4755798953633234814
       Upstairs_bedside_plant: 4755798953633234803
       Upstairs_closet: 4755798953633234804
+      Upstairs_console: 4755798953633234810
       Upstairs_desk: 4755798953633234805
       Upstairs_hall_cabinet: 4755798953633234806
-      Upstairs_stairs_2f: 4755798953633234807
-      Upstairs_wall_top: 4755798953633234808
-      Upstairs_wall_bottom: 4755798953633234809
-      Upstairs_console: 4755798953633234810
-      Upstairs_record_drawer: 4755798953633234811
       Upstairs_hall_sideboard: 4755798953633234812
-      Upstairs_laundry_basket: 4755798953633234813
-      Upstairs_bedroom_rug: 4755798953633234814
       Upstairs_hallway_rug: 4755798953633234815
-  mipmapLimitGroupName:
+      Upstairs_laundry_basket: 4755798953633234813
+      Upstairs_nightstand: 4755798953633234802
+      Upstairs_record_drawer: 4755798953633234811
+      Upstairs_stairs_2f: 4755798953633234807
+      Upstairs_wall_bottom: 4755798953633234809
+      Upstairs_wall_top: 4755798953633234808
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  userData:
-  assetBundleName:
-  assetBundleVariant:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
