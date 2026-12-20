@@ -4,7 +4,7 @@ Shader "HouseParty/Interaction"
     {
         _MainTex ("Sprite", 2D) = "white" {}
         _Region ("Sprite UV", Vector) = (0,0,1,1)
-        _Effect ("Width, height, mode, focus", Vector) = (0,0,0,0)
+        _Effect ("Width, height, mode, intensity", Vector) = (0,0,0,0)
     }
     SubShader
     {
@@ -21,7 +21,6 @@ Shader "HouseParty/Interaction"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
             TEXTURE2D(_MainTex);
-            SAMPLER(sampler_MainTex);
             CBUFFER_START(UnityPerMaterial)
                 float4 _Region, _Effect;
             CBUFFER_END
@@ -45,8 +44,20 @@ Shader "HouseParty/Interaction"
                     return (p.y > .03 && p.y < .90 && x < .40 && (x > .28 || p.y > .18))
                         || dot(post, post) < .0021 ? 1 : 0;
                 }
-                half a = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, _Region.xy + saturate(p) * _Region.zw).a;
-                return all(p >= 0) && all(p <= 1) ? smoothstep(.22, .55, a) : 0;
+                half a = SAMPLE_TEXTURE2D(_MainTex, sampler_LinearClamp, _Region.xy + saturate(p) * _Region.zw).a;
+                return all(p >= 0) && all(p <= 1) ? a : 0;
+            }
+
+            // Average eight directions at a fixed world-space distance from the pixel.
+            half Ring(float2 p, float2 axis)
+            {
+                float2 side = float2(-axis.y, axis.x);
+                float2 a = axis * _Effect.xy;
+                float2 b = side * _Effect.xy;
+                float2 c = (a + b) * .707107;
+                float2 d = (a - b) * .707107;
+                return .125 * (Mask(p + a) + Mask(p - a) + Mask(p + b) + Mask(p - b)
+                    + Mask(p + c) + Mask(p - c) + Mask(p + d) + Mask(p - d));
             }
 
             half4 Wind(float2 uv)
@@ -67,12 +78,12 @@ Shader "HouseParty/Interaction"
                 if (_Effect.z > 1.5) return Wind(input.uv);
                 float2 r = _Effect.xy;
                 float2 p = input.uv * (1 + 2 * r) - r;
-                float2 d = r * .707107;
-                half a = max(max(Mask(p + float2(r.x, 0)), Mask(p - float2(r.x, 0))),
-                    max(Mask(p + float2(0, r.y)), Mask(p - float2(0, r.y))));
-                a = max(a, max(Mask(p + d), Mask(p - d)));
-                a = max(a, max(Mask(p + float2(d.x, -d.y)), Mask(p - float2(d.x, -d.y))));
-                return half4(1, .78 + .16 * _Effect.w, .015, a * (1 - Mask(p)));
+                // Stagger the rings to soften the falloff without washing out the sprite.
+                half blur = .34 * Ring(p, float2(.14, 0))
+                          + .36 * Ring(p, float2(.32, .13))
+                          + .22 * Ring(p, float2(.57, .11))
+                          + .08 * Ring(p, float2(.68, .46));
+                return half4(1, 1, 1, blur * (1 - Mask(p)) * _Effect.w);
             }
             ENDHLSL
         }

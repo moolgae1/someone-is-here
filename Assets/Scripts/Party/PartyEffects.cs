@@ -62,7 +62,7 @@ namespace HouseParty
             layer.enabled = true;
         }
 
-        public void Outline(SpriteRenderer source, bool selected, bool stairs)
+        public void Glow(SpriteRenderer source, bool selected, bool stairs)
         {
             if (!source || !source.sprite || (!stairs && !source.enabled)) return;
             var sprite = source.sprite;
@@ -71,11 +71,12 @@ namespace HouseParty
             var t = source.transform;
             Vector2 size = Vector2.Scale(rect.size / sprite.pixelsPerUnit, t.lossyScale);
             Vector2 offset = (rect.size * .5f - sprite.pivot) / sprite.pixelsPerUnit;
-            // The trigger extends into the top HUD. Outline the painted steps below it.
+            // The trigger extends into the top HUD. Highlight the painted steps below it.
             if (stairs) offset += new Vector2(-.02f, -.11f);
             if (source.flipX) offset.x *= -1;
             if (source.flipY) offset.y *= -1;
-            float radius = selected ? .070f + .006f * Mathf.Sin(5 * Time.time) : .042f;
+            float radius = selected ? .24f : .17f;
+            float intensity = selected ? 1.16f + .10f * Mathf.Sin(3 * Time.time) : .70f;
             properties.Clear();
             properties.SetTexture("_MainTex", texture);
             properties.SetVector("_Region", new Vector4(
@@ -84,7 +85,7 @@ namespace HouseParty
                 (source.flipX ? -rect.width : rect.width) / texture.width,
                 (source.flipY ? -rect.height : rect.height) / texture.height));
             properties.SetVector("_Effect", new Vector4(radius / size.x, radius / size.y,
-                stairs ? 1 : 0, selected ? 1 : 0));
+                stairs ? 1 : 0, intensity));
             Draw(t.TransformPoint(offset), t.rotation, size + Vector2.one * (2 * radius),
                 selected ? 3 : 2, source.sortingLayerID);
         }

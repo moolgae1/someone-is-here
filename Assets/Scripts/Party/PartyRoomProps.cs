@@ -150,7 +150,7 @@ namespace HouseParty
             RoomLayer(map.FridgeGapAnchor, gap.Bake("Fridge gap", roomArt), 0);
 
             // Keep the existing moon and panes when shut. A clear renderer still supplies
-            // the outline mask. Snow is a separate layer behind the open casements.
+            // the glow mask. Snow is a separate layer behind the open casements.
             for (int i = 0; i < 3; i++) openWindows[i] = WindowArt(i);
             openWindows[3] = openWindows[1];
             for (int i = 0; i < snowfall.Length; i++) snowfall[i] = SnowArt(i);

@@ -462,7 +462,7 @@ MonoBehaviour:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 1, g: 0.93, b: 0.60, a: 1}
+    m_SelectedColor: {r: 1, g: 0.93, b: 0.6, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -491,7 +491,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: ''
+          m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &100000406
@@ -625,7 +625,7 @@ MonoBehaviour:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 1, g: 0.93, b: 0.60, a: 1}
+    m_SelectedColor: {r: 1, g: 0.93, b: 0.6, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -654,7 +654,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: ''
+          m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &100000506
@@ -773,7 +773,7 @@ MonoBehaviour:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 1, g: 0.93, b: 0.60, a: 1}
+    m_SelectedColor: {r: 1, g: 0.93, b: 0.6, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -802,7 +802,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: ''
+          m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &100000606
@@ -921,7 +921,7 @@ MonoBehaviour:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 1, g: 0.93, b: 0.60, a: 1}
+    m_SelectedColor: {r: 1, g: 0.93, b: 0.6, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -950,7 +950,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: ''
+          m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &100000706
@@ -1142,24 +1142,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1186311860
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1186311855}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 43886b1127124675bb58c98390f860ab, type: 3}
-  m_Name: ''
-  m_EditorClassIdentifier: Assembly-CSharp::TitleMenu
-  regular: {fileID: 12800000, guid: 13021f6d58c6b9747900240a5af0bd04, type: 3}
-  bold: {fileID: 12800000, guid: df0c6c773bf04b543a0a79e056785de3, type: 3}
-  sparkleFrames:
-  - {fileID: 2800000, guid: 914454af1cbb9eb478706e9116baa12e, type: 3}
-  - {fileID: 2800000, guid: 964f9fc82c0f8b24998db2579ad48d39, type: 3}
-  - {fileID: 2800000, guid: 5442ffac5d5cd7e46a2091baadc30f1d, type: 3}
 --- !u!114 &1186311856
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1250,6 +1232,24 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &1186311860
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1186311855}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43886b1127124675bb58c98390f860ab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TitleMenu
+  regular: {fileID: 12800000, guid: 13021f6d58c6b9747900240a5af0bd04, type: 3}
+  bold: {fileID: 12800000, guid: df0c6c773bf04b543a0a79e056785de3, type: 3}
+  sparkleFrames:
+  - {fileID: 2800000, guid: 914454af1cbb9eb478706e9116baa12e, type: 3}
+  - {fileID: 2800000, guid: 964f9fc82c0f8b24998db2579ad48d39, type: 3}
+  - {fileID: 2800000, guid: 5442ffac5d5cd7e46a2091baadc30f1d, type: 3}
 --- !u!1 &1361893575
 GameObject:
   m_ObjectHideFlags: 0
@@ -1295,6 +1295,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneTransitionManager
   curtainPrefab: {fileID: 3629062890937227234, guid: bd7130493c890f542bd2cd8c412e1e6a, type: 3}
+  minimumLoadingSeconds: 1.2
+  loadingTitle: "\uC5EC\uAE30 \uC0AC\uB78C \uC788\uC5B4\uC694"
+  loadingTips:
+  - "\uC720\uB839\uC740 \uBB38\uC744 \uC5F4 \uC218 \uC5C6\uB2E4. \uD754\uB4E4 \uC218 \uC788\uC744 \uBFD0\uC774\uB2E4."
+  - "\uC0AC\uB78C\uB4E4\uC740 \uC11C\uB85C\uC5D0\uAC8C \uBC18\uC751\uD55C\uB2E4. \uCCAB \uB3C4\uBBF8\uB178\uB9CC \uBC00\uBA74 \uB41C\uB2E4."
+  - "\uC790\uC815\uC774 \uB418\uBA74 \uBC24\uC740 \uCC98\uC74C\uC73C\uB85C \uB3CC\uC544\uAC04\uB2E4."
 --- !u!1 &2120695470
 GameObject:
   m_ObjectHideFlags: 0
