@@ -54,7 +54,7 @@ static class Scenarios
             At(2119); m.RollBall(); At(2122); m.RollBall(); At(2143); m.RollBall(); At(2146); m.RollBall();
             At(2150); Assert(m[Max].ActionId == "M21" && m[Dylan].ActionId == "D70", "errand");
             At(2153); Assert(s().Received(Max) && s().Heat == 0 && m.CanBlockStairs, "tee");
-            At(2359); Assert(!s().Ended && Find("M20") == 2148, "one attempt");
+            At(2359); Assert(!s().Ended && Find("M20") == 2149, "one attempt");
         }, false);
         Test("07 헤드폰을 쓴 노아 (E4, 컵 없이)", () =>
         {

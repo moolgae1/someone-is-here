@@ -61,26 +61,46 @@ namespace HouseParty
             phoneView = map.Phone.GetComponent<SpriteRenderer>();
             phoneOrder = phoneView.sortingOrder;
             if (map.FanWings) fanRest = map.FanWings.localRotation;
-            // O12 is the bowl itself. Once the bottle goes in, it shows the spiked punch.
-            var bowl = GameObject.Find("PunchBowl");
-            if (bowl && bowl.TryGetComponent(out punchBowl) && punchBowl.sprite)
-            {
-                anchors[12] = bowl.transform;
-                plainPunch = punchBowl.sprite;
-                var art = Resources.Load<Texture2D>("Party/PunchBowlSpiked");
-                if (art)
-                {
-                    art.filterMode = FilterMode.Point;
-                    float width = plainPunch.rect.width / plainPunch.pixelsPerUnit;
-                    var pivot = new Vector2(plainPunch.pivot.x / plainPunch.rect.width, plainPunch.pivot.y / plainPunch.rect.height);
-                    spikedPunch = Sprite.Create(art, new Rect(0, 0, art.width, art.height), pivot, art.width / width);
-                }
-            }
+            // O12 is the bowl itself, set on the empty counter so it can be outlined and swapped for
+            // the spiked punch. The scene's PunchBowl is only an invisible marker.
+            CreatePunchBowl();
             effects = new PartyEffects(transform);
             InitRoomProps();
             // These objects get their places from props created at run time.
             if (map.CupSpot) anchors[20] = anchors[21] = map.CupSpot;
             if (map.Tv) anchors[23] = map.Tv;
+        }
+
+        // The bowl is a separate 244 x 218 picture whose top-left corner sits at (361, 66) on the
+        // 964 x 494 counter picture, which no longer has a bowl painted on it.
+        void CreatePunchBowl()
+        {
+            if (!map.PunchCounter.TryGetComponent<SpriteRenderer>(out var counter) || !counter.sprite) return;
+            var plain = Resources.Load<Texture2D>("Party/PunchBowl");
+            var spiked = Resources.Load<Texture2D>("Party/PunchBowlSpiked");
+            if (!plain) return;
+            var table = counter.sprite;
+            // The counter texture may be imported smaller than the source picture.
+            float shrink = table.rect.width / 964f, unit = table.pixelsPerUnit / shrink;
+            Sprite Art(Texture2D art)
+            {
+                art.filterMode = FilterMode.Point;
+                return Sprite.Create(art, new Rect(0, 0, art.width, art.height), new Vector2(.5f, .5f), art.width / (244f / unit));
+            }
+            plainPunch = Art(plain);
+            if (spiked) spikedPunch = Art(spiked);
+            var bowl = new GameObject("Punch bowl");
+            bowl.transform.SetParent(map.PunchCounter, false);
+            // Bowl centre in source pixels from the picture's bottom-left corner, then relative to the pivot.
+            float x = (361 + 122) * shrink - table.pivot.x, y = (494 - (66 + 109)) * shrink - table.pivot.y;
+            bowl.transform.localPosition = new Vector3(x / table.pixelsPerUnit * (counter.flipX ? -1 : 1), y / table.pixelsPerUnit, 0);
+            punchBowl = bowl.AddComponent<SpriteRenderer>();
+            punchBowl.sharedMaterial = counter.sharedMaterial;
+            punchBowl.sortingLayerID = counter.sortingLayerID;
+            punchBowl.sortingOrder = counter.sortingOrder + 1;
+            punchBowl.flipX = counter.flipX;
+            punchBowl.sprite = plainPunch;
+            anchors[12] = bowl.transform;
         }
 
         static AudioClip CreateRattle()
@@ -104,6 +124,9 @@ namespace HouseParty
             if (muted) AudioListener.volume = savedVolume;
             effects?.Dispose();
             DisposeRoomProps();
+            if (punchBowl) Destroy(punchBowl.gameObject);
+            if (plainPunch) Destroy(plainPunch);
+            if (spikedPunch) Destroy(spikedPunch);
             if (rattle != null) Destroy(rattle);
             if (sound != null) Destroy(sound);
         }

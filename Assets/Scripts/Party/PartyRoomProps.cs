@@ -94,14 +94,15 @@ namespace HouseParty
             headphonesWet = PropArt("headphones_wet") ?? HeadphoneArt(true);
             headphonesDrying = PropArt("headphones_drying") ?? headphonesWet;
 
-            // The cup stands on the table left of the net; the headphones lie beside it.
+            // The cup stands on the floor by Noah's feet at the table, the headphones beside it.
+            // Only the drying headphones go somewhere else.
             map.CupSpot = new GameObject("Red cup spot").transform;
-            map.CupSpot.SetParent(map.BeerPongTable.parent, true);
-            map.CupSpot.position = map.BeerPongTable.position + new Vector3(-.62f, .42f, 0);
+            map.CupSpot.SetParent(map.SpareHanger.parent, true);
+            map.CupSpot.position = map.SpareHanger.position;
             roomLayers.Add(map.CupSpot.gameObject);
-            redCup = RoomLayer(map.CupSpot, cupFull, 1);
-            headphones = RoomLayer(map.CupSpot, headphonesDry, 1, "Noah's headphones");
-            headphones.transform.localPosition = new Vector3(-.62f, -.02f, 0);
+            redCup = RoomLayer(map.CupSpot, cupFull, -1);
+            headphones = RoomLayer(map.CupSpot, headphonesDry, 0, "Noah's headphones");
+            headphones.transform.localPosition = new Vector3(.42f, -.06f, 0);
             // Soaked headphones dry on the side table by the stairs.
             dryingHeadphones = RoomLayer(map.CoffeeTable, headphonesDrying, 1, "Headphones drying");
             dryingHeadphones.transform.position = map.CoffeeTable.position + new Vector3(-.3f, .95f, 0);

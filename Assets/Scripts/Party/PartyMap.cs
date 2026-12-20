@@ -17,7 +17,7 @@ namespace HouseParty
         public Transform BedsidePlant, RecordConsole, HallSideboard, LaundryBasket;
 
         // Created at run time by PartyRoomProps: the TV in front of the sofa and the spot on the
-        // table where the red cup and Noah's headphones sit.
+        // floor beside the table where the red cup and Noah's headphones sit.
         [System.NonSerialized] public Transform Tv, CupSpot;
 
         public void AddFurniture(Transform item) => Register(Floor1, downstairs, item);
@@ -146,7 +146,7 @@ namespace HouseParty
             Place.SpareHanger => At(SpareHanger, .60f, .47f),
             Place.Window => At(Window, -.45f, -1.75f),
             Place.Fan => At(Fan, 1.3f, -.3f),
-            Place.Cup => At(BeerPongTable, -.65f, 1.07f),
+            Place.Cup => At(SpareHanger, .60f, .47f),
             // Between the rug and the TV, facing the screen.
             Place.Tv => Tv ? At(Tv, 0, 1.45f) : At(Sofa, 0, -1.9f),
             // The side table by the stairs wall where wet headphones are left to dry.

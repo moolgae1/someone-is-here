@@ -267,7 +267,16 @@ namespace HouseParty
             var destination = place ?? row.Place;
             if (who == Noah && destination == Place.Sofa && SofaTaken) destination = Place.SofaSide;
             if (id == "M14") StartRetrieval();
-            else Move(npc, destination, travel);
+            else
+            {
+                Move(npc, destination, travel);
+                // A one-minute chore used to end the moment the guest arrived, so its animation never
+                // showed. For these the walk is added on top and the minute is spent at the place.
+                // Walks that are the action itself, matches, photos and Dylan's gaps keep their length.
+                if (npc.Moving && duration == null && id is "S12" or "S13" or "S20" or "N10" or "N15" or "N26" or "N27"
+                        or "J41" or "J52" or "J73" or "M43" or "M45")
+                    npc.Until += travel;
+            }
             ActionStarted?.Invoke(npc, id);
             if (!row.Idle) Log(who, id + " " + row.Title);
             if (Opening(npc)) Sfx("wardrobe_open", 2);
