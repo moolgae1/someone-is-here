@@ -409,9 +409,8 @@ namespace HouseParty
                 alignment = TextAnchor.MiddleCenter, wordWrap = true };
             button ??= new GUIStyle(GUI.skin.button) { font = RoundFont, fontSize = 15 };
             var matrix = GUI.matrix;
-            float scale = Mathf.Min(Screen.width / 960f, Screen.height / 540f);
-            GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1));
-            float w = Screen.width / scale, h = Screen.height / scale;
+            GUI.matrix = CameraAspectRatio.GuiMatrix;
+            const float w = CameraAspectRatio.Width, h = CameraAspectRatio.Height;
             DrawHud(w, h);
             if (cine == Cine.Ending)
             {
@@ -421,19 +420,19 @@ namespace HouseParty
             }
             if (InCinematic)
             {
-                DrawCinematic(w, h, scale);
+                DrawCinematic(w, h);
                 if (!loadingTitle) DrawClock(w);
                 GUI.matrix = matrix;
                 return;
             }
             if (!loadingTitle && !menuOpen && !notebook) DrawClock(w);
             var cam = Camera.main;
-            if (cam && !notebook && !menuOpen) DrawBroadcast(cam, scale);
+            if (cam && !notebook && !menuOpen) DrawBroadcast(cam);
             if (!notebook && !menuOpen) DrawMoods(w, h);
             if (CanUseWorld && selected != 0 && cam)
             {
                 var target = selected == 7 ? map.PingPongBall : anchors[selected];
-                Vector3 p = cam.WorldToScreenPoint(target.position) / scale;
+                Vector2 p = CameraAspectRatio.WorldToHud(cam, target.position);
                 DrawAction(p, w, h);
             }
             if (notebook) DrawNotebook(w, h);
@@ -483,7 +482,7 @@ namespace HouseParty
 
         // Faint lines above the TV, one at a time, like a set left on in the next room.
         GUIStyle airText;
-        void DrawBroadcast(Camera cam, float scale)
+        void DrawBroadcast(Camera cam)
         {
             if (Floor != 1 || !map.Tv || !State.TvOn) return;
             var data = PartyActions.Data;
@@ -497,8 +496,8 @@ namespace HouseParty
             float fade = Mathf.Clamp01(Mathf.Min(phase, 1 - phase) * 5);
             if (State.TvStatic) fade = .55f + .45f * Mathf.Sin(Time.unscaledTime * 31);
             airText ??= new GUIStyle(label) { font = RoundFont, fontSize = 12, wordWrap = true, alignment = TextAnchor.LowerCenter };
-            Vector3 p = cam.WorldToScreenPoint(map.Tv.position + new Vector3(0, .95f, 0)) / scale;
-            var rect = new Rect(p.x - 130, Screen.height / scale - p.y - 44, 260, 44);
+            Vector2 p = CameraAspectRatio.WorldToHud(cam, map.Tv.position + new Vector3(0, .95f, 0));
+            var rect = new Rect(p.x - 130, CameraAspectRatio.Height - p.y - 44, 260, 44);
             // Two soft offset copies under the text make it look out of focus.
             airText.normal.textColor = new Color(.05f, .1f, .08f, .30f * fade);
             GUI.Label(new Rect(rect.x - 1.5f, rect.y + 1, rect.width, rect.height), lines[index], airText);

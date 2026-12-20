@@ -193,9 +193,7 @@ namespace HouseParty
             {
                 if (stage == Phase.Blackout || stage == Phase.Return ||
                     stage == Phase.Fade || stage == Phase.Interlude) return;
-                float scale = Mathf.Min(Screen.width / 960f, Screen.height / 540f);
-                GUI.matrix = Matrix4x4.TRS(new Vector3((Screen.width - 960 * scale) / 2,
-                    (Screen.height - 540 * scale) / 2, 0), Quaternion.identity, new Vector3(scale, scale, 1));
+                GUI.matrix = CameraAspectRatio.GuiMatrix;
                 epName ??= EpStyle(18, Gold, TextAnchor.MiddleLeft);
                 epText ??= EpStyle(22, Paper, TextAnchor.UpperLeft);
                 epHint ??= EpStyle(13, new Color32(173, 169, 188, 255), TextAnchor.MiddleRight);
