@@ -220,7 +220,7 @@ namespace HouseParty
             _ => ""
         };
 
-        // Space, Tab, the prompt and the outline all use this same set of valid targets.
+        // Space, Tab, the prompt and the glow all use this same set of valid targets.
         void RefreshTargets()
         {
             nearby.Clear();
@@ -272,7 +272,7 @@ namespace HouseParty
                 {
                     bool focus = id == selected;
                     var visual = id switch { 7 => map.PingPongBall, _ => anchors[id] };
-                    effects.Outline(visual.GetComponent<SpriteRenderer>(), focus, id == 13 && Floor == 1);
+                    effects.Glow(visual.GetComponent<SpriteRenderer>(), focus, id == 13 && Floor == 1);
                 }
             }
             if (Floor == 1 && State.Wind && !State.Ended)
