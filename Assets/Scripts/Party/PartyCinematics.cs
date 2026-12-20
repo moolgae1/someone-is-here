@@ -231,7 +231,7 @@ namespace HouseParty
         }
 
         // Letterbox, the coloured ghost over the grey scene, and the ghost's line.
-        void DrawCinematic(float w, float h, float scale)
+        void DrawCinematic(float w, float h)
         {
             Fill(new Rect(0, 0, w, 43), Color.black);
             Fill(new Rect(0, h - 43, w, 43), Color.black);
@@ -247,8 +247,9 @@ namespace HouseParty
             Vector2 offset = Vector2.Scale((sprite.rect.size * .5f - sprite.pivot) / sprite.pixelsPerUnit, t.lossyScale);
             if (ghostView.flipX) offset.x = -offset.x;
             Vector2 centre = (Vector2)t.position + offset;
-            Vector3 min = cam.WorldToScreenPoint(centre - size / 2), max = cam.WorldToScreenPoint(centre + size / 2);
-            var rect = new Rect(min.x / scale, (Screen.height - max.y) / scale, (max.x - min.x) / scale, (max.y - min.y) / scale);
+            Vector2 min = CameraAspectRatio.WorldToHud(cam, centre - size / 2);
+            Vector2 max = CameraAspectRatio.WorldToHud(cam, centre + size / 2);
+            var rect = Rect.MinMaxRect(min.x, h - max.y, max.x, h - min.y);
             var tex = sprite.texture;
             var uv = new Rect(sprite.rect.x / tex.width, sprite.rect.y / tex.height,
                 sprite.rect.width / tex.width, sprite.rect.height / tex.height);

@@ -18,7 +18,7 @@ public class SceneTransitionManager : MonoBehaviour
             if (blackout)
             {
                 curtain = Instantiate(curtainPrefab);
-                // Match the full camera viewport, including the margins on wide screens.
+                // Cover the game viewport. The letterbox bars stay black.
                 var camera = Camera.main;
                 if (camera && camera.orthographic && curtain.sprite)
                 {
@@ -115,9 +115,8 @@ public class SceneTransitionManager : MonoBehaviour
         loadingBig ??= new GUIStyle(GUI.skin.label) { font = loadingFont, fontSize = 30, alignment = TextAnchor.MiddleCenter, wordWrap = false };
         loadingSmall ??= new GUIStyle(GUI.skin.label) { font = loadingFont, fontSize = 15, alignment = TextAnchor.MiddleCenter, wordWrap = true };
         var matrix = GUI.matrix;
-        float scale = Mathf.Min(Screen.width / 960f, Screen.height / 540f);
-        GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1));
-        float w = Screen.width / scale, h = Screen.height / scale;
+        GUI.matrix = CameraAspectRatio.GuiMatrix;
+        const float w = CameraAspectRatio.Width, h = CameraAspectRatio.Height;
         GUI.DrawTexture(new Rect(0, 0, w, h), Texture2D.whiteTexture, ScaleMode.StretchToFill, false, 0, Color.black, 0, 0);
         loadingBig.normal.textColor = new Color32(255, 239, 144, 255);
         GUI.Label(new Rect(0, h / 2 - 78, w, 44), loadingTitle, loadingBig);

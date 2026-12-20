@@ -151,7 +151,11 @@ namespace HouseParty.UI
             if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, screenPos, null, out Vector2 localPos))
                 return;
 
-            Rect bounds = canvasRect.rect;
+            // The overlay canvas spans the display, including the black bars.
+            Rect viewport = cam.rect;
+            Rect canvas = canvasRect.rect;
+            Rect bounds = new Rect(Rect.NormalizedToPoint(canvas, viewport.min),
+                Vector2.Scale(canvas.size, viewport.size));
             Vector2 bubbleSize = view.RootRect.rect.size;
             float halfW = bubbleSize.x * 0.5f;
             float height = bubbleSize.y;
