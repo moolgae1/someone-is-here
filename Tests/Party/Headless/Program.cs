@@ -64,6 +64,26 @@ static class Sim
                 t.position = new Vector3(p[0].GetSingle(), p[1].GetSingle(), 0);
             f.SetValue(map, t);
         }
+        // Furniture footprints from the layout tables, 108 px per unit, so routes are checked against real obstacles.
+        foreach (var (file, shift) in new[] { ("LivingRoomLayout", 0f), ("UpstairsLayout", 25f) })
+        {
+            var rows = JsonDocument.Parse(File.ReadAllText(Path.Combine(Resources.Root, "Party", file + ".json")))
+                .RootElement.GetProperty("Rows");
+            foreach (var row in rows.EnumerateArray())
+            {
+                string anchor = row.GetProperty("Anchor").GetString();
+                float width = row.GetProperty("Width").GetSingle(), height = row.GetProperty("Height").GetSingle();
+                var field = string.IsNullOrEmpty(anchor) ? null : typeof(PartyMap).GetField(anchor);
+                if (field == null || width <= 0 || field.GetValue(map) is not Transform t || t.art != null) continue;
+                float left = (row.GetProperty("Left").GetSingle() - 960) / 108 + shift;
+                float top = (540 - row.GetProperty("Top").GetSingle()) / 108;
+                t.art = new SpriteRenderer
+                {
+                    sprite = new Sprite(),
+                    bounds = new Bounds { min = new Vector3(left, top - height / 108, 0), max = new Vector3(left + width / 108, top, 0) }
+                };
+            }
+        }
         var actors = new PartyNpc[5];
         for (int i = 0; i < 5; i++)
         {
@@ -74,6 +94,20 @@ static class Sim
         }
         m = new PartySimulationManager { transform = new Transform("Manager") };
         m.Boot(actors, map);
+        // PartyRoomProps adds the TV in front of the sofa: 81 x 40 px art at 27.57 px per unit.
+        if (Environment.GetEnvironmentVariable("NO_TV") == null)
+        {
+            var sofa = map.Sofa.position;
+            var tv = new Transform("TV") { position = new Vector3(sofa.x, sofa.y - 3.26f, 0) };
+            float hw = 81 / 27.57f / 2, hh = 40 / 27.57f / 2;
+            tv.art = new SpriteRenderer
+            {
+                sprite = new Sprite(),
+                bounds = new Bounds { min = new Vector3(tv.position.x - hw, tv.position.y - hh, 0), max = new Vector3(tv.position.x + hw, tv.position.y + hh, 0) }
+            };
+            map.Tv = tv;
+            map.AddFurniture(tv);
+        }
         Scenarios.Run(Test, At, Assert, Find, m);
         Console.WriteLine($"\n{pass} passed, {fail} failed");
         Environment.Exit(fail == 0 ? 0 : 1);

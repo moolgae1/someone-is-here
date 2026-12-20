@@ -233,9 +233,40 @@ namespace HouseParty
         }
 
         // Dijkstra on the visibility graph of expanded furniture corners and the two endpoints.
+        // A missing route must never stop the night: endpoints inside furniture are stepped out to its
+        // nearest edge, and if there is still no way round, the guest walks straight there.
         void WalkFloor(PartyNpc npc, Vector2 start, Vector2 goal, int level)
         {
-            if (Visible(start, goal)) { npc.Waypoint(goal, level); return; }
+            Vector2 from = Free(start), to = Free(goal);
+            if (from != start) npc.Waypoint(from, level);
+            if (!Walk(npc, from, to, level))
+            {
+                Debug.LogWarning($"No walkable route from {start} to {goal}. Walking straight.");
+                npc.Waypoint(goal, level);
+            }
+            else if (to != goal) npc.Waypoint(goal, level);
+        }
+
+        Vector2 Free(Vector2 point)
+        {
+            for (int pass = 0; pass < 4; pass++)
+            {
+                int index = obstacles.FindIndex(r => r.Contains(point));
+                if (index < 0) break;
+                var r = obstacles[index];
+                float left = point.x - r.xMin, right = r.xMax - point.x, down = point.y - r.yMin, up = r.yMax - point.y;
+                float nearest = Mathf.Min(Mathf.Min(left, right), Mathf.Min(down, up));
+                if (nearest == down) point.y = r.yMin - .07f;
+                else if (nearest == up) point.y = r.yMax + .07f;
+                else if (nearest == left) point.x = r.xMin - .07f;
+                else point.x = r.xMax + .07f;
+            }
+            return point;
+        }
+
+        bool Walk(PartyNpc npc, Vector2 start, Vector2 goal, int level)
+        {
+            if (Visible(start, goal)) { npc.Waypoint(goal, level); return true; }
             var points = new List<Vector2>(level == 1 ? downstairs : upstairs) { start, goal };
             int n = points.Count;
             var cost = new float[n];
@@ -248,7 +279,7 @@ namespace HouseParty
                 int u = -1;
                 for (int i = 0; i < n; i++)
                     if (!visited[i] && !float.IsInfinity(cost[i]) && (u < 0 || cost[i] < cost[u])) u = i;
-                if (u < 0) throw new InvalidOperationException($"No walkable route from {start} to {goal}");
+                if (u < 0) return false;
                 if (u == n-1) break;
                 visited[u] = true;
                 for (int v = 0; v < n; v++)
@@ -263,6 +294,7 @@ namespace HouseParty
             var route = new Stack<Vector2>();
             for (int i = n-1; i != n-2; i = previous[i]) route.Push(points[i]);
             foreach (var point in route) npc.Waypoint(point, level);
+            return true;
         }
     }
 }

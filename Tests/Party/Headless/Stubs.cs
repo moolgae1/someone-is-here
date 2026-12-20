@@ -67,12 +67,17 @@ namespace UnityEngine
         public Transform transform;
         public GameObject gameObject => transform.gameObject;
         public T GetComponent<T>() where T : class => null;
-        public bool TryGetComponent<T>(out T c) where T : class { c = null; return false; }
+        public bool TryGetComponent<T>(out T c) where T : class
+        {
+            c = (this as Transform ?? transform)?.art as T;
+            return c != null;
+        }
     }
     public class Behaviour : Component { public bool enabled = true; }
     public class MonoBehaviour : Behaviour { }
     public class Transform : Component
     {
+        public SpriteRenderer art; // headless furniture footprint
         public Vector3 position;
         public Quaternion localRotation;
         GameObject go;
@@ -101,7 +106,8 @@ namespace UnityEngine
         public static T FromJson<T>(string json) => JsonSerializer.Deserialize<T>(json, new JsonSerializerOptions { IncludeFields = true });
     }
     public static class Time { public static float time, deltaTime; public static int frameCount; }
-    public static class Debug { public static void Log(object o) => Console.WriteLine(o); public static void LogError(object o, object c = null) => Console.WriteLine(o); }
+    public static class Debug { public static void Log(object o) => Console.WriteLine(o); public static void LogError(object o, object c = null) => Console.WriteLine(o);
+        public static int Warnings; public static void LogWarning(object o) { Warnings++; Console.WriteLine("WARN " + o); } }
     public class SerializeField : Attribute { }
     public class DisallowMultipleComponent : Attribute { }
     public class Min : Attribute { public Min(float v) { } }
