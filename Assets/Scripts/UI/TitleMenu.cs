@@ -127,6 +127,12 @@ public sealed class TitleMenu : MonoBehaviour
         overlay.anchorMin = Vector2.zero;
         overlay.anchorMax = Vector2.one;
 
+        // Title letters are SpriteRenderers at order 0, above the main Canvas (-1).
+        var popupCanvas = overlay.gameObject.AddComponent<Canvas>();
+        popupCanvas.overrideSorting = true;
+        popupCanvas.sortingOrder = 1;
+        overlay.gameObject.AddComponent<GraphicRaycaster>();
+
         panel = Box(overlay, title, 0, 0, width, height, Ink).rectTransform;
         panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(.5f, .5f);
         panel.anchoredPosition = Vector2.zero;
