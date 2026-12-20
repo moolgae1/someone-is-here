@@ -14,6 +14,7 @@ namespace HouseParty
         public Transform FrontDoor, Window, Hanger, Blanket, SpareHanger, FridgeGapAnchor;
         public Transform Stairs_2F, Closet_2F, DividerWall_Top, DividerWall_Bottom;
         public Transform Desk_2F, Bed_2F, Nightstand, HallCabinet, RecordDrawer_2F;
+        public Transform BedsidePlant, RecordConsole, HallSideboard, LaundryBasket;
 
         public Transform InteractionAnchor(string field) => field switch
         {
@@ -27,6 +28,7 @@ namespace HouseParty
             nameof(Window) => Window, nameof(Hanger) => Hanger, nameof(Blanket) => Blanket,
             nameof(Fridge) => Fridge, nameof(FridgeGapAnchor) => FridgeGapAnchor,
             nameof(Nightstand) => Nightstand, nameof(SpareHanger) => SpareHanger,
+            nameof(HallCabinet) => HallCabinet,
             _ => throw new ArgumentException($"알 수 없는 상호작용 위치입니다. {field}")
         };
 
@@ -38,7 +40,7 @@ namespace HouseParty
         static Vector2 At(Transform anchor, float x = 0, float y = 0) =>
             (Vector2)anchor.position + new Vector2(x, y);
         public Vector2 Landing1 => At(Stairs_1F, 0, -1.68f);
-        public Vector2 Landing2 => At(Stairs_2F, 0, -.98f);
+        public Vector2 Landing2 => At(Stairs_2F, 0, -1.83f);
         public Vector3 FridgeGap => FridgeGapAnchor.position;
         public Vector2 Passage => new((DividerWall_Top.position.x + DividerWall_Bottom.position.x) / 2,
             Floor2.position.y - .30f);
@@ -53,8 +55,8 @@ namespace HouseParty
             upstairs.Clear();
             Register(Floor1, downstairs, Sofa, CoffeeTable, Fan, Speaker, PunchCounter, Fridge,
                 BeerPongTable, DrinkTable, CornerPlant, Pizza, Chalkboard, FloorLamp, Palm, RubberPlant, Monstera);
-            Register(Floor2, upstairs, Bed_2F, Nightstand, HallCabinet, Closet_2F, Desk_2F, RecordDrawer_2F,
-                DividerWall_Top, DividerWall_Bottom);
+            Register(Floor2, upstairs, Bed_2F, Nightstand, BedsidePlant, HallCabinet, Closet_2F, Desk_2F,
+                RecordConsole, HallSideboard, LaundryBasket, DividerWall_Top, DividerWall_Bottom);
         }
 
         void Register(Transform floor, List<Vector2> corners, params Transform[] items)
@@ -62,20 +64,8 @@ namespace HouseParty
             foreach (var item in items)
             {
                 if (!item) continue;
-                Vector2 min, max;
-                if (item == Nightstand || item == HallCabinet)
-                {
-                    // The furniture sprites are created after map initialization.
-                    float halfWidth = item == Nightstand ? .45f : .65f;
-                    min = At(item, -halfWidth, -.4f);
-                    max = At(item, halfWidth, .4f);
-                }
-                else
-                {
-                    if (!item.TryGetComponent<SpriteRenderer>(out var sprite) || !sprite.sprite) continue;
-                    min = sprite.bounds.min;
-                    max = sprite.bounds.max;
-                }
+                if (!item.TryGetComponent<SpriteRenderer>(out var sprite) || !sprite.sprite) continue;
+                Vector2 min = sprite.bounds.min, max = sprite.bounds.max;
                 // Character transforms are at the torso. The foot pivot is 0.53 units below it.
                 var rect = Rect.MinMaxRect(min.x - clearance, min.y - .22f, max.x + clearance, max.y + .63f);
                 if (item == Sofa) sofaBounds = rect;
@@ -135,7 +125,8 @@ namespace HouseParty
 
         Vector2 Resolve(PartyNpc npc, Place place) => place switch
         {
-            Place.Hall => At(BeerPongTable, 0, -1.75f),
+            // Jamie watches from the left of the table, away from the front door.
+            Place.Hall => At(BeerPongTable, -3.65f, -.1f),
             Place.Kitchen => Approach(At(KitchenCounter, 0, -1.60f), above: false),
             Place.Fridge => At(FridgeGapAnchor, 0, -.55f),
             Place.TableSide => At(BeerPongTable, 3.55f, .64f),
@@ -145,7 +136,10 @@ namespace HouseParty
             Place.Sofa when npc.identity == Guest.Noah => At(Sofa, -.25f, -.70f),
             Place.SofaSide => At(Sofa, 1.05f, -1.25f),
             Place.Hanger => At(Hanger, 0, -2.59f),
+            Place.SpareHanger => At(SpareHanger, .60f, .47f),
             Place.Window => At(Window, -.45f, -1.75f),
+            Place.Fan => At(Fan, 1.3f, -.3f),
+            Place.Cup => At(SpareHanger, .60f, .47f),
             Place.Sofa or Place.Hoodie => Approach(At(Hoodie, 0, -1.48f), above: false),
             Place.Stairs => Landing1,
             Place.Waiting => At(Stairs_1F, -.45f, -2.36f),
@@ -153,11 +147,11 @@ namespace HouseParty
             Place.PhotoEdge => At(Stairs_1F, -.45f, -1.93f),
             Place.Rest when npc.identity == Guest.Jamie => At(Sofa, 0, -.57f),
             Place.Rest => NearestSeat(npc),
-            Place.Bedroom => At(Bed_2F, 2.10f, -.6f),
-            Place.Nightstand => At(Nightstand, 0, -.82f),
+            Place.Bedroom => At(Bed_2F, 2.40f, -.6f),
+            Place.Nightstand => At(Nightstand, 0, -1.38f),
             Place.UpstairsLanding => Landing2,
             Place.Closet => At(Closet_2F, npc.identity == Guest.Dylan ? .44f : -.44f, -1.85f),
-            Place.Hallway when npc.identity == Guest.Dylan => At(HallCabinet, .25f, -.92f),
+            Place.Hallway when npc.identity == Guest.Dylan => At(HallCabinet, .25f, -1.48f),
             Place.Hallway => At(Stairs_2F, -1.45f, -3.19f),
             Place.Phone => Approach(At(Phone, -.28f, -1.35f), above: false),
             Place.Outside => At(FrontDoor, 0, -2.10f),

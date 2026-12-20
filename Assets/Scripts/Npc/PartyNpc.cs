@@ -55,6 +55,15 @@ namespace HouseParty
             actionName = row.Title;
         }
 
+        // Cinematics place a guest directly, on either floor.
+        internal void Teleport(Vector2 point, int level)
+        {
+            StopWalking();
+            floor = level;
+            transform.position = new Vector3(point.x, point.y, transform.position.z);
+            Target = point;
+        }
+
         internal void StopWalking()
         {
             path.Clear();

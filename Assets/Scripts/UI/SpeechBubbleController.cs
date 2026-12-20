@@ -107,7 +107,8 @@ namespace HouseParty.UI
             if (cam == null) return;
 
             int currentFloor = cam.transform.position.x >= floor2ThresholdX ? 2 : 1;
-            float dt = simulationManager != null && simulationManager.Paused ? 0f : Time.deltaTime;
+            // Cinematics hold the party clock but lines still play.
+            float dt = simulationManager != null && simulationManager.Paused && !simulationManager.InCinematic ? 0f : Time.deltaTime;
 
             foreach (var kvp in pool)
             {

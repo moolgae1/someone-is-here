@@ -21,14 +21,17 @@ public class PlayerMove : MonoBehaviour
     [Header("Map Bounds")]
     [Tooltip("방 배경 SpriteRenderer를 연결하면 해당 영역 안으로 자동 제한됩니다.")]
     [SerializeField] private SpriteRenderer mapBoundsRenderer;
-    [Tooltip("유령이 벽에 반쯤 걸치지 않도록 안쪽으로 두는 여백")]
-    [SerializeField] private Vector2 boundsPadding = new Vector2(0.5f, 0.5f);
+    [Tooltip("유령 스프라이트 가장자리와 방 경계 사이의 여백")]
+    [SerializeField] private Vector2 boundsPadding = new Vector2(.2f, .25f);
 
     private Vector2 velocity;
+    private Vector2 halfSize, centerOffset;
+    internal Vector2 InteractionCenter => (Vector2)transform.position + centerOffset;
 
     private void Awake()
     {
         party = FindAnyObjectByType<PartySimulationManager>();
+        SetMapBounds(mapBoundsRenderer);
         visuals = gameObject.AddComponent<PartySprite>();
         moveAction = InputSystem.actions?.FindAction("Player/Move");
     }
@@ -74,10 +77,8 @@ public class PlayerMove : MonoBehaviour
             return pos;
 
         Bounds bounds = mapBoundsRenderer.bounds;
-        Vector2 min = (Vector2)bounds.min + boundsPadding;
-        Vector2 max = (Vector2)bounds.max - boundsPadding;
-        // The ghost grows upward from its feet. Keep its head clear of the top HUD.
-        max.y -= 1.28f;
+        Vector2 min = (Vector2)bounds.min + boundsPadding + halfSize - centerOffset;
+        Vector2 max = (Vector2)bounds.max - boundsPadding - halfSize - centerOffset;
 
         if (min.x <= max.x)
         {
@@ -101,6 +102,12 @@ public class PlayerMove : MonoBehaviour
     public void SetMapBounds(SpriteRenderer boundsRenderer)
     {
         mapBoundsRenderer = boundsRenderer;
+        // All 12 frames share a canvas and pivot. Ignore animation changes when aiming.
+        if (ghostFrames == null || ghostFrames.Length == 0 || !ghostFrames[0]) return;
+        var frame = ghostFrames[0];
+        Vector2 units = (Vector2)transform.lossyScale / frame.pixelsPerUnit;
+        halfSize = Vector2.Scale(frame.rect.size * .5f, units);
+        centerOffset = halfSize - Vector2.Scale(frame.pivot, units);
     }
 
     public void TeleportTo(Vector2 targetPos, bool viaStairs = true)

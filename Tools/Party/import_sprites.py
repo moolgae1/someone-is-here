@@ -25,14 +25,14 @@ def simple_meta(name, folder=False):
 
 def atlas_meta(sheet, rows, height):
     # Retain this project's texture importer version and platform settings.
-    sample = (SPRITES / "Temp/Ghost/Ghost_Back.png.meta").read_text()
+    sample = (SPRITES / "Ghosts/ghost_back01.png.meta").read_text()
     header = sample[sample.index("  externalObjects:"):sample.index("    - serializedVersion: 2\n      name:")]
     footer = sample[sample.index("\n    outline: []\n") + 1:sample.index("    nameFileIdTable:")]
     header = (header.replace("maxTextureSize: 2048", "maxTextureSize: 4096")
               .replace("textureCompression: 1", "textureCompression: 0")
               .replace("filterMode: 1", "filterMode: 0").replace("spriteMeshType: 1", "spriteMeshType: 0")
-              .replace("spriteGenerateFallbackPhysicsShape: 1", "spriteGenerateFallbackPhysicsShape: 0")
-              .replace("spritePixelsToUnits: 100", "spritePixelsToUnits: 32" if sheet == "ghost" else "spritePixelsToUnits: 40"))
+              .replace("spriteGenerateFallbackPhysicsShape: 1", "spriteGenerateFallbackPhysicsShape: 0"))
+    header = re.sub(r"spritePixelsToUnits: [\d.]+", f"spritePixelsToUnits: {32 if sheet == 'ghost' else 40}", header)
     ids, slices, names = [], [], []
     for row in rows:
         for i in range(8):

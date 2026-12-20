@@ -10,12 +10,11 @@ namespace HouseParty
         readonly List<Object> roomLayers = new();
         readonly Sprite[] openWindows = new Sprite[4];
         readonly Sprite[] snowfall = new Sprite[12];
-        SpriteRenderer windowGlass, snow, breeze, frontDoorView, wallHanger, spareHanger;
-        SpriteRenderer movingHanger, foldedBlanket, carriedBlanket, storedBlanket, storedHanger;
-        SpriteRenderer sofaHoodie, movingHoodie, noahView, jamieView;
-        Sprite doorShut, doorAjar, wallHook, fullHanger;
+        SpriteRenderer windowGlass, snow, breeze, frontDoorView;
+        SpriteRenderer carriedItem, storedBlanket, storedTee, redCup, headphones;
+        SpriteRenderer sofaHoodie, movingHoodie, noahView, jamieView, closetOpen;
+        Sprite doorShut, doorAjar, blanketArt, teeArt, cupFull, cupSpilt, headphonesDry, headphonesWet;
         SpriteRenderer ActiveHoodieView { get; set; }
-        SpriteRenderer ActiveBlanketView { get; set; }
 
         // All coordinates are top left, in the same pixel grid as the 48 px characters.
         sealed class RoomPixels
@@ -75,23 +74,38 @@ namespace HouseParty
         {
             sofaHoodie = map.Hoodie.GetComponent<SpriteRenderer>();
             movingHoodie = RoomLayer(transform, sofaHoodie.sprite, 1, "Hoodie in use");
-            wallHook = HangerArt(true, false);
-            fullHanger = HangerArt(true, true);
-            var wire = HangerArt(false, true);
-            wallHanger = RoomLayer(map.Hanger, fullHanger, -4);
-            spareHanger = RoomLayer(map.SpareHanger, wire, -1);
-            movingHanger = RoomLayer(transform, wire, 1, "Carried hanger");
+            // The cabinet in the upstairs hallway holds what Dylan fetches for blocked guests.
+            blanketArt = BlanketArt();
+            teeArt = TeeArt();
+            carriedItem = RoomLayer(transform, blanketArt, 1, "Dylan's errand");
+            storedBlanket = RoomLayer(map.HallCabinet, blanketArt, -3, "Blanket in storage");
+            storedBlanket.transform.localPosition = new Vector3(-.38f, -.53f, 0);
+            storedTee = RoomLayer(map.HallCabinet, teeArt, -3, "Spare tee in storage");
+            storedTee.transform.localPosition = new Vector3(.44f, -.55f, 0);
 
-            var blanket = BlanketArt();
-            foldedBlanket = RoomLayer(map.Blanket, blanket, -2);
-            carriedBlanket = RoomLayer(transform, blanket, 1, "Dylan's blanket");
-            RoomLayer(map.Nightstand, DrawerArt(29), -5);
-            RoomLayer(map.HallCabinet, DrawerArt(42), -5);
-            storedBlanket = RoomLayer(map.HallCabinet, blanket, -3, "Blanket in storage");
-            storedBlanket.transform.localPosition = new Vector3(-.28f, .31f, 0);
-            storedHanger = RoomLayer(map.HallCabinet, wire, -3, "Spare hanger in storage");
-            storedHanger.transform.localPosition = new Vector3(.32f, .27f, 0);
-            storedHanger.transform.localScale = new Vector3(.78f, .78f, 1);
+            // O20 and O21 share the anchor beside the table (formerly the spare hanger).
+            cupFull = CupArt(false);
+            cupSpilt = CupArt(true);
+            headphonesDry = HeadphoneArt(false);
+            headphonesWet = HeadphoneArt(true);
+            redCup = RoomLayer(map.SpareHanger, cupFull, -1);
+            headphones = RoomLayer(map.SpareHanger, headphonesDry, 0, "Noah's headphones");
+            headphones.transform.localPosition = new Vector3(.42f, -.06f, 0);
+
+            // The closet is painted shut. Its open door is laid over it once someone opens it.
+            var openArt = Resources.Load<Texture2D>("Party/ClosetOpen");
+            var closet = map.Closet_2F.GetComponent<SpriteRenderer>();
+            if (openArt && closet && closet.sprite)
+            {
+                openArt.filterMode = closet.sprite.texture.filterMode;
+                var open = Sprite.Create(openArt, new Rect(0, 0, openArt.width, openArt.height), new Vector2(.5f, .5f),
+                    openArt.width / (closet.sprite.rect.width / closet.sprite.pixelsPerUnit));
+                open.name = "Open closet";
+                closetOpen = RoomLayer(map.Closet_2F, open, closet.sortingOrder + 1, "Open closet door");
+                closetOpen.sortingLayerID = closet.sortingLayerID;
+                closetOpen.sharedMaterial = closet.sharedMaterial;
+                closetOpen.enabled = false;
+            }
 
             doorShut = FrontDoorArt(false);
             doorAjar = FrontDoorArt(true);
@@ -136,6 +150,7 @@ namespace HouseParty
 
         void UpdateRoomProps()
         {
+            if (closetOpen) closetOpen.enabled = State.Ended;
             float time = (float)TimeInMinutes;
             windowGlass.sprite = openWindows[(int)(time * 8) % 4];
             windowGlass.color = State.WindowOpen ? Color.white : Color.clear;
@@ -153,32 +168,20 @@ namespace HouseParty
             bool passing = dylan.ActionId is "D34" or "D36" &&
                 Vector2.Distance(dylan.Position, map.FrontDoor.position) < 1.26f;
             frontDoorView.sprite = passing ? doorAjar : doorShut;
-            bool delivering = dylan.Until - Now <= 1;
-            bool hasBlanket = dylan.ActionId == "D70" && delivering && !State.HasBlanket;
-            carriedBlanket.enabled = hasBlanket;
-            if (hasBlanket) carriedBlanket.transform.position = dylan.transform.position + new Vector3(.13f, .04f, 0);
-            storedBlanket.enabled = !State.HasBlanket && !hasBlanket;
-            foldedBlanket.enabled = State.Blanket == BlanketState.Folded;
-            ActiveBlanketView = State.Blanket == BlanketState.Worn ? ActorArt(Noah, ref noahView) :
-                hasBlanket ? carriedBlanket : foldedBlanket;
-
-            var max = this[Max];
-            bool usingHanger = max.ActionId == "M14" || (max.ActionId == "M21" && State.SpareHanger);
-            bool bringingSpare = dylan.ActionId == "D71" && delivering && !State.SpareHanger;
-            storedHanger.enabled = !State.SpareHanger && !bringingSpare;
-            spareHanger.enabled = State.SpareHanger && (!usingHanger || State.HangerInUse);
-            wallHanger.sprite = State.HangerInUse ? wallHook : fullHanger;
-            movingHanger.enabled = usingHanger || bringingSpare;
-            if (movingHanger.enabled)
+            // D70: Dylan comes back down with the blanket or the tee in his hands.
+            bool delivering = dylan.ActionId == "D70" && dylan.Until - Now <= 1;
+            bool blanketOut = delivering && State.Errands.Contains(Noah);
+            carriedItem.enabled = delivering;
+            if (delivering)
             {
-                Vector3 hand = (bringingSpare ? dylan : max).transform.position + new Vector3(.29f, 0, 0);
-                // During M14 the ball's transform follows the pull out of the gap.
-                float lean = !usingHanger || State.Ball != BallState.UnderFridge ? 0 :
-                    Mathf.Clamp01((1.42f - Vector2.Distance(max.Position, map.FridgeGap)) * 1.22f);
-                movingHanger.transform.position = Vector3.Lerp(hand,
-                    map.PingPongBall.position + new Vector3(.15f, -.16f, 0), lean);
-                movingHanger.transform.rotation = Quaternion.Euler(0, 0, 14 + 32 * lean);
+                carriedItem.sprite = blanketOut ? blanketArt : teeArt;
+                carriedItem.transform.position = dylan.transform.position + new Vector3(.13f, .04f, 0);
             }
+            storedBlanket.enabled = !State.HasBlanket && !blanketOut;
+
+            redCup.sprite = State.Headphones == HeadphoneState.Drying ? cupSpilt : cupFull;
+            headphones.enabled = State.Headphones != HeadphoneState.Worn;
+            headphones.sprite = State.Headphones == HeadphoneState.Drying ? headphonesWet : headphonesDry;
             UpdateHoodieArt();
         }
 
@@ -186,7 +189,7 @@ namespace HouseParty
         {
             // O11 is one item. The body's atlas already includes the worn version.
             var state = State.Hoodie;
-            movingHoodie.enabled = state is HoodieState.Held or HoodieState.Hanger or HoodieState.Cover;
+            movingHoodie.enabled = state == HoodieState.Cover;
             ActiveHoodieView = state switch
             {
                 HoodieState.Sofa => sofaHoodie,
@@ -195,57 +198,64 @@ namespace HouseParty
                 _ => movingHoodie
             };
             if (!movingHoodie.enabled) return;
-            movingHoodie.transform.position = state switch
-            {
-                HoodieState.Hanger => map.Hanger.position + new Vector3(0, -.29f, 0),
-                HoodieState.Cover => this[Jamie].transform.position + new Vector3(0, -.10f, 0),
-                _ => this[Noah].transform.position + new Vector3(.28f, 0, 0)
-            };
-            movingHoodie.sortingOrder = state == HoodieState.Hanger ? -2 : 1;
+            movingHoodie.transform.position = this[Jamie].transform.position + new Vector3(0, -.10f, 0);
             Vector3 size = sofaHoodie.transform.lossyScale;
-            movingHoodie.transform.localScale = state == HoodieState.Cover ?
-                new Vector3(size.x * 1.47f, size.y * .82f, 1) : size;
+            movingHoodie.transform.localScale = new Vector3(size.x * 1.47f, size.y * .82f, 1);
         }
 
-        Sprite HangerArt(bool mounted, bool wire)
+        Sprite CupArt(bool spilt)
         {
-            var p = new RoomPixels(24, 19);
-            const int ink = 0x361c28, brass = 0xbd713d, gold = 0xffcf75;
-            if (mounted)
+            const int ink = 0x361c28, red = 0xd23c3c, dark = 0x8f2233, rim = 0xffe9e0, drink = 0xf2a23a;
+            if (!spilt)
             {
-                p.Box(7, 0, 10, 6, ink);
-                p.Box(8, 1, 8, 4, 0x814024);
-                p.Box(9, 1, 6, 1, brass);
-                p.Box(10, 3, 4, 4, ink);
-                p.Box(11, 3, 2, 3, gold);
+                var p = new RoomPixels(10, 13);
+                p.Box(0, 0, 10, 13, ink);
+                p.Box(1, 1, 8, 11, red);
+                p.Box(1, 1, 8, 2, rim);
+                p.Box(2, 2, 6, 1, drink);
+                p.Box(6, 3, 3, 9, dark);
+                p.Box(2, 9, 6, 3, dark);
+                return p.Bake("Red cup", roomArt);
             }
-            if (wire)
+            var q = new RoomPixels(22, 10);
+            q.Box(0, 2, 13, 8, ink);
+            q.Box(1, 3, 11, 6, red);
+            q.Box(10, 3, 2, 6, rim);
+            q.Box(1, 6, 9, 3, dark);
+            q.Box(12, 6, 10, 4, 0x7a4a1c);
+            q.Box(13, 7, 8, 2, drink);
+            return q.Bake("Spilt cup", roomArt);
+        }
+
+        Sprite HeadphoneArt(bool wet)
+        {
+            var p = new RoomPixels(14, 11);
+            const int ink = 0x241a2e, band = 0x4b4f6b, pad = 0x9aa3c7;
+            p.Box(2, 0, 10, 3, ink);
+            p.Box(3, 1, 8, 1, band);
+            p.Box(0, 2, 4, 9, ink);
+            p.Box(10, 2, 4, 9, ink);
+            p.Box(1, 4, 2, 6, wet ? 0xf2a23a : pad);
+            p.Box(11, 4, 2, 6, wet ? 0xf2a23a : pad);
+            if (wet)
             {
-                p.Box(9, 2, 6, 3, ink);
-                p.Box(8, 3, 3, 3, ink);
-                p.Box(13, 3, 3, 4, ink);
-                p.Box(11, 6, 4, 4, ink);
-                p.Box(10, 3, 4, 1, gold);
-                p.Box(9, 4, 1, 2, brass);
-                p.Box(14, 4, 1, 2, gold);
-                p.Box(12, 6, 2, 1, gold);
-                p.Box(12, 7, 1, 3, brass);
-                for (int i = 0; i <= 10; i++)
-                {
-                    int y = 9 + i * 6 / 10;
-                    p.Box(10 - i, y, 4, 3, ink);
-                    p.Box(10 + i, y, 4, 3, ink);
-                }
-                p.Box(1, 16, 22, 3, ink);
-                p.Box(2, 17, 20, 1, brass);
-                for (int i = 0; i <= 10; i++)
-                {
-                    int y = 10 + i * 6 / 10;
-                    p.Box(11 - i, y, 2, 1, gold);
-                    p.Box(11 + i, y, 2, 1, gold);
-                }
+                p.Box(5, 8, 1, 2, 0xf2a23a);
+                p.Box(8, 9, 1, 2, 0xf2a23a);
             }
-            return p.Bake(mounted ? "Wall hanger" : "Spare hanger", roomArt);
+            return p.Bake(wet ? "Wet headphones" : "Headphones", roomArt);
+        }
+
+        Sprite TeeArt()
+        {
+            var p = new RoomPixels(18, 12);
+            const int ink = 0x2b1c2a, cloth = 0xe9edf5, shade = 0xb9c2d6;
+            p.Box(0, 1, 18, 5, ink);
+            p.Box(3, 0, 12, 12, ink);
+            p.Box(1, 2, 16, 3, cloth);
+            p.Box(4, 1, 10, 10, cloth);
+            p.Box(7, 1, 4, 2, shade);
+            p.Box(4, 9, 10, 2, shade);
+            return p.Bake("Folded tee", roomArt);
         }
 
         Sprite BlanketArt()
@@ -268,33 +278,6 @@ namespace HouseParty
             p.Box(2, 4, 18, 1, 0xffc462);
             p.Box(2, 10, 18, 1, 0xd65a39);
             return p.Bake("Folded blanket", roomArt);
-        }
-
-        Sprite DrawerArt(int w)
-        {
-            var p = new RoomPixels(w, 26);
-            const int edge = 0x351727, wood = 0x944323, light = 0xd97630;
-            p.Box(2, 6, w - 4, 18, edge);
-            p.Box(2, 24, 4, 2, edge);
-            p.Box(w - 6, 24, 4, 2, edge);
-            p.Box(3, 9, w - 6, 14, wood);
-            for (int y = 10; y <= 16; y += 6)
-            {
-                p.Box(4, y, w - 8, 6, edge);
-                p.Box(5, y, w - 10, 5, 0xae552a);
-                p.Box(5, y, w - 10, 1, light);
-                p.Box(w / 2 - 2, y + 1, 5, 3, 0x6b2f20);
-                p.Box(w / 2 - 1, y + 1, 3, 2, 0xffbe46);
-                p.Box(w / 2 - 1, y + 1, 2, 1, 0xffed91);
-            }
-            for (int y = 0; y < 10; y++)
-            {
-                int inset = Mathf.Max(0, 3 - y / 2);
-                p.Box(inset, y, w - 2 * inset, 1, edge);
-                if (y > 0 && y < 9)
-                    p.Box(inset + 1, y, w - 2 * inset - 2, 1, y == 6 ? 0xffb753 : y < 6 ? light : wood);
-            }
-            return p.Bake("Wooden drawers", roomArt);
         }
 
         Sprite FrontDoorArt(bool open)

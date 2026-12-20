@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <NoWarn>CS0649;CS0169;CS0414;CS0067;CS0108;CS0660;CS0661</NoWarn>
+    <UseAppHost>false</UseAppHost><InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Stubs.cs;Program.cs;Scenarios.cs" />
+    <Compile Include="../../../Assets/Scripts/Party/PartyState.cs;../../../Assets/Scripts/Party/PartyActions.cs;../../../Assets/Scripts/Party/PartyMap.cs;../../../Assets/Scripts/Party/PartyEvents.cs;../../../Assets/Scripts/Party/PartyObjects.cs;../../../Assets/Scripts/Party/PartySimulationManager.cs;../../../Assets/Scripts/Npc/PartyNpc.cs" />
+  </ItemGroup>
+</Project>

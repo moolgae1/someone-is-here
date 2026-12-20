@@ -23,7 +23,11 @@ public class ButtonPop : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
         originalScale = transform.localScale;
     }
 
-    public void OnPointerEnter(PointerEventData eventData) => hovered = true;
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        hovered = true;
+        if (button && button.IsInteractable()) button.Select();
+    }
 
     public void OnPointerExit(PointerEventData eventData) => hovered = false;
 
@@ -41,7 +45,8 @@ public class ButtonPop : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
 
     private void Update()
     {
-        bool active = hovered && (!button || (button.isActiveAndEnabled && button.IsInteractable()));
+        bool focused = EventSystem.current && EventSystem.current.currentSelectedGameObject == gameObject;
+        bool active = (focused || hovered) && (!button || (button.isActiveAndEnabled && button.IsInteractable()));
         float next = active ? (pressed ? pressedScale : hoverScale) : 1f;
         if (next != target)
         {

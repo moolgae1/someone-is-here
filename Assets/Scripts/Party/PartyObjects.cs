@@ -6,66 +6,12 @@ namespace HouseParty
 {
     public sealed partial class PartySimulationManager
     {
-        public void SetColdWind(bool on)
-        {
-            if (State.Ended || State.Wind == on) return;
-            TurnFan(on);
-            ReactToWeather();
-        }
-
-        void TurnFan(bool on)
-        {
-            State.Wind = on;
-            State.ColdMinutes = 0;
-            State.Shivered = State.MistookWind = false;
-            if (!on) State.WarmSince = Now;
-        }
-
-        void CloseWindow()
-        {
-            State.WindowOpen = State.MistookWind = State.CheckWindow = false;
-            State.WarmSince = Now;
-            if (this[Noah].ActionId == "N19") this[Noah].ClearAction();
-        }
-
-        public void ToggleWindow()
-        {
-            if (State.Ended) return;
-            if (State.WindowOpen)
-            {
-                CloseWindow();
-                return;
-            }
-            State.WindowOpen = true;
-            var n = this[Noah];
-            if (!NearSofa || n.ActionId == "N15") return;
-            if (Exposed)
-            {
-                State.MistookWind = true;
-                Pulse(Noah, "N17", priority: 2);
-                ReactToWeather();
-            }
-            else if (!State.Wind && State.Blanket != BlanketState.Worn)
-            {
-                State.CheckWindow = true;
-                ReactToWeather();
-            }
-        }
-
         public void SkipSong()
         {
             if (!CanSkip) return;
             State.FastSongsLeft--;
             State.FastUntil = Now + PartyState.Rules.FastSongMinutes;
             State.Toasted = State.Danced = false;
-            Music();
-        }
-
-        public void SetSpeakerOff(bool off)
-        {
-            if (State.Ended || !off || State.SpeakerOff) return;
-            State.FastUntil = 0;
-            State.SpeakerOff = true;
             Music();
         }
 
@@ -89,7 +35,16 @@ namespace HouseParty
             Pulse(Max, "M12");
         }
 
-        double landingTime, gapTime;
+        double landingTime, gapTime, legStart, legEnd;
+        float LegProgress => (float)Math.Clamp((fraction - legStart) / (legEnd - legStart), 0, 1);
+
+        // O20: only while Noah's headphones lie next to the cup during his match.
+        public void SpillCup()
+        {
+            if (!CanSpill) return;
+            State.Headphones = HeadphoneState.Drying;
+            Pulse(Noah, "N22", priority: 3); // L13
+        }
 
         public void RollBall()
         {
@@ -113,19 +68,36 @@ namespace HouseParty
                 double end = Now + 1;
                 if (State.Ball == BallState.Falling) end = landingTime;
                 else if (State.Ball == BallState.Rolling) end = gapTime;
-                else if (this[Max].ActionId == "M14")
-                {
-                    if (State.Ball == BallState.UnderFridge) end = Now + .34;
-                    else if (State.Ball == BallState.Carried) end = Now + .85;
-                }
+                else if (this[Max].ActionId == "M14") end = Now + legEnd;
                 return Math.Max(1e-10, end - TimeInMinutes);
             }
         }
 
-        void StartRetrieval()
+        // M14 lasts one story minute. Split it at the pull and the walk back so even
+        // a time skip takes the same walkable route and never moves the ball ahead of Max.
+        void RetrievalLeg(RetrievalStep step, double end, Place destination = Place.Here)
         {
-            State.HangerInUse = !State.SpareHanger;
-            Begin(Max, "M14", line: "");
+            State.Retrieval = step;
+            legStart = fraction;
+            legEnd = end;
+            if (destination != Place.Here) Move(this[Max], destination, end);
+        }
+
+        void StartRetrieval() => RetrievalLeg(RetrievalStep.Pull, .35);
+
+        void NextRetrievalLeg()
+        {
+            switch (State.Retrieval)
+            {
+                case RetrievalStep.Pull:
+                    State.Ball = BallState.Carried;
+                    RetrievalLeg(RetrievalStep.ToTable, .85, Place.TableEdge);
+                    break;
+                case RetrievalStep.ToTable:
+                    State.Ball = BallState.Placing;
+                    RetrievalLeg(RetrievalStep.Place, 1);
+                    break;
+            }
         }
 
         void UpdateBall()
@@ -153,22 +125,16 @@ namespace HouseParty
             }
             if (max.ActionId != "M14") return;
             var hand = max.transform.position + new Vector3(-.37f, .11f, 0);
-            if (State.Ball == BallState.UnderFridge)
-            {
-                ball.position = Vector3.Lerp(gap, hand, (float)((fraction - .26) / .08));
-                if (fraction < .34 - 1e-9) return;
-                State.Ball = BallState.Carried;
-                Move(max, Place.TableEdge);
-                max.Travel(TimeInMinutes, Now + .85);
-            }
-            if (State.Ball == BallState.Carried)
-            {
+            if (State.Retrieval == RetrievalStep.Pull)
+                ball.position = Vector3.Lerp(gap, hand, LegProgress);
+            else if (State.Ball == BallState.Carried)
                 ball.position = hand;
-                if (fraction < .85 - 1e-9) return;
-                State.Ball = BallState.Placing;
+            else if (State.Ball == BallState.Placing)
+            {
+                float u = LegProgress;
+                ball.position = Vector3.Lerp(hand, ballOrigin, u) + new Vector3(0, .68f*u*(1-u), 0);
             }
-            float u = (float)((fraction - .85) / .15);
-            ball.position = Vector3.Lerp(hand, ballOrigin, u) + new Vector3(0, .68f*u*(1-u), 0);
+            if (fraction >= legEnd - 1e-9) NextRetrievalLeg();
         }
 
         void RestoreBall()
@@ -176,13 +142,8 @@ namespace HouseParty
             State.Ball = BallState.Table;
             State.RoundAt = Math.Max(Now, State.RoundAt);
             map.PingPongBall.position = ballOrigin;
-            State.HangerInUse = false;
+            State.Retrieval = RetrievalStep.None;
             Speak(Max, PartyActions.Get("M14").Line);
-            if (this[Noah].ActionId == "N14")
-            {
-                this[Noah].ClearAction();
-                HangHoodie();
-            }
         }
 
         public void BuzzPhone()
@@ -219,15 +180,18 @@ namespace HouseParty
         public string HoodieStatus => State.Hoodie switch
         {
             HoodieState.Noah => "노아가 입고 있다", HoodieState.Jamie => "제이미가 입고 있다",
-            HoodieState.Held => "노아가 들고 있다", HoodieState.Hanger => "옷걸이에 걸려 있다",
-            HoodieState.Cover => "제이미에게 덮여 있다", _ => "소파 오른쪽"
+            HoodieState.Cover => "잠든 제이미가 덮고 있다", _ => "소파 오른쪽 · 먼저 집는 사람이 밤새 입는다"
         };
-        public string HangerStatus => (State.HangerInUse ? "맥스가 사용 중" :
-            State.Hoodie == HoodieState.Hanger ? "후드집업이 걸려 있다" : "비어 있다") +
-            (State.SpareHanger ? " · 예비 옷걸이 있음" : "");
-        public string BlanketStatus => State.Blanket switch
+        public string WindowStatus => !State.WindowOpen
+            ? (State.NoahClosedWindow ? "노아가 닫았다. 맥스는 다시 열지 않는다" : "닫힘 · 맥스가 더워지면 연다")
+            : State.MaxGuardsWindow ? "열림 · 더운 맥스가 못 닫게 한다" : "열림 · 노아가 추우면 닫는다";
+        public string FanStatus => !State.Wind ? "벽 쪽 · 제스가 춤춘 뒤에 튼다"
+            : State.JessGuardsFan ? $"소파 쪽 · 제스가 {State.JessHotUntil - Now}분 더 못 끄게 한다" : "소파 쪽 · 노아가 추우면 끈다";
+        public string BlanketStatus => State.HasBlanket ? "노아가 두르고 있다" : "2층 복도 수납장";
+        public string HeadphoneStatus => State.Headphones switch
         {
-            BlanketState.Worn => "노아가 두르고 있다", BlanketState.Folded => "소파 왼쪽에 접혀 있다", _ => "2층"
+            HeadphoneState.Table => "빨간 컵 옆에 놓여 있다", HeadphoneState.Drying => "젖어서 말리는 중 · 노아가 말을 듣는다",
+            _ => "노아가 쓰고 있다 · 말이 안 들린다"
         };
         public string PunchStatus => (State.StrongPunch ? "독함" : "보통") + " · " +
             (this[Jamie].RootId == "J10" ? "정각 음료 준비 중" :

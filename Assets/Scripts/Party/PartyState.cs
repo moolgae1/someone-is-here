@@ -6,16 +6,19 @@ namespace HouseParty
     public enum Guest { Jamie, Dylan, Jess, Noah, Max }
     public enum PongPlayer { Jamie, Dylan, Jess, Noah, Max, Me }
     public enum EndingId { None, E1, E2, E3, E4 }
+    // One bit per row of the fork sheet, in sheet order.
     [Flags]
     public enum ForkId
     {
         None = 0, F01 = 1, F02 = 2, F03 = 4, F04 = 8, F05 = 16,
-        F06 = 32, F07 = 64, F08 = 128, F09 = 256, F10 = 512,
-        F11 = 1024, F12 = 2048, F13 = 4096, F14 = 8192, F15 = 16384, F16 = 32768, F17 = 65536
+        F10 = 32, F11 = 64, F12 = 128, F13 = 256, F14 = 512, F15 = 1024, F16 = 2048, F20 = 4096
     }
-    public enum HoodieState { Sofa, Jamie, Noah, Held, Hanger, Cover }
-    public enum BlanketState { Upstairs, Worn, Folded }
+    public enum HoodieState { Sofa, Jamie, Noah, Cover }
+    public enum BlanketState { Upstairs, Worn }
+    public enum HeadphoneState { Worn, Table, Drying }
     public enum BallState { Table, Falling, Rolling, UnderFridge, Carried, Placing }
+    public enum Zone { Hall, Living, Kitchen, Upstairs, Outside }
+    internal enum RetrievalStep { None, Pull, ToTable, Place }
     public enum Signal
     {
         ColdWind, FastSong, Toast, PongCall, Photo, PhoneBuzz, SpeakerOff,
@@ -35,33 +38,59 @@ namespace HouseParty
         public EndingId Ending { get; internal set; }
         public bool Ended => Ending != EndingId.None;
         public ForkId Forks { get; internal set; }
-        public bool Asleep => (Forks & ForkId.F01) != 0;
 
+        // Jamie: drinks only raise the gauge.
         public int Drunkenness { get; internal set; }
         public bool Stained { get; internal set; }
         public bool Wet { get; internal set; }
         public bool StrongPunch { get; internal set; }
         public bool BottleUsed { get; internal set; }
+        public bool Asleep { get; internal set; }
+        public bool OnSofa { get; internal set; }
         internal int CocktailIndex;
         internal int CocktailAt => CocktailIndex < Rules.CocktailTimes.Length ? Rules.CocktailTimes[CocktailIndex] : Midnight;
-        public int FastSongsLeft { get; internal set; } = Rules.FastSongLimit;
-        public bool PhoneUsed { get; internal set; }
-        public bool PhonePresent => !PhoneUsed;
+
+        // Max: every retrieved ball and every match he plays adds one.
+        public int Heat { get; internal set; }
         public bool WindowOpen { get; internal set; }
-        public bool OnSofa { get; internal set; }
-        public bool SpareHanger { get; internal set; }
-        public bool HangerInUse { get; internal set; }
+        public bool NoahClosedWindow { get; internal set; }
+        public bool MaxGuardsWindow => WindowOpen && Heat >= Rules.HeatWindow;
+        internal int CoolAt;
+        internal bool HeatSaid, Endured, ColdToast;
+
+        // Noah: two points a minute for each draught, one when he wears the hoodie.
+        public int ColdPoints { get; internal set; }
+        public int Cold => HasBlanket ? 0 : Math.Min(Rules.ColdMax, ColdPoints / Rules.ColdStep);
+        public int Draughts => (WindowOpen ? 1 : 0) + (Wind ? 1 : 0);
+        internal int ColdSeen, ColdRetryAt, WindStage;
+        internal bool Told, Heard;
+        public HeadphoneState Headphones { get; internal set; }
+        public bool CanHear => Headphones != HeadphoneState.Worn;
+
+        // Jess: she turns the fan on after dancing and keeps it on while she is hot.
+        public int JessHotUntil { get; internal set; }
+        public bool JessGuardsFan => Wind && Now < JessHotUntil;
+        internal bool Shush;
+
         public HoodieState Hoodie { get; internal set; }
         public BlanketState Blanket { get; internal set; }
         public bool HasBlanket => Blanket != BlanketState.Upstairs;
+        // Guests who received what they wanted from Dylan do not climb again this night.
+        internal readonly HashSet<Guest> Served = new();
+        internal readonly List<Guest> Errands = new();
+        public bool Received(Guest guest) => Served.Contains(guest);
+
+        public int FastSongsLeft { get; internal set; } = Rules.FastSongLimit;
+        public bool PhoneUsed { get; internal set; }
+        public bool PhonePresent => !PhoneUsed;
+        internal RetrievalStep Retrieval { get; set; }
         public int JessRetryAt { get; internal set; }
         public int PhotoAt { get; internal set; }
         public int ListenUntil { get; internal set; }
         public bool Listening => Now < ListenUntil;
-        public int ColdMinutes { get; internal set; }
         internal bool Wind, SpeakerOff, Record, Toasted, Danced, HeardMusic, Searched;
-        internal bool Visited, Announced, Reminded, Shivered, PhoneHelped, MistookWind, ReceivedUpstairs, Rolled, HeatHint, CheckWindow;
-        internal int WarmSince = Start, FastUntil, BuzzUntil, ToastUntil;
+        internal bool Visited, Announced, PhoneHelped, Rolled, HeatHint, Watered;
+        internal int FastUntil, BuzzUntil, ToastUntil;
         internal int NeonAt = -1, PhotoStart = -1, ShakeAt = -1, RoundEnd;
         internal readonly HashSet<Guest> Invited = new();
         internal readonly HashSet<Guest> Ready = new();

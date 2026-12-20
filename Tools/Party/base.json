@@ -1,0 +1,809 @@
+{
+ "Rules": {
+  "Start": 1260,
+  "Midnight": 1440,
+  "PhotoTime": 1380,
+  "CocktailTimes": [
+   1320,
+   1380
+  ],
+  "FirstRound": 1270,
+  "RoundInterval": 20,
+  "StairsFreeDuring": [
+   "D20",
+   "D30",
+   "D31",
+   "D32",
+   "D33",
+   "D34",
+   "D35",
+   "D36",
+   "D50",
+   "D70",
+   "D71"
+  ],
+  "ClosetGuard": "D50",
+  "ClosetGuards": [
+   "D32",
+   "D33",
+   "D50"
+  ],
+  "Board": [
+   "Jamie",
+   "Noah",
+   "Max",
+   "Dylan",
+   "Me",
+   "Jess"
+  ],
+  "FastSongLimit": 2,
+  "FastSongMinutes": 3,
+  "BuzzMinutes": 2,
+  "BounceDelay": 2,
+  "PhotoCooldown": 10,
+  "SearchCooldown": 10,
+  "ColdAfter": 10,
+  "WarmAfter": 5,
+  "SpillAt": 2,
+  "SleepAt": 4,
+  "WarningAt": 3,
+  "StrongDrink": 2,
+  "KitchenAfter": 1278,
+  "BoardAt": 1265,
+  "AnnounceAt": 1273,
+  "RemindAt": 1284,
+  "LastHintAt": 1430
+ },
+ "Actors": [
+  {
+   "Id": "Jamie",
+   "Name": "제이미",
+   "Role": "집주인의 연인",
+   "SpriteId": "jamie",
+   "MatchAction": "J20"
+  },
+  {
+   "Id": "Dylan",
+   "Name": "딜런",
+   "Role": "집주인 · 범인",
+   "SpriteId": "dylan",
+   "MatchAction": "D20"
+  },
+  {
+   "Id": "Jess",
+   "Name": "제스",
+   "Role": "DJ · 사진 담당",
+   "SpriteId": "jess",
+   "MatchAction": "S40"
+  },
+  {
+   "Id": "Noah",
+   "Name": "노아",
+   "Role": "소파 단골",
+   "SpriteId": "noah",
+   "MatchAction": "N20"
+  },
+  {
+   "Id": "Max",
+   "Name": "맥스",
+   "Role": "비어퐁 진행자",
+   "SpriteId": "max",
+   "MatchAction": "M01"
+  },
+  {
+   "Id": "Me",
+   "Name": "유령",
+   "Role": "플레이어",
+   "SpriteId": "ghost",
+   "MatchAction": ""
+  }
+ ],
+ "Actions": [
+  {
+   "Id": "J01",
+   "Clips": [
+    "wave"
+   ]
+  },
+  {
+   "Id": "J10",
+   "Clips": [
+    "walk",
+    "mix",
+    "drink",
+    "stain_drink",
+    "stain_mix"
+   ]
+  },
+  {
+   "Id": "J11",
+   "Clips": [
+    "walk"
+   ]
+  },
+  {
+   "Id": "J12",
+   "Clips": [
+    "mix",
+    "stain_mix"
+   ]
+  },
+  {
+   "Id": "J13",
+   "Clips": [
+    "drink",
+    "stain_drink"
+   ]
+  },
+  {
+   "Id": "J14",
+   "Clips": [
+    "toast",
+    "drink",
+    "stain_drink",
+    "stain_toast"
+   ]
+  },
+  {
+   "Id": "J20",
+   "Clips": [
+    "play",
+    "stain_play"
+   ]
+  },
+  {
+   "Id": "J30",
+   "Clips": [
+    "spill",
+    "stain_idle"
+   ]
+  },
+  {
+   "Id": "J40",
+   "Clips": [
+    "photo"
+   ]
+  },
+  {
+   "Id": "J41",
+   "Clips": [
+    "stain_walk",
+    "hood_on",
+    "hood_walk",
+    "hood_photo"
+   ]
+  },
+  {
+   "Id": "J42",
+   "Clips": [
+    "hood_off",
+    "stain_idle"
+   ]
+  },
+  {
+   "Id": "J50",
+   "Clips": [
+    "stain_walk"
+   ]
+  },
+  {
+   "Id": "J51",
+   "Clips": [
+    "stain_blocked"
+   ]
+  },
+  {
+   "Id": "J52",
+   "Clips": [
+    "wipe",
+    "stain_photo"
+   ]
+  },
+  {
+   "Id": "J53",
+   "Clips": [
+    "stain_walk"
+   ]
+  },
+  {
+   "Id": "J54",
+   "Clips": [
+    "stain_open",
+    "shock",
+    "stain_shock"
+   ]
+  },
+  {
+   "Id": "J60",
+   "Clips": [
+    "walk",
+    "talk",
+    "stain_talk"
+   ]
+  },
+  {
+   "Id": "J61",
+   "Clips": [
+    "watch",
+    "stain_watch"
+   ]
+  },
+  {
+   "Id": "J62",
+   "Clips": [
+    "talk",
+    "stain_talk"
+   ]
+  },
+  {
+   "Id": "J63",
+   "Clips": [
+    "sit",
+    "stain_sit"
+   ]
+  },
+  {
+   "Id": "J64",
+   "Clips": [
+    "listen",
+    "stain_listen"
+   ]
+  },
+  {
+   "Id": "J70",
+   "Clips": [
+    "sleep",
+    "stain_sleep"
+   ]
+  },
+  {
+   "Id": "J71",
+   "Clips": [
+    "stagger",
+    "stain_stagger"
+   ]
+  },
+  {
+   "Id": "J65",
+   "Clips": [
+    "talk"
+   ]
+  },
+  {
+   "Id": "D01",
+   "Clips": [
+    "guard"
+   ]
+  },
+  {
+   "Id": "D02",
+   "Clips": [
+    "wave"
+   ]
+  },
+  {
+   "Id": "D10",
+   "Clips": [
+    "block"
+   ]
+  },
+  {
+   "Id": "D20",
+   "Clips": [
+    "play"
+   ]
+  },
+  {
+   "Id": "D30",
+   "Clips": [
+    "phone"
+   ]
+  },
+  {
+   "Id": "D31",
+   "Clips": [
+    "phone_run",
+    "hide_phone"
+   ]
+  },
+  {
+   "Id": "D32",
+   "Clips": [
+    "hide_phone"
+   ]
+  },
+  {
+   "Id": "D33",
+   "Clips": [
+    "walk"
+   ]
+  },
+  {
+   "Id": "D34",
+   "Clips": [
+    "walk"
+   ]
+  },
+  {
+   "Id": "D35",
+   "Clips": [
+    "idle"
+   ]
+  },
+  {
+   "Id": "D36",
+   "Clips": [
+    "walk"
+   ]
+  },
+  {
+   "Id": "D40",
+   "Clips": [
+    "photo"
+   ]
+  },
+  {
+   "Id": "D50",
+   "Clips": [
+    "walk",
+    "guard"
+   ]
+  },
+  {
+   "Id": "D51",
+   "Clips": [
+    "block"
+   ]
+  },
+  {
+   "Id": "D60",
+   "Clips": [
+    "pace"
+   ]
+  },
+  {
+   "Id": "D61",
+   "Clips": [
+    "talk"
+   ]
+  },
+  {
+   "Id": "D70",
+   "Clips": [
+    "carry",
+    "give"
+   ]
+  },
+  {
+   "Id": "D71",
+   "Clips": [
+    "carry",
+    "give"
+   ]
+  },
+  {
+   "Id": "D72",
+   "Clips": [
+    "give"
+   ]
+  },
+  {
+   "Id": "S01",
+   "Clips": [
+    "dj"
+   ]
+  },
+  {
+   "Id": "S02",
+   "Clips": [
+    "selfie"
+   ]
+  },
+  {
+   "Id": "S03",
+   "Clips": [
+    "talk"
+   ]
+  },
+  {
+   "Id": "S10",
+   "Clips": [
+    "switch",
+    "dj"
+   ]
+  },
+  {
+   "Id": "S11",
+   "Clips": [
+    "dance"
+   ]
+  },
+  {
+   "Id": "S20",
+   "Clips": [
+    "switch"
+   ]
+  },
+  {
+   "Id": "S30",
+   "Clips": [
+    "call",
+    "camera",
+    "flash"
+   ]
+  },
+  {
+   "Id": "S31",
+   "Clips": [
+    "call"
+   ]
+  },
+  {
+   "Id": "S32",
+   "Clips": [
+    "camera",
+    "flash"
+   ]
+  },
+  {
+   "Id": "S40",
+   "Clips": [
+    "play"
+   ]
+  },
+  {
+   "Id": "S50",
+   "Clips": [
+    "wave"
+   ]
+  },
+  {
+   "Id": "S60",
+   "Clips": [
+    "walk"
+   ]
+  },
+  {
+   "Id": "S61",
+   "Clips": [
+    "blocked",
+    "walk"
+   ]
+  },
+  {
+   "Id": "S62",
+   "Clips": [
+    "listen"
+   ]
+  },
+  {
+   "Id": "S63",
+   "Clips": [
+    "open",
+    "shock"
+   ]
+  },
+  {
+   "Id": "N01",
+   "Clips": [
+    "sit",
+    "hood_sit",
+    "blanket_sit"
+   ]
+  },
+  {
+   "Id": "N02",
+   "Clips": [
+    "pizza",
+    "hood_pizza",
+    "blanket_pizza"
+   ]
+  },
+  {
+   "Id": "N10",
+   "Clips": [
+    "hood_on",
+    "hood_idle",
+    "hood_sit"
+   ]
+  },
+  {
+   "Id": "N11",
+   "Clips": [
+    "shiver",
+    "hood_shiver"
+   ]
+  },
+  {
+   "Id": "N12",
+   "Clips": [
+    "hood_off"
+   ]
+  },
+  {
+   "Id": "N13",
+   "Clips": [
+    "reach"
+   ]
+  },
+  {
+   "Id": "N14",
+   "Clips": [
+    "reach"
+   ]
+  },
+  {
+   "Id": "N15",
+   "Clips": [
+    "listen"
+   ]
+  },
+  {
+   "Id": "N16",
+   "Clips": [
+    "reach"
+   ]
+  },
+  {
+   "Id": "N17",
+   "Clips": [
+    "shiver"
+   ]
+  },
+  {
+   "Id": "N18",
+   "Clips": [
+    "reach"
+   ]
+  },
+  {
+   "Id": "N19",
+   "Clips": [
+    "shiver"
+   ]
+  },
+  {
+   "Id": "N20",
+   "Clips": [
+    "play",
+    "hood_play",
+    "blanket_play"
+   ]
+  },
+  {
+   "Id": "N30",
+   "Clips": [
+    "sit_photo",
+    "hood_sit_photo",
+    "blanket_sit_photo"
+   ]
+  },
+  {
+   "Id": "N40",
+   "Clips": [
+    "walk",
+    "hood_walk"
+   ]
+  },
+  {
+   "Id": "N41",
+   "Clips": [
+    "blocked",
+    "blanket_idle",
+    "blanket_walk",
+    "blanket_sit"
+   ]
+  },
+  {
+   "Id": "N42",
+   "Clips": [
+    "walk",
+    "hood_walk"
+   ]
+  },
+  {
+   "Id": "N43",
+   "Clips": [
+    "open",
+    "hood_open",
+    "shock",
+    "hood_shock"
+   ]
+  },
+  {
+   "Id": "N44",
+   "Clips": [
+    "reach"
+   ]
+  },
+  {
+   "Id": "N45",
+   "Clips": [
+    "blanket_sit"
+   ]
+  },
+  {
+   "Id": "N46",
+   "Clips": [
+    "reach"
+   ]
+  },
+  {
+   "Id": "N47",
+   "Clips": [
+    "blanket_walk"
+   ]
+  },
+  {
+   "Id": "M01",
+   "Clips": [
+    "call",
+    "referee"
+   ]
+  },
+  {
+   "Id": "M02",
+   "Clips": [
+    "call"
+   ]
+  },
+  {
+   "Id": "M03",
+   "Clips": [
+    "referee",
+    "play"
+   ]
+  },
+  {
+   "Id": "M10",
+   "Clips": [
+    "toast"
+   ]
+  },
+  {
+   "Id": "M11",
+   "Clips": [
+    "idle",
+    "walk"
+   ]
+  },
+  {
+   "Id": "M12",
+   "Clips": [
+    "board"
+   ]
+  },
+  {
+   "Id": "M13",
+   "Clips": [
+    "photo"
+   ]
+  },
+  {
+   "Id": "M30",
+   "Clips": [
+    "idle"
+   ]
+  },
+  {
+   "Id": "M31",
+   "Clips": [
+    "board"
+   ]
+  },
+  {
+   "Id": "M32",
+   "Clips": [
+    "call"
+   ]
+  },
+  {
+   "Id": "M14",
+   "Clips": [
+    "pickup",
+    "walk",
+    "reach"
+   ]
+  },
+  {
+   "Id": "M20",
+   "Clips": [
+    "walk"
+   ]
+  },
+  {
+   "Id": "M21",
+   "Clips": [
+    "blocked",
+    "idle"
+   ]
+  },
+  {
+   "Id": "M22",
+   "Clips": [
+    "walk"
+   ]
+  },
+  {
+   "Id": "M23",
+   "Clips": [
+    "open",
+    "shock"
+   ]
+  }
+ ],
+ "Objects": [
+  {
+   "Id": "O01",
+   "GhostClip": "touch"
+  },
+  {
+   "Id": "O02",
+   "GhostClip": "flick"
+  },
+  {
+   "Id": "O03",
+   "GhostClip": "flick"
+  },
+  {
+   "Id": "O04",
+   "GhostClip": "possess"
+  },
+  {
+   "Id": "O05",
+   "GhostClip": "flick"
+  },
+  {
+   "Id": "O06",
+   "GhostClip": "touch"
+  },
+  {
+   "Id": "O07",
+   "GhostClip": "touch"
+  },
+  {
+   "Id": "O08",
+   "GhostClip": "possess"
+  },
+  {
+   "Id": "O09",
+   "GhostClip": "flick"
+  },
+  {
+   "Id": "O10",
+   "GhostClip": "rattle"
+  },
+  {
+   "Id": "O11",
+   "GhostClip": "idle"
+  },
+  {
+   "Id": "O12",
+   "GhostClip": "idle"
+  },
+  {
+   "Id": "O13",
+   "GhostClip": "walk"
+  },
+  {
+   "Id": "O15",
+   "GhostClip": "idle"
+  },
+  {
+   "Id": "O16",
+   "GhostClip": "idle"
+  },
+  {
+   "Id": "O17",
+   "GhostClip": "idle"
+  },
+  {
+   "Id": "O18",
+   "GhostClip": "touch"
+  },
+  {
+   "Id": "O19",
+   "GhostClip": "idle"
+  }
+ ]
+}

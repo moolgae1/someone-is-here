@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace HouseParty
 {
@@ -6,7 +7,7 @@ namespace HouseParty
     {
         [SerializeField] Texture2D hudAtlas;
         GUIStyle small, floorName;
-        bool statusOpen, menuOpen, wasPaused, muted;
+        bool statusOpen, menuOpen, wasPaused, muted, confirmTitle, loadingTitle;
         float savedVolume;
         static readonly Color Wine = new Color32(47, 27, 42, 255);
         static readonly Color Paper = new Color32(255, 252, 244, 255);
@@ -22,7 +23,7 @@ namespace HouseParty
         void CloseMenu()
         {
             if (!menuOpen) return;
-            menuOpen = false;
+            menuOpen = confirmTitle = false;
             Paused = wasPaused;
         }
 
@@ -36,11 +37,69 @@ namespace HouseParty
         static void Fill(Rect r, Color c) =>
             GUI.DrawTexture(r, Texture2D.whiteTexture, ScaleMode.StretchToFill, false, 0, c, 0, 0);
 
+        // ---- Round card look in the HUD's own wine and gold: soft corners, a raised button, a round font.
+        static readonly Color Ink = new Color32(26, 13, 24, 255);
+        static readonly Color Plum = new Color32(66, 38, 58, 255);
+        static readonly Color Peach = new Color32(255, 186, 150, 255);
+        static readonly Color Amber = new Color32(255, 208, 92, 255);
+        static readonly Color AmberDeep = new Color32(190, 122, 44, 255);
+        static readonly Color Ash = new Color32(118, 100, 114, 255);
+        static readonly Color AshDeep = new Color32(84, 68, 82, 255);
+        Font roundFont;
+        // Jua (SIL Open Font License). Falls back to the HUD font if the asset is missing.
+        Font RoundFont => roundFont ? roundFont : roundFont = Resources.Load<Font>("Party/Jua-Regular") ?? observationFont;
+
+        static void Round(Rect r, Color c, float radius) =>
+            GUI.DrawTexture(r, Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, c, 0, radius);
+
+        static Rect Grow(Rect r, float by) => new Rect(r.x - by, r.y - by, r.width + 2 * by, r.height + 2 * by);
+
+        static void Panel(Rect r, float radius = 20)
+        {
+            Round(new Rect(r.x + 4, r.y + 7, r.width, r.height), new Color(0, 0, 0, .35f), radius + 3);
+            Round(Grow(r, 4), Ink, radius + 4);
+            Round(r, Plum, radius);
+        }
+
+        GUIStyle chunkyText;
+        // A raised button: outline, darker lip underneath, bright face. Grey when it cannot be pressed.
+        bool Chunky(Rect r, string text, bool live, int size = 16)
+        {
+            chunkyText ??= new GUIStyle(label) { font = RoundFont, fontStyle = FontStyle.Normal, wordWrap = false };
+            chunkyText.fontSize = size;
+            bool hover = live && r.Contains(Event.current.mousePosition);
+            Round(Grow(new Rect(r.x, r.y, r.width, r.height + 4), 3), Ink, 15);
+            Round(new Rect(r.x, r.y + 4, r.width, r.height), live ? AmberDeep : AshDeep, 12);
+            var face = new Rect(r.x, r.y + (hover ? 1 : 0), r.width, r.height);
+            Round(face, live ? Amber : Ash, 12);
+            chunkyText.normal.textColor = live ? Ink : new Color32(206, 194, 204, 255);
+            GUI.Label(face, text, chunkyText);
+            return GUI.Button(Grow(r, 3), GUIContent.none, GUIStyle.none) && live;
+        }
+
+        bool CloseButton(Vector2 center)
+        {
+            var r = new Rect(center.x - 13, center.y - 13, 26, 26);
+            Round(Grow(r, 3), Ink, 16);
+            Round(r, Gold, 13);
+            chunkyText ??= new GUIStyle(label) { font = RoundFont, fontStyle = FontStyle.Normal, wordWrap = false };
+            chunkyText.fontSize = 15;
+            chunkyText.normal.textColor = Ink;
+            GUI.Label(r, "X", chunkyText);
+            return GUI.Button(Grow(r, 3), GUIContent.none, GUIStyle.none);
+        }
+
         // The artwork uses a 3840 × 2160 reference. Only sample its upper 172 pixels.
         void DrawHud(float w, float h)
         {
+            if (loadingTitle)
+            {
+                Fill(new Rect(0, 0, w, h), Wine);
+                return;
+            }
             small ??= new GUIStyle(label) { fontSize = 11, normal = { textColor = Paper } };
             floorName ??= new GUIStyle(small) { fontStyle = FontStyle.Bold, normal = { textColor = Color.black } };
+            if (InCinematic) return;
             Fill(new Rect(0, 0, w, 43), Wine);
             Fill(new Rect(0, h - 43, w, 43), Wine);
             void Strip(float x, float from, float width)
@@ -86,13 +145,13 @@ namespace HouseParty
                     Fill(rect, new Color(1, .83f, .3f, .16f));
                 return GUI.Button(rect, GUIContent.none, GUIStyle.none);
             }
-            if (Hit(new Rect(6, 6, 36, 31)))
+            if (!confirmTitle && Hit(new Rect(6, 6, 36, 31)))
             {
                 CloseMenu();
                 notebook = boardOpen = false;
                 statusOpen = !statusOpen;
             }
-            if (Hit(new Rect(w - 187, 6, 68, 31))) ToggleNotebook();
+            if (!confirmTitle && Hit(new Rect(w - 187, 6, 68, 31))) ToggleNotebook();
             if (Hit(new Rect(w - 118, 6, 34, 31)))
             {
                 if (!muted) savedVolume = AudioListener.volume;
@@ -118,33 +177,65 @@ namespace HouseParty
                 else OpenMenu();
             }
 
-            GUI.Label(new Rect(8, h - 43, 102, 43), $"{Loop}회차    {State.Clock}", small);
+            if (Floor == 2 && State.Active(Signal.RecordPlaying) && !State.Ended)
+                GUI.Label(new Rect(w - 104, h - 43, 96, 43), "♫  레코드 재생 중", small);
             string hint = menuOpen || boardOpen || notebook ? "Esc  닫기" :
-                selected == 0 ? "WASD / 방향키 이동" : $"Space   {Prompt}" + (nearby.Count > 1 ? "     Tab  다른 조작" : "");
+                popup != 0 ? "Space  버튼 누르기     Esc  닫기" :
+                selected == 0 ? "WASD / 방향키 이동" : $"Space   {Prompt}" + (selected == 13 ? "" : " 살피기") + (nearby.Count > 1 ? "     Tab  다른 물건" : "");
             if (State.Listening) hint += $"    ·    제스가 듣는 중  {State.ListenUntil - Now}분";
             if (Time.time < noticeUntil) hint = notice;
-            if (State.Ended) hint = $"{State.Ending}   {LastDialogue}     Enter  새 회차";
+            if (State.Ended) hint = $"{State.Ending}   {LastDialogue}     Enter  새 회차    Esc  메뉴";
             GUI.Label(new Rect(114, h - 43, w - 228, 43), hint, small);
 
             if (statusOpen)
             {
-                Fill(new Rect(8, 44, 198, 149), Wine);
-                GUI.Label(new Rect(10, 49, 194, 20), $"남은 곡 {State.FastSongsLeft}   술병 {(State.BottleUsed ? 0 : 1)}   폰 {(State.PhoneUsed ? 0 : 1)}", small);
-                int y = 70;
+                var panel = new Rect(12, 52, 214, 196);
+                Panel(panel, 16);
+                CardStyles();
+                cardButton.normal.textColor = Gold;
+                GUI.Label(new Rect(panel.x + 14, panel.y + 10, 190, 18), "지금 이 집", cardButton);
+                small.alignment = TextAnchor.MiddleLeft;
+                GUI.Label(new Rect(panel.x + 14, panel.y + 30, 190, 20), $"남은 곡 {State.FastSongsLeft}    술병 {(State.BottleUsed ? 0 : 1)}    휴대폰 {(State.PhoneUsed ? 0 : 1)}", small);
+                GUI.Label(new Rect(panel.x + 14, panel.y + 50, 190, 20), $"취기 {State.Drunkenness}    열기 {State.Heat}    추위 {State.Cold}", small);
+                int y = (int)panel.y + 74;
                 foreach (var npc in guests)
                 {
-                    GUI.Label(new Rect(10, y, 194, 22), $"{PartyState.NameOf((PongPlayer)npc.identity)}    {npc.Floor}층    {npc.Action?.Title}", small);
+                    GUI.Label(new Rect(panel.x + 14, y, 190, 22), $"{PartyState.NameOf((PongPlayer)npc.identity)}   {npc.Floor}층   {npc.Action?.Title}", small);
                     y += 23;
                 }
+                small.alignment = TextAnchor.MiddleCenter;
             }
             if (!menuOpen) return;
-            var box = new Rect(w / 2 - 144, h / 2 - 78, 288, 156);
-            Fill(box, Color.black);
-            Fill(new Rect(box.x + 3, box.y + 3, 282, 150), Wine);
-            GUI.Label(new Rect(box.x, box.y + 10, 288, 28), "일시정지", label);
-            GUI.Label(new Rect(box.x, box.y + 38, 288, 54), "WASD / 방향키  이동     Space  조작\nTab  대상 전환     H  기억 노트", small);
-            if (GUI.Button(new Rect(box.x + 20, box.y + 100, 119, 35), "계속하기", button)) CloseMenu();
-            if (GUI.Button(new Rect(box.x + 149, box.y + 100, 119, 35), "기억 노트", button)) ToggleNotebook();
+            Fill(new Rect(0, 43, w, h - 86), new Color(.06f, .03f, .06f, .55f));
+            var box = new Rect(w / 2 - 150, h / 2 - 110, 300, 220);
+            Panel(box);
+            CardStyles();
+            cardTitle.normal.textColor = Gold;
+            cardTitle.alignment = TextAnchor.MiddleCenter;
+            if (confirmTitle)
+            {
+                GUI.Label(new Rect(box.x, box.y + 18, box.width, 32), "타이틀로 돌아갈까요?", cardTitle);
+                cardTitle.alignment = TextAnchor.MiddleLeft;
+                GUI.Label(new Rect(box.x + 20, box.y + 62, box.width - 40, 60),
+                    "이번 회차의 진행은 종료됩니다.\n발견한 엔딩은 기록에 남습니다.", small);
+                if (Chunky(new Rect(box.x + 22, box.yMax - 62, 120, 34), "취소", true)) confirmTitle = false;
+                if (Chunky(new Rect(box.xMax - 142, box.yMax - 62, 120, 34), "돌아가기", true))
+                {
+                    loadingTitle = true;
+                    SceneManager.LoadSceneAsync("Title");
+                }
+                return;
+            }
+            GUI.Label(new Rect(box.x, box.y + 14, box.width, 32), State.Ended ? "회차 종료" : "일시정지", cardTitle);
+            cardTitle.alignment = TextAnchor.MiddleLeft;
+            GUI.Label(new Rect(box.x + 20, box.y + 50, box.width - 40, 44), "WASD / 방향키  이동     Space  살피기\nTab  다른 물건     H  기억 노트", small);
+            if (Chunky(new Rect(box.x + 22, box.y + 104, 120, 34), State.Ended ? "새 회차" : "계속하기", true))
+            {
+                if (State.Ended) Restart();
+                else CloseMenu();
+            }
+            if (Chunky(new Rect(box.xMax - 142, box.y + 104, 120, 34), "기억 노트", true)) ToggleNotebook();
+            if (Chunky(new Rect(box.x + 22, box.y + 156, box.width - 44, 34), "타이틀로 돌아가기", true)) confirmTitle = true;
         }
     }
 }

@@ -95,14 +95,12 @@ namespace HouseParty
             game = FindAnyObjectByType<PartySimulationManager>();
             npc = GetComponent<PartyNpc>();
             var placeholder = GetComponent<SpriteRenderer>();
-            float size = game ? game.characterScale : 1.53f;
             previous = transform.position;
             loop = game != null ? game.Loop : 0;
             if (!npc)
             {
                 ghostFrames = ReadGhostFrames(GetComponent<PlayerMove>());
                 view = placeholder;
-                transform.localScale = new Vector3(size, size, transform.localScale.z);
                 return;
             }
 
@@ -122,6 +120,7 @@ namespace HouseParty
             view = new GameObject(id + " sprites").AddComponent<SpriteRenderer>();
             view.gameObject.layer = gameObject.layer;
             view.transform.SetParent(transform, false);
+            float size = game ? game.characterScale : 1.53f;
             var scale = transform.lossyScale;
             view.transform.localScale = new Vector3(size / scale.x, size / scale.y, 1);
             view.transform.localPosition = new Vector3(0, -placeholder.bounds.extents.y / scale.y, 0);
@@ -174,6 +173,10 @@ namespace HouseParty
         void AnimateGhost()
         {
             if (game && game.Paused) return;
+            // Let small objects show through when the ghost is directly over them.
+            var tint = view.color;
+            tint.a = Mathf.MoveTowards(tint.a, game && game.GhostOverTarget ? .5f : 1f, 4f * Time.deltaTime);
+            view.color = tint;
             int start = facing == "down" ? 0 : facing == "up" ? 8 : 4;
             view.flipX = facing == "right";
             // The four source clips key frames 1, 2, 3, 4, 1 at samples 0, 10, 20, 30, 40 (60 Hz).
@@ -201,7 +204,7 @@ namespace HouseParty
                     Guest.Jamie when s.Hoodie == HoodieState.Jamie => "hood_",
                     Guest.Jamie when s.Stained => "stain_",
                     Guest.Noah when s.Blanket == BlanketState.Worn => "blanket_",
-                    Guest.Noah when s.Hoodie == HoodieState.Noah && npc.ActionId is not ("N10" or "N12") => "hood_",
+                    Guest.Noah when s.Hoodie == HoodieState.Noah && npc.ActionId != "N10" => "hood_",
                     _ => null
                 };
                 if (outfit != null && variants.TryGetValue((outfit, clip), out string variant)) clip = variant;
@@ -232,30 +235,35 @@ namespace HouseParty
                 bool arriving = npc.RemainingDistance <= .42f;
                 switch (id)
                 {
-                    case "J41" when left == npc.Action.Minutes: return arriving ? "hood_on" : "stain_walk";
-                    case "J52" when left == npc.Action.Minutes && arriving: return "wipe";
-                    case "D31" or "D32": return "phone_run";
-                    case "D70" or "D71" when left == 1: return arriving ? "give" : "carry";
-                    case "M14" when state.Ball == BallState.UnderFridge && arriving: return "pickup";
-                    case "M14" when state.Ball == BallState.Carried && arriving: return "reach";
+                    case "J41" when arriving: return "hood_on";
+                    case "J52" when arriving: return "wipe";
+                    case "D34": return "phone_run";
+                    case "D70" when left == 1: return arriving ? "give" : "carry";
+                    case "D21" when left > 1: return "carry";
+                    case "M14" when arriving: return "reach";
                     case "S61" when !arriving: return "blocked";
-                    case "J42" or "D30" or "N10" or "N12" or "S20" or "S63" or "M02" when arriving:
+                    case "D30" or "N10" or "N15" or "S12" or "S13" or "S20" or "S63" or "M02" or "M40" or "M43" when arriving:
                         return npc.Action.Clips[0];
                 }
                 return "walk";
             }
+            if (id == "M14")
+            {
+                if (state.Retrieval == RetrievalStep.Place)
+                {
+                    Face((Vector2)game.Map.BeerPongTable.position - npc.Position);
+                    return "reach";
+                }
+                return "pickup";
+            }
             return id switch
             {
-                "J41" => "hood_photo",
-                "J52" when !state.Wet => "stain_photo",
                 "J60" => "talk",
-                "D31" => "phone",
                 "D50" => "guard",
-                "D70" or "D71" => "give",
+                "D70" or "D21" => "give",
                 "M03" when state.InMatch(PongPlayer.Max) => "play",
-                "M14" when state.Ball == BallState.Carried => "reach",
-                "N01" when state.OnSofa => "idle",
-                "N01" when state.Wind && state.Hoodie != HoodieState.Noah && !state.HasBlanket => "shiver",
+                "N01" when state.Cold >= 2 => "shiver",
+                "N01" when game.SofaTaken => "idle",
                 _ => npc.Action.Clips[0]
             };
         }
@@ -263,7 +271,7 @@ namespace HouseParty
         string FollowUp(string clip) => clip switch
         {
             "camera" => "flash",
-            "switch" when npc.ActionId == "S10" => "dj",
+            "switch" when npc.ActionId == "S13" => "dj",
             "toast" or "stain_toast" when npc.ActionId == "J14" => "drink",
             "spill" or "hood_off" when npc.identity == Guest.Jamie => "stain_idle",
             "hood_on" when npc.identity == Guest.Noah => "hood_sit",
@@ -290,7 +298,7 @@ namespace HouseParty
             Vector2 delta = position - previous;
             previous = position;
             var state = game != null ? game.State : null;
-            if (game == null || !game.Paused) elapsed += Time.deltaTime;
+            if (game == null || !game.Paused || game.InCinematic) elapsed += Time.deltaTime;
             if (reaction != null && elapsed * reaction.fps < 8 && state?.Ended != true)
             {
                 view.sprite = reaction.frames[(int)(elapsed * reaction.fps)];

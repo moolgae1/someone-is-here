@@ -14,7 +14,7 @@ public class PlayerFloorSwitcher : MonoBehaviour
     [SerializeField] private SpriteRenderer bounds1F;
     [SerializeField] private SpriteRenderer bounds2F;
     [Tooltip("회차가 시작될 때 유령이 깨어나는 2층 월드 좌표")]
-    [SerializeField] private Vector2 startPosition2F = new Vector2(21.15f, 0.4f);
+    [SerializeField] private Vector2 startPosition2F = new Vector2(23.61f, -.89f);
 
     [Header("Interaction")]
     [SerializeField] private Key interactKey = Key.Space;
@@ -26,6 +26,7 @@ public class PlayerFloorSwitcher : MonoBehaviour
     private PartySimulationManager party;
 
     public int CurrentFloor { get; private set; } = 2;
+    internal Vector2 InteractionCenter => playerMove != null ? playerMove.InteractionCenter : (Vector2)transform.position;
 
     public bool InStairRange
     {
@@ -33,7 +34,7 @@ public class PlayerFloorSwitcher : MonoBehaviour
         {
             Transform stairs = CurrentFloor == 1 ? stairs1F : stairs2F;
             return stairs != null &&
-                ((Vector2)(transform.position - stairs.position)).sqrMagnitude <= interactRadius * interactRadius;
+                (InteractionCenter - (Vector2)stairs.position).sqrMagnitude <= interactRadius * interactRadius;
         }
     }
 
@@ -50,6 +51,12 @@ public class PlayerFloorSwitcher : MonoBehaviour
     }
 
     private void Update()
+    {
+        // In the party scene, only the selected action receives the key press.
+        if (party == null) HandleStairInput();
+    }
+
+    internal void HandleStairInput()
     {
         if (Time.time < nextSwitchTime || (party != null && !party.CanUseWorld)) return;
         Keyboard kb = Keyboard.current;

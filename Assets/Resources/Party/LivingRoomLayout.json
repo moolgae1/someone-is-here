@@ -723,7 +723,7 @@
     },
     {
       "Id": "hanger",
-      "Title": "소파 옆 옷걸이",
+      "Title": "소파 옆 벽 · 미사용 기준점",
       "Left": 556.08,
       "Top": 191.16,
       "Width": 0,
@@ -735,14 +735,12 @@
       "SpriteName": "",
       "Anchor": "Hanger",
       "ScenePath": "Floor1Objects/Hanger",
-      "ObjectIds": [
-        "O16"
-      ],
+      "ObjectIds": [],
       "Order": 0
     },
     {
       "Id": "blanket",
-      "Title": "담요 · 소파 왼쪽",
+      "Title": "소파 왼쪽 · 미사용 기준점",
       "Left": 234.24,
       "Top": 340.2,
       "Width": 0,
@@ -754,9 +752,7 @@
       "SpriteName": "",
       "Anchor": "Blanket",
       "ScenePath": "Floor1Objects/Blanket",
-      "ObjectIds": [
-        "O19"
-      ],
+      "ObjectIds": [],
       "Order": 0
     },
     {
@@ -778,7 +774,7 @@
     },
     {
       "Id": "spare_hanger",
-      "Title": "예비 옷걸이",
+      "Title": "빨간 컵과 헤드폰 자리",
       "Left": 1172.76,
       "Top": 592.92,
       "Width": 0,
@@ -790,7 +786,10 @@
       "SpriteName": "",
       "Anchor": "SpareHanger",
       "ScenePath": "Floor1Objects/SpareHanger",
-      "ObjectIds": [],
+      "ObjectIds": [
+        "O20",
+        "O21"
+      ],
       "Order": 0
     }
   ],

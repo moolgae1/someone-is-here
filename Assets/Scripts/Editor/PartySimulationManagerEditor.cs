@@ -70,7 +70,7 @@ namespace HouseParty.Editor
                 if (GUILayout.Button("1분 진행")) m.AdvanceMinutes(1);
                 if (GUILayout.Button("새 회차")) { m.Restart(); return; }
             }
-            if (s.Asleep) EditorGUILayout.HelpBox("제이미 수면 · E2, E3, E4 가능", MessageType.Info);
+            if (s.Asleep) EditorGUILayout.HelpBox("제이미 수면 · E1 닫힘, E3 열림", MessageType.Info);
             foreach (Guest g in System.Enum.GetValues(typeof(Guest)))
             {
                 var npc = m[g];
@@ -81,7 +81,10 @@ namespace HouseParty.Editor
             EditorGUILayout.LabelField($"계단 {(m.CanBlockStairs ? "차단" : "통과")}   옷장 {(m.ClosetGuarded ? "감시" : "비어 있음")}   기로 {s.Forks}");
             EditorGUILayout.LabelField($"취기 {s.Drunkenness}   얼룩 {s.Stained}   물기 {s.Wet}   후드티 {m.HoodieStatus}");
             int Left(int until) => Mathf.Max(0, until - s.Now);
-            EditorGUILayout.LabelField($"바람 {s.ColdMinutes}분   담요 {m.BlanketStatus}   창문 {(s.WindowOpen ? "열림" : "닫힘")}");
+            EditorGUILayout.LabelField($"열기 {s.Heat}   추위 {s.Cold} ({s.ColdPoints}점)   담요 {m.BlanketStatus}");
+            EditorGUILayout.LabelField($"창문 {m.WindowStatus}");
+            EditorGUILayout.LabelField($"선풍기 {m.FanStatus}");
+            EditorGUILayout.LabelField($"헤드폰 {m.HeadphoneStatus}");
             EditorGUILayout.LabelField($"재촬영 {Left(s.PhotoAt)}분   수색 {Left(s.JessRetryAt)}분   듣기 {Left(s.ListenUntil)}분");
             EditorGUILayout.LabelField($"펀치 {m.PunchStatus}   위층 음악 {s.Active(Signal.UpstairsMusic)}");
             EditorGUILayout.LabelField($"공 {s.Ball}   ·   {s.Schedule}");
@@ -92,12 +95,7 @@ namespace HouseParty.Editor
             {
                 using (new EditorGUI.DisabledScope(!enabled || s.Ended)) return GUILayout.Button(title);
             }
-            if (Button(s.Active(Signal.ColdWind) ? "O01  선풍기 → 벽" : "O01  선풍기 → 소파")) m.SetColdWind(!s.Active(Signal.ColdWind));
-            using (new EditorGUILayout.HorizontalScope())
-            {
-                if (Button($"O02  신나는 곡 {s.FastSongsLeft}/{PartyState.Rules.FastSongLimit}", m.CanSkip)) m.SkipSong();
-                if (Button(s.Active(Signal.SpeakerOff) ? "O03  꺼짐" : "O03  스피커 끄기", !s.Active(Signal.SpeakerOff))) m.SetSpeakerOff(true);
-            }
+            if (Button($"O02  신나는 곡 {s.FastSongsLeft}/{PartyState.Rules.FastSongLimit}", m.CanSkip)) m.SkipSong();
             if (Button($"O04  술병 기울이기 {(s.BottleUsed ? 0 : 1)}/1", m.CanStrengthen)) m.StrengthenPunch();
             if (Button(s.Active(Signal.NeonOn) ? "O05  네온 켜짐" : "O05  네온 켜기", m.CanNeon)) m.SetNeon(true);
             var names = new string[6];
@@ -114,8 +112,7 @@ namespace HouseParty.Editor
             if (Button(s.PhoneUsed ? "O08  회수 완료 0/1" : s.Active(Signal.PhoneBuzz) ? "O08  진동 중" : "O08  휴대폰 진동 1/1", m.CanBuzz)) m.BuzzPhone();
             if (Button(s.Active(Signal.RecordPlaying) ? "O09  레코드 정지" : "O09  레코드 재생")) m.SetRecordPlaying(!s.Active(Signal.RecordPlaying));
             if (Button("O10  옷장 흔들기", m.CanShake)) m.ShakeCloset();
-            EditorGUILayout.LabelField($"옷걸이 {m.HangerStatus}");
-            if (Button(s.WindowOpen ? "O18  창문 닫기" : "O18  창문 열기")) m.ToggleWindow();
+            if (Button("O20  빨간 컵 넘어뜨리기", m.CanSpill)) m.SpillCup();
             references = EditorGUILayout.Foldout(references, "씬 참조 및 관찰 속도");
             if (references) DrawDefaultInspector();
         }

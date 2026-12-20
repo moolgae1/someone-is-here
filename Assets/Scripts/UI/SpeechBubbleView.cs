@@ -16,6 +16,9 @@ namespace HouseParty.UI
         [SerializeField] float maxMessageWidth = 360f;
         [SerializeField] float popInDuration = 0.14f;
         [SerializeField] float fadeOutDuration = 0.25f;
+        [Tooltip("대사가 한 글자씩 나타나는 속도 (초당 글자 수). 0이면 한 번에 표시")]
+        [SerializeField] float charactersPerSecond = 26f;
+        float typingSeconds;
 
         float elapsed;
         float duration;
@@ -72,8 +75,12 @@ namespace HouseParty.UI
                 }
             }
 
+            // Lay the bubble out for the whole line, then reveal it letter by letter.
+            int letters = string.IsNullOrEmpty(message) ? 0 : message.Length;
+            typingSeconds = charactersPerSecond > 0f ? letters / charactersPerSecond : 0f;
+            if (messageText != null) messageText.maxVisibleCharacters = typingSeconds > 0f ? 0 : 99999;
             elapsed = 0f;
-            duration = Mathf.Max(0.5f, displaySeconds);
+            duration = Mathf.Max(0.5f, displaySeconds) + typingSeconds;
             active = true;
             visibleOnFloor = true;
 
@@ -139,6 +146,12 @@ namespace HouseParty.UI
             float alpha = Mathf.Min(easedPop, fadeAlpha);
 
             if (canvasGroup != null) canvasGroup.alpha = alpha;
+            if (messageText != null && typingSeconds > 0f)
+            {
+                float typed = Mathf.Max(0f, elapsed - popInDuration) * charactersPerSecond;
+                // Line breaks added by FormatKeepAll count as characters too.
+                messageText.maxVisibleCharacters = elapsed - popInDuration >= typingSeconds ? 99999 : (int)typed;
+            }
         }
 
         string FormatKeepAll(string raw)

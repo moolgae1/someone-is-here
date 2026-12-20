@@ -5,6 +5,51 @@ TextureImporter:
   - first:
       213: 4755798953633234780
     second: 2floor_0
+  - first:
+      213: 4755798953633234801
+    second: Upstairs_bed
+  - first:
+      213: 4755798953633234802
+    second: Upstairs_nightstand
+  - first:
+      213: 4755798953633234803
+    second: Upstairs_bedside_plant
+  - first:
+      213: 4755798953633234804
+    second: Upstairs_closet
+  - first:
+      213: 4755798953633234805
+    second: Upstairs_desk
+  - first:
+      213: 4755798953633234806
+    second: Upstairs_hall_cabinet
+  - first:
+      213: 4755798953633234807
+    second: Upstairs_stairs_2f
+  - first:
+      213: 4755798953633234808
+    second: Upstairs_wall_top
+  - first:
+      213: 4755798953633234809
+    second: Upstairs_wall_bottom
+  - first:
+      213: 4755798953633234810
+    second: Upstairs_console
+  - first:
+      213: 4755798953633234811
+    second: Upstairs_record_drawer
+  - first:
+      213: 4755798953633234812
+    second: Upstairs_hall_sideboard
+  - first:
+      213: 4755798953633234813
+    second: Upstairs_laundry_basket
+  - first:
+      213: 4755798953633234814
+    second: Upstairs_bedroom_rug
+  - first:
+      213: 4755798953633234815
+    second: Upstairs_hallway_rug
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -34,10 +79,10 @@ TextureImporter:
   cubemapConvolution: 0
   seamlessCubemap: 0
   textureFormat: 1
-  maxTextureSize: 2048
+  maxTextureSize: 4096
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -48,12 +93,12 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 216
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 1
+  spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationMethod: 0
@@ -74,10 +119,10 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -87,10 +132,10 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -106,13 +151,13 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 0
-        width: 3840
-        height: 2160
+        y: 172
+        width: 3828
+        height: 1816
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
+      customData:
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -120,17 +165,347 @@ TextureImporter:
       spriteID: c5fbb7673fdfff140800000000000000
       internalID: 4755798953633234780
       vertices: []
-      indices: 
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Upstairs_bed
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 632
+        width: 710
+        height: 992
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17fbb7673fdfff140800000000000000
+      internalID: 4755798953633234801
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Upstairs_nightstand
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 1200
+        width: 250
+        height: 464
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27fbb7673fdfff140800000000000000
+      internalID: 4755798953633234802
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Upstairs_bedside_plant
+      rect:
+        serializedVersion: 2
+        x: 1016
+        y: 1200
+        width: 274
+        height: 400
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37fbb7673fdfff140800000000000000
+      internalID: 4755798953633234803
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Upstairs_closet
+      rect:
+        serializedVersion: 2
+        x: 1290
+        y: 1254
+        width: 668
+        height: 630
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47fbb7673fdfff140800000000000000
+      internalID: 4755798953633234804
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Upstairs_desk
+      rect:
+        serializedVersion: 2
+        x: 2070
+        y: 1058
+        width: 646
+        height: 698
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57fbb7673fdfff140800000000000000
+      internalID: 4755798953633234805
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Upstairs_hall_cabinet
+      rect:
+        serializedVersion: 2
+        x: 2788
+        y: 1236
+        width: 448
+        height: 452
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67fbb7673fdfff140800000000000000
+      internalID: 4755798953633234806
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Upstairs_stairs_2f
+      rect:
+        serializedVersion: 2
+        x: 3404
+        y: 1340
+        width: 318
+        height: 618
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77fbb7673fdfff140800000000000000
+      internalID: 4755798953633234807
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Upstairs_wall_top
+      rect:
+        serializedVersion: 2
+        x: 2720
+        y: 1104
+        width: 66
+        height: 884
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87fbb7673fdfff140800000000000000
+      internalID: 4755798953633234808
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Upstairs_wall_bottom
+      rect:
+        serializedVersion: 2
+        x: 2720
+        y: 172
+        width: 66
+        height: 672
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97fbb7673fdfff140800000000000000
+      internalID: 4755798953633234809
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Upstairs_console
+      rect:
+        serializedVersion: 2
+        x: 1326
+        y: 252
+        width: 1366
+        height: 426
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7fbb7673fdfff140800000000000000
+      internalID: 4755798953633234810
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Upstairs_record_drawer
+      rect:
+        serializedVersion: 2
+        x: 1702
+        y: 414
+        width: 300
+        height: 194
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7fbb7673fdfff140800000000000000
+      internalID: 4755798953633234811
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Upstairs_hall_sideboard
+      rect:
+        serializedVersion: 2
+        x: 2994
+        y: 260
+        width: 752
+        height: 458
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7fbb7673fdfff140800000000000000
+      internalID: 4755798953633234812
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Upstairs_laundry_basket
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 268
+        width: 330
+        height: 322
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7fbb7673fdfff140800000000000000
+      internalID: 4755798953633234813
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Upstairs_bedroom_rug
+      rect:
+        serializedVersion: 2
+        x: 1016
+        y: 636
+        width: 1308
+        height: 504
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7fbb7673fdfff140800000000000000
+      internalID: 4755798953633234814
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Upstairs_hallway_rug
+      rect:
+        serializedVersion: 2
+        x: 3106
+        y: 538
+        width: 380
+        height: 690
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7fbb7673fdfff140800000000000000
+      internalID: 4755798953633234815
+      vertices: []
+      indices:
       edges: []
       weights: []
     outline: []
-    customData: 
+    customData:
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID:
     internalID: 0
     vertices: []
-    indices: 
+    indices:
     edges: []
     weights: []
     secondaryTextures: []
@@ -138,8 +513,23 @@ TextureImporter:
       entries: []
     nameFileIdTable:
       2floor_0: 4755798953633234780
-  mipmapLimitGroupName: 
+      Upstairs_bed: 4755798953633234801
+      Upstairs_nightstand: 4755798953633234802
+      Upstairs_bedside_plant: 4755798953633234803
+      Upstairs_closet: 4755798953633234804
+      Upstairs_desk: 4755798953633234805
+      Upstairs_hall_cabinet: 4755798953633234806
+      Upstairs_stairs_2f: 4755798953633234807
+      Upstairs_wall_top: 4755798953633234808
+      Upstairs_wall_bottom: 4755798953633234809
+      Upstairs_console: 4755798953633234810
+      Upstairs_record_drawer: 4755798953633234811
+      Upstairs_hall_sideboard: 4755798953633234812
+      Upstairs_laundry_basket: 4755798953633234813
+      Upstairs_bedroom_rug: 4755798953633234814
+      Upstairs_hallway_rug: 4755798953633234815
+  mipmapLimitGroupName:
   pSDRemoveMatte: 0
-  userData: 
-  assetBundleName: 
-  assetBundleVariant: 
+  userData:
+  assetBundleName:
+  assetBundleVariant:

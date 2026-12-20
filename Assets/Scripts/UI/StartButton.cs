@@ -1,17 +1,11 @@
 using UnityEngine;
-using UnityEngine.EventSystems;
 
-public class StartButton : MonoBehaviour, IPointerClickHandler
+public sealed class StartButton : MonoBehaviour
 {
-    [SerializeField] private SceneTransitionManager transitionManager;
-    [SerializeField] private float blackoutTime = 0.5f;
-    [SerializeField] private float delay = 0.5f;
-    
-    public void OnPointerClick(PointerEventData eventData) 
-    {
-        if (eventData.button == PointerEventData.InputButton.Left) 
-        {
-            transitionManager.LoadScene("SampleScene", true, blackoutTime, delay);
-        }
-    }
+    [SerializeField] SceneTransitionManager transitionManager;
+    [SerializeField] float blackoutTime = 0.5f;
+    [SerializeField] float delay = 0.5f;
+
+    // Button.onClick handles both pointer clicks and keyboard/controller submit.
+    public void Play() => transitionManager.LoadScene("SampleScene", true, blackoutTime, delay);
 }

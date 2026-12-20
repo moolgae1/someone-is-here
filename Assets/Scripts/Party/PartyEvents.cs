@@ -4,16 +4,40 @@ using static HouseParty.PartyState;
 
 namespace HouseParty
 {
+    // Links between guests. The ghost only tips the first domino (PartyObjects.cs);
+    // every state below is changed by a guest reacting to another guest.
     public sealed partial class PartySimulationManager
     {
+        bool DylanAtStairs => CanBlockStairs && this[Dylan].ActionId != "D70";
+
+        // ---------------------------------------------------------------- Dylan's gaps
         void CheckPhone()
         {
-            if (!State.Active(Signal.PhoneBuzz) || !CanBlockStairs || this[Dylan].ActionId == "D02") return;
+            if (!State.Active(Signal.PhoneBuzz) || !DylanAtStairs || this[Dylan].ActionId == "D02") return;
             State.PhoneUsed = true;
             State.Invited.Remove(Dylan);
             Begin(Dylan, "D30");
         }
 
+        // L16: the first stagger sends Dylan for water. Jamie sits with him and cannot use the gap.
+        void Stagger()
+        {
+            Begin(Jamie, "J71");
+            if (State.Watered || !DylanAtStairs || this[Dylan].ActionId == "D02") return;
+            State.Watered = true;
+            State.Invited.Remove(Dylan);
+            Begin(Dylan, "D21");
+        }
+
+        void AfterStain()
+        {
+            if (!State.Stained || State.Hoodie != HoodieState.Sofa) return;
+            State.Forks |= ForkId.F01;
+            Hoodie(HoodieState.Jamie);
+            Begin(Jamie, "J41");
+        }
+
+        // ---------------------------------------------------------------- Photo
         void Photo()
         {
             var jess = this[Jess];
@@ -26,38 +50,29 @@ namespace HouseParty
             if (jess.ActionId != "S31")
             {
                 if (!jess.Free && jess.ActionId != "S40") return;
-                EndRound();
+                EndRound(false);
                 State.PhotoStart = Now;
                 Pulse(Jess, "S30");
                 Begin(Jess, "S31");
-                if (CanBlockStairs) State.Invited.Add(Dylan);
+                if (DylanAtStairs) State.Invited.Add(Dylan);
                 if (!State.Asleep && this[Jamie].RootId != "J50") State.Invited.Add(Jamie);
                 if (State.Ball == BallState.Table && this[Max].Free) State.Invited.Add(Max);
-                if (this[Noah].Free || this[Noah].ActionId == "N10") State.Invited.Add(Noah);
+                if (NearSofa) State.Invited.Add(Noah);
             }
 
             // Fix the roster at S31. A guest finishing another commitment can still join.
             if (State.Invited.Contains(Dylan) && this[Dylan].Free) Begin(Dylan, "D40");
-            if (State.Invited.Contains(Noah) && this[Noah].Free)
-            {
-                ReactToWeather();
-                if (this[Noah].Free) Begin(Noah, "N30");
-            }
+            if (State.Invited.Contains(Noah) && this[Noah].Free) Begin(Noah, "N30");
             if (State.Invited.Contains(Max) && this[Max].Free) Begin(Max, "M13");
             if (State.Invited.Contains(Jamie) && this[Jamie].Free)
             {
-                if (!State.Stained)
+                if (State.Stained && State.Hoodie != HoodieState.Jamie && !State.Received(Jamie))
+                    Begin(Jamie, "J50");
+                else
                 {
-                    State.Forks |= ForkId.F06;
+                    State.Forks |= ForkId.F16;
                     Begin(Jamie, "J40");
                 }
-                else if (State.Hoodie == HoodieState.Sofa)
-                {
-                    State.Forks |= ForkId.F07;
-                    Hoodie(HoodieState.Jamie);
-                    Begin(Jamie, "J41");
-                }
-                else Begin(Jamie, "J50");
             }
             int age = Now - State.PhotoStart;
             if (age >= jess.Action.Minutes || age >= jess.Action.OtherMinutes && State.Invited.IsSubsetOf(State.Ready)) Begin(Jess, "S32");
@@ -70,28 +85,32 @@ namespace HouseParty
             foreach (var who in State.Ready)
             {
                 var npc = this[who];
-                if (npc.ActionId == "J41") Begin(Jamie, npc.Action.NextId);
-                else if (npc.ActionId is "J40" or "J52" or "D40" or "M13" or "N30") npc.ClearAction();
+                if (npc.ActionId is "J40" or "D40" or "M13" or "N30") npc.ClearAction();
             }
             State.Invited.Clear();
             State.Ready.Clear();
         }
 
-        void EndRound()
+        // ---------------------------------------------------------------- Beer pong
+        void EndRound(bool finished)
         {
             if (!State.Round) return;
+            // L02: a full match that Max played warms him up.
+            bool maxPlayed = finished && State.Players.Contains(PongPlayer.Max);
             State.Round = false;
             State.Players.Clear();
             foreach (var npc in guests)
             {
                 if (!npc.InPong) continue;
                 npc.ClearAction();
-                if (npc.identity == Noah)
-                {
-                    ReturnToSofa();
-                    Begin(Noah, "N01");
-                }
+                if (npc.identity == Noah) Begin(Noah, "N01");
             }
+            if (State.Headphones == HeadphoneState.Table)
+            {
+                State.Headphones = HeadphoneState.Worn;
+                Log(Noah, "N23 " + PartyActions.Get("N23").Title);
+            }
+            if (maxPlayed) AddHeat();
         }
 
         void Match()
@@ -123,9 +142,12 @@ namespace HouseParty
             if (who != Max) Begin(who, PartyActions.Data.Actors[(int)who].MatchAction);
         }
 
+        // ---------------------------------------------------------------- Music
         void Music()
         {
             var jess = this[Jess];
+            // L18: Jess silences the room once Jamie is asleep on the sofa.
+            if (State.Shush && !State.SpeakerOff && jess.Free && jess.Floor == 1) Begin(Jess, "S13");
             if (!State.Active(Signal.UpstairsMusic)) State.HeardMusic = State.Searched = false;
             else
             {
@@ -134,28 +156,27 @@ namespace HouseParty
                     State.HeardMusic = true;
                     // A sound during the retry window cannot be banked for later.
                     State.Searched = Now < State.JessRetryAt;
-                    if (CanBlockStairs)
+                    if (DylanAtStairs && this[Dylan].ActionId != "D02")
                     {
                         State.Invited.Remove(Dylan);
-                        State.Forks |= ForkId.F05;
+                        State.Forks |= ForkId.F12;
                         Begin(Dylan, Rules.ClosetGuard);
                     }
                 }
-                if (!State.Searched && Now >= State.JessRetryAt && (jess.Free || jess.ActionId == "S10"))
+                if (!State.Searched && Now >= State.JessRetryAt && jess.Free && jess.Floor == 1)
                 {
                     State.Searched = true;
                     Begin(Jess, "S60");
                 }
             }
-            if (State.SpeakerOff && jess.Free) Begin(Jess, "S10");
             if (!State.Active(Signal.FastSong)) return;
+            // L03: the hall toast reaches Jamie only while she is in the hall.
             if (!State.Toasted && this[Max].Free && State.Ball == BallState.Table)
             {
                 State.Toasted = true;
-                State.ToastUntil = Now + PartyActions.Get("M10").Minutes;
-                Begin(Max, "M10");
-                if (this[Jamie].Free && SameRoom(Jamie, Max)) Begin(Jamie, "J14");
+                Toast("M10", Zone.Hall);
             }
+            // L04: Jess dances, then turns the fan on.
             if (!State.Danced && jess.Free)
             {
                 State.Danced = true;
@@ -163,13 +184,22 @@ namespace HouseParty
             }
         }
 
-        public bool SameRoom(Guest a, Guest b)
+        void Toast(string id, Zone zone)
         {
-            var first = this[a];
-            var second = this[b];
-            if (first.Floor != second.Floor) return false;
-            return first.Floor == 1 ? map.Outside(first) == map.Outside(second) :
-                (first.Position.x < map.Passage.x) == (second.Position.x < map.Passage.x);
+            State.ToastUntil = Now + PartyActions.Get(id).Minutes;
+            Begin(Max, id);
+            if (State.Asleep) return;
+            if (this[Jamie].Free && ZoneOf(Jamie) == zone) Begin(Jamie, "J14");
+            else State.Forks |= ForkId.F05;
+        }
+
+        public Zone ZoneOf(Guest guest)
+        {
+            var npc = this[guest];
+            if (npc.Floor != 1) return Zone.Upstairs;
+            if (map.Outside(npc)) return Zone.Outside;
+            if (npc.Position.y < map.BeerPongTable.position.y + 1.2f) return Zone.Hall;
+            return npc.Position.x > map.NeonSwitch.position.x ? Zone.Kitchen : Zone.Living;
         }
 
         void Hoodie(HoodieState owner)
@@ -178,106 +208,188 @@ namespace HouseParty
             map.Hoodie.gameObject.SetActive(owner == HoodieState.Sofa);
         }
 
-        // Count only intervals spent by the sofa. A photo pauses exposure without a return trip.
-        bool NearSofa => this[Noah].Free || this[Noah].ActionId is "N10" or "N11" or "N12"
-            or "N13" or "N14" or "N15" or "N19" or "N30";
-        bool Exposed => State.Wind && NearSofa && this[Noah].ActionId is not ("N15" or "N30");
-
-        void ReturnToSofa()
+        // ---------------------------------------------------------------- Max's heat
+        void AddHeat()
         {
-            if (State.WindowOpen)
-            {
-                State.Forks |= ForkId.F15;
-                Pulse(Noah, "N16");
-                CloseWindow();
-            }
-            if (State.Blanket == BlanketState.Worn && !State.Wind) State.WarmSince = Now;
+            if (State.Heat < Rules.HeatMax) State.Heat++;
+            if (State.WindowOpen && State.CoolAt <= Now) State.CoolAt = Now + Rules.CoolMinutes;
         }
 
-        void HangHoodie()
+        void Cool()
         {
-            if (State.HangerInUse)
-            {
-                Hoodie(HoodieState.Held);
-                Begin(Noah, "N14");
-                return;
-            }
-            Pulse(Noah, "N14");
-            Hoodie(HoodieState.Hanger);
+            if (!State.WindowOpen || State.Heat == 0 || Now < State.CoolAt) return;
+            State.Heat--;
+            State.CoolAt = Now + Rules.CoolMinutes;
         }
 
-        void CoverJamie()
+        void HeatReactions()
         {
-            if (!State.OnSofa || State.Hoodie is not (HoodieState.Hanger or HoodieState.Noah or HoodieState.Held)) return;
-            if (this[Noah].ActionId == "N14") this[Noah].ClearAction();
-            Hoodie(HoodieState.Cover);
-            Pulse(Noah, "N44", State.HasBlanket ? "" : null, 3);
+            var max = this[Max];
+            if (!max.Free || max.Floor != 1 || State.Ball != BallState.Table || State.Active(Signal.Photo)) return;
+            int heat = State.Heat;
+            if (heat >= 1 && !State.HeatSaid)
+            {
+                State.HeatSaid = true;
+                Pulse(Max, "M44");
+            }
+            if (heat >= Rules.HeatMax && !State.WindowOpen && State.NoahClosedWindow && !State.Received(Max))
+            {
+                Begin(Max, PartyActions.Data.Route(Max).Approach); // L08
+                return;
+            }
+            if (heat >= Rules.HeatWindow && !State.WindowOpen && !State.NoahClosedWindow)
+            {
+                Begin(Max, "M40"); // L07
+                return;
+            }
+            if (heat >= Rules.HeatToast && !State.ColdToast)
+            {
+                State.ColdToast = true;
+                Toast("M43", Zone.Kitchen); // L06
+                return;
+            }
+            if (heat >= Rules.HeatWindow && State.NoahClosedWindow && !State.Endured)
+            {
+                State.Endured = true;
+                Pulse(Max, "M42");
+            }
         }
 
-        void ReactToWeather()
+        // ---------------------------------------------------------------- Noah's cold
+        // Count only minutes spent by the sofa. Matches, photos and errands pause it.
+        bool NearSofa => this[Noah].Floor == 1 &&
+            (this[Noah].Free || this[Noah].ActionId is "N10" or "N15" or "N19");
+
+        void Chill()
         {
-            var n = this[Noah];
-            if (!NearSofa || n.ActionId == "N15") return;
-            if (State.CheckWindow && n.Free)
+            if (State.HasBlanket || !NearSofa || State.Draughts == 0) return;
+            if (State.Draughts > 1) State.Forks |= ForkId.F03;
+            State.ColdPoints += State.Draughts * (State.Hoodie == HoodieState.Noah ? 1 : 2);
+        }
+
+        void ColdReactions()
+        {
+            var noah = this[Noah];
+            if (noah.ActionId == "N19") Listen();
+            if (!noah.Free || noah.Floor != 1 || State.HasBlanket || State.Active(Signal.Photo)) return;
+            int cold = State.Cold;
+            if (cold >= 1 && State.ColdSeen < 1)
             {
-                State.CheckWindow = false;
-                State.Forks |= ForkId.F13;
-                Begin(Noah, "N15");
-                return;
-            }
-            if (State.MistookWind || n.ActionId == "N19") CoverJamie();
-            if (!n.Free) return;
-            if (State.OnSofa && State.Hoodie == HoodieState.Sofa)
-            {
-                Hoodie(HoodieState.Held);
-                Begin(Noah, "N13");
-                return;
-            }
-            if (!State.Wind)
-            {
-                if (State.WindowOpen || Now - State.WarmSince < Rules.WarmAfter) return;
-                if (State.Blanket == BlanketState.Worn || State.Hoodie == HoodieState.Cover)
+                State.ColdSeen = 1;
+                if (State.Hoodie == HoodieState.Sofa)
                 {
-                    Pulse(Noah, "N46");
-                    if (State.Blanket == BlanketState.Worn) State.Blanket = BlanketState.Folded;
-                    if (State.Hoodie == HoodieState.Cover) HangHoodie();
+                    State.Forks |= ForkId.F01;
+                    Hoodie(HoodieState.Noah);
+                    Begin(Noah, "N10"); // L10
                 }
-                if (State.Hoodie == HoodieState.Noah) Begin(Noah, "N12", line: "");
+                else Pulse(Noah, "N11");
                 return;
             }
-            if (State.ColdMinutes >= Rules.ColdAfter)
+            if (cold >= 2 && State.ColdSeen < 2)
             {
-                bool search = State.MistookWind && State.WindowOpen && !State.HasBlanket;
-                if (!State.WindowOpen) State.Forks |= ForkId.F14;
-                Pulse(Noah, "N18", priority: 4);
-                TurnFan(false);
-                if (search) Begin(Noah, "N19");
+                State.ColdSeen = 2;
+                State.WindStage = 0;
+                NextDraught(); // L11
                 return;
             }
-            if (!State.OnSofa && State.Hoodie == HoodieState.Sofa)
+            if (cold < Rules.ColdMax || Now < State.ColdRetryAt) return;
+            State.ColdRetryAt = Now + Rules.ColdRetry;
+            if (State.ColdSeen < 3)
             {
-                Hoodie(HoodieState.Noah);
-                Begin(Noah, "N10");
+                State.ColdSeen = 3;
+                Ask();
+                return;
             }
-            else if (State.Blanket == BlanketState.Folded)
+            // Later rounds try the draughts again before complaining.
+            State.WindStage = 0;
+            NextDraught();
+        }
+
+        void Ask()
+        {
+            State.Told = State.Heard = false;
+            Begin(Noah, "N19"); // L12
+            Listen();
+        }
+
+        // Jess answers once during N19 if she is downstairs and not in a match or a search.
+        void Listen()
+        {
+            var jess = this[Jess];
+            if (State.Told || jess.Floor != 1 || jess.InPong || jess.RootId == "S60" || map.Outside(jess)) return;
+            State.Told = true;
+            Pulse(Jess, "S51", priority: 3);
+            if (State.CanHear)
             {
-                State.Forks |= ForkId.F17;
-                State.Blanket = BlanketState.Worn;
-                Pulse(Noah, "N45");
+                State.Heard = true;
+                Pulse(Noah, "N24", priority: 3);
             }
-            else if (!State.Shivered && !State.HasBlanket && State.Hoodie != HoodieState.Noah)
+            else
             {
-                State.Shivered = true;
-                Pulse(Noah, "N11");
+                State.Forks |= ForkId.F14;
+                Pulse(Noah, "N25", priority: 3);
             }
+        }
+
+        // N15 visits the window, then the fan. A hot guest keeps their draught.
+        void NextDraught()
+        {
+            var row = PartyActions.Get("N15");
+            if (State.WindStage == 0)
+            {
+                State.WindStage = 1;
+                if (State.WindowOpen) { Begin(Noah, "N15", place: Place.Window); return; }
+            }
+            if (State.WindStage == 1)
+            {
+                State.WindStage = 2;
+                if (State.Wind) { Begin(Noah, "N15", place: Place.Fan, line: row.AlternateLine); return; }
+            }
+            State.WindStage = 0;
+            if (State.Draughts == 0)
+            {
+                State.ColdPoints = 0;
+                State.ColdSeen = 0;
+            }
+            else if (State.ColdSeen >= 3 && State.Cold >= Rules.ColdMax) Ask();
+        }
+
+        void FinishDraught()
+        {
+            var refusal = PartyActions.Get("N16");
+            if (State.WindStage == 1 && State.WindowOpen)
+            {
+                State.Forks |= ForkId.F02;
+                if (State.MaxGuardsWindow && this[Max].Floor == 1)
+                {
+                    Log(Noah, "N16 " + refusal.Title);
+                    Speak(Max, refusal.Line, 3);
+                }
+                else
+                {
+                    State.WindowOpen = false;
+                    State.NoahClosedWindow = true;
+                }
+            }
+            else if (State.WindStage == 2 && State.Wind)
+            {
+                if (State.JessGuardsFan && this[Jess].Floor == 1)
+                {
+                    Log(Noah, "N16 " + refusal.Title);
+                    Speak(Jess, refusal.AlternateLine, 3);
+                }
+                else State.Wind = false;
+            }
+            NextDraught();
         }
 
         void Reactions()
         {
-            ReactToWeather();
             if (this[Max].Free && State.Ball is BallState.Falling or BallState.Rolling or BallState.UnderFridge)
                 Begin(Max, "M11", place: State.Ball == BallState.Falling ? Place.Here : Place.Fridge,
                     line: State.Ball == BallState.UnderFridge ? null : "");
+            HeatReactions();
+            ColdReactions();
         }
 
         void Hints()
@@ -287,25 +399,21 @@ namespace HouseParty
                 Pulse(Jess, "S50", State.PhotoAt > Now ? $"다음 사진까지 {State.PhotoAt - Now}분 남았어!" : null);
                 return;
             }
-            if (State.Wind || lastLineAt == Now) return;
+            if (lastLineAt == Now) return;
             if (State.Visited && !State.Announced && Now >= Rules.AnnounceAt && Now < PhotoTime && this[Jess].Free)
             {
                 State.Announced = true;
                 Pulse(Jess, "S03");
             }
-            else if (!State.Reminded && Now >= Rules.RemindAt && this[Max].Free && !State.Rolled)
-            {
-                State.Reminded = true;
-                Pulse(Max, "M32");
-            }
-            else if (!State.HeatHint && !State.WindowOpen && this[Jamie].Free && Now > Rules.KitchenAfter &&
-                     (Now - Start + Loop * 7) % 29 == 0)
+            else if (!State.HeatHint && !State.WindowOpen && State.Heat == 0 && this[Jamie].Free &&
+                     Now >= Rules.HintAfter && !State.Asleep)
             {
                 State.HeatHint = true;
                 Pulse(Jamie, "J65");
             }
         }
 
+        // ---------------------------------------------------------------- Stairs and closet
         void Arrive(PartyNpc npc)
         {
             var who = npc.identity;
@@ -327,53 +435,48 @@ namespace HouseParty
             else Begin(who, route.Open);
         }
 
+        // L22: Dylan fetches what a blocked guest wanted. He stays on the only way up,
+        // so anyone who follows during the errand is stopped as well.
         void Block(Guest who, bool upstairs)
         {
-            if (upstairs) Pulse(Dylan, "D51", who == Max ? null : PartyActions.Get("D51").AlternateLine, 5);
-            else Pulse(Dylan, "D10", who switch
+            State.Forks |= upstairs ? ForkId.F11 : ForkId.F10;
+            if (upstairs) Pulse(Dylan, "D51", who == Jess ? null : "", 5);
+            else Pulse(Dylan, "D10", who == Jess ? PartyActions.Get("D61").Line : null, 5);
+            if (who == Jess) { ReturnJess(true); return; }
+            var wait = PartyActions.Get(PartyActions.Data.Route(who).Blocked);
+            if (upstairs)
             {
-                Jamie => PartyActions.Get("D10").AlternateLine, Max => null, Noah => "", _ => PartyActions.Get("D61").Line
-            }, 5);
-            string blocked = PartyActions.Data.Route(who).Blocked;
+                Pulse(Dylan, "D72", priority: 5);
+                Begin(who, wait.Id, wait.OtherMinutes, Place.Here);
+                return;
+            }
+            State.Errands.Add(who);
+            if (this[Dylan].ActionId != "D70")
+            {
+                State.Invited.Remove(Dylan);
+                Begin(Dylan, "D70");
+            }
+            Begin(who, wait.Id, Math.Max(1, this[Dylan].Until - Now), Place.Here);
+        }
+
+        void Receive(Guest who)
+        {
+            State.Served.Add(who);
+            State.Errands.Remove(who);
+            State.Invited.Remove(who);
             switch (who)
             {
-                case Jamie:
-                    State.Forks |= ForkId.F03;
-                    Begin(Jamie, blocked);
-                    break;
-                case Max:
-                    State.Forks |= ForkId.F12;
-                    if (upstairs)
-                    {
-                        Pulse(Dylan, "D72");
-                        State.SpareHanger = true;
-                    }
-                    else
-                    {
-                        State.Invited.Remove(Dylan);
-                        Begin(Dylan, "D71", line: "");
-                    }
-                    var handoff = PartyActions.Get(blocked);
-                    Begin(Max, blocked, upstairs ? handoff.OtherMinutes : handoff.Minutes,
-                        upstairs ? Place.Fridge : Place.Here);
-                    break;
-                case Jess: ReturnJess(true); break;
+                case Max: State.Heat = 0; break;
                 case Noah:
-                    State.ReceivedUpstairs = upstairs;
-                    if (!upstairs)
-                    {
-                        State.Invited.Remove(Dylan);
-                        Begin(Dylan, "D70");
-                    }
-                    var wait = PartyActions.Get(blocked);
-                    Begin(Noah, blocked, upstairs ? wait.OtherMinutes : wait.Minutes, upstairs ? Place.Hallway : Place.Here);
+                    State.Blanket = BlanketState.Worn;
+                    State.ColdPoints = 0;
                     break;
             }
         }
 
         void ReturnJess(bool blocked)
         {
-            State.Forks |= ForkId.F09;
+            if (!blocked) State.Forks |= ForkId.F15;
             State.ListenUntil = 0;
             var back = PartyActions.Get(PartyActions.Data.Route(Jess).Blocked);
             Begin(Jess, back.Id, line: blocked ? null : back.AlternateLine);

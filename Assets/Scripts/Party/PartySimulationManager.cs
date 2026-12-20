@@ -21,7 +21,9 @@ namespace HouseParty
         public event Action<PartyNpc, string> Dialogue;
         public event Action<PartyNpc> StairEntered;
         public event Action Ending;
-        public bool Paused { get; set; }
+        bool paused;
+        // Reading an object's card (PartyControls) holds the clock like the pause menu does.
+        public bool Paused { get => paused || popup != 0 || InCinematic; set => paused = value; }
         public int Loop { get; private set; }
         public readonly List<string> Journal = new();
         public readonly HashSet<EndingId> Discoveries = new();
@@ -34,6 +36,8 @@ namespace HouseParty
         public bool CanShake => !State.Ended && State.ShakeAt != State.Now && !Array.Exists(guests, Opening);
         public bool CanBuzz => !State.Ended && State.PhonePresent && !State.Active(Signal.PhoneBuzz);
         public bool CanNeon => !State.Ended && State.NeonAt < 0 && State.Now >= State.PhotoAt;
+        public bool CanSpill => !State.Ended && State.Round && State.Headphones == HeadphoneState.Table;
+        public bool SofaTaken => State.OnSofa || this[Jamie].ActionId == "J72";
         public bool CanSkip => !State.Ended && !State.SpeakerOff && State.FastSongsLeft > 0 && !State.Active(Signal.FastSong);
 
         static PartyEnding[] SearchOrder => PartyActions.Data.Endings;
@@ -72,6 +76,7 @@ namespace HouseParty
             map.Initialize(guests, characterScale);
             InitializeControls();
             Restart();
+            BeginIntro();
         }
 
         public void Restart()
@@ -102,8 +107,10 @@ namespace HouseParty
 
         void Update()
         {
+            UpdateCinematic();
             HandleControls();
-            if (!Paused && !State.Ended)
+            // On the first night the party clock waits for the ghost to come downstairs.
+            if (!Paused && !State.Ended && ClockRunning)
                 AdvanceFrame(Time.deltaTime);
             UpdateProps();
         }
@@ -119,6 +126,8 @@ namespace HouseParty
                     secondsPerTick = Math.Max(secondsPerTick, npc.UnitsPerMinute / Math.Max(.1, maxWalkSpeed));
                 if (State.Ball == BallState.Falling)
                     secondsPerTick = Math.Max(secondsPerTick, .72 / (landingTime - rollStart));
+                if (State.Retrieval is RetrievalStep.Pull or RetrievalStep.Place)
+                    secondsPerTick = Math.Max(secondsPerTick, .48 / (legEnd - legStart));
                 double elapsed = Math.Min(seconds, NextStep * secondsPerTick);
                 seconds -= elapsed;
                 AdvanceTime(elapsed / secondsPerTick);
@@ -151,22 +160,19 @@ namespace HouseParty
             if (Now >= Midnight)
             {
                 foreach (var route in SearchOrder)
-                    if (Opening(this[route.Finder])) State.Forks |= ForkId.F04;
+                    if (Opening(this[route.Finder])) State.Forks |= ForkId.F20;
                 Restart();
                 Notice("아무도 옷장을 열지 못했다.  21:00 회귀");
                 return;
             }
-            if (Exposed) State.ColdMinutes++;
-            if (State.Round && Now >= State.RoundEnd) EndRound();
+            Chill();
+            Cool();
+            if (State.Round && Now >= State.RoundEnd) EndRound(true);
             var d = this[Dylan];
-            if (d.Until == Now && d.ActionId is "D36" or "D50" or "D70" or "D71")
+            if (d.Until == Now && d.ActionId is "D36" or "D50" or "D70" or "D21")
             {
-                if (d.ActionId == "D36" && !State.PhoneHelped) State.Forks |= ForkId.F02;
-                if (d.ActionId == "D71")
-                {
-                    State.SpareHanger = true;
-                    Speak(Dylan, d.Action.Line);
-                }
+                if (d.ActionId == "D36" && !State.PhoneHelped) State.Forks |= ForkId.F13;
+                if (d.ActionId == "D70") Speak(Dylan, PartyActions.Get("D72").Line);
                 Begin(Dylan, "D01");
             }
             foreach (var route in SearchOrder)
@@ -185,10 +191,7 @@ namespace HouseParty
                 return;
             }
             foreach (var npc in guests)
-                if (npc.Until == Now && !Travelling(npc) && npc.ActionId != "M11") Complete(npc);
-            // Clothing changes on this minute precede the single hanger check.
-            ReactToWeather();
-            if (this[Max].ActionId == "M11" && this[Max].Until == Now) Complete(this[Max]);
+                if (npc.Until == Now && !Travelling(npc)) Complete(npc);
 
             if (Now >= State.CocktailAt && !State.Asleep && this[Jamie].Free)
             {
@@ -231,7 +234,7 @@ namespace HouseParty
             return row;
         }
 
-        void Move(PartyNpc npc, Place place, int minutes = 1)
+        void Move(PartyNpc npc, Place place, double minutes = 1)
         {
             npc.StopWalking();
             map.Route(npc, place, State);
@@ -248,17 +251,17 @@ namespace HouseParty
             int travel = id switch
             {
                 _ when Travelling(npc) => length,
-                "D50" => 3, "D70" or "D71" or "D32" => 2,
-                "D31" or "D33" or "D34" or "D36" or "J70" or "N47" or "M21" => length, _ => 1
+                "D50" => 3, "D70" => 2,
+                "D34" or "D36" or "J70" or "M40" => length, _ => 1
             };
             var destination = place ?? row.Place;
-            if (who == Noah && destination == Place.Sofa && State.OnSofa) destination = Place.SofaSide;
-            Move(npc, destination, travel);
-            if (id == "M14") npc.Travel(TimeInMinutes, Now + .26);
+            if (who == Noah && destination == Place.Sofa && SofaTaken) destination = Place.SofaSide;
+            if (id == "M14") StartRetrieval();
+            else Move(npc, destination, travel);
             ActionStarted?.Invoke(npc, id);
             if (!row.Idle) Log(who, id + " " + row.Title);
-            if (row.Idle || Opening(npc) || id is "S62" or "N41") return;
-            Speak(who, line ?? row.Line, id is "S31" or "D70" or "J50" or "S60" or "N40" ? 3 : 1);
+            if (row.Idle || Opening(npc) || id is "S62" or "N41" or "J52" or "M21" or "M14") return;
+            Speak(who, line ?? row.Line, id is "S31" or "D70" or "J50" or "S60" or "N40" or "M20" ? 3 : 1);
         }
 
         // Instant reactions never replace the active action, deadline or path.
@@ -285,20 +288,40 @@ namespace HouseParty
             Dialogue?.Invoke(this[who], line);
         }
 
+        void Drink(bool strong)
+        {
+            int before = State.Drunkenness;
+            State.Drunkenness += strong ? Rules.StrongDrink : 1;
+            if (State.Drunkenness >= Rules.SleepAt)
+            {
+                // L17
+                State.Asleep = true;
+                State.Forks |= ForkId.F04;
+                State.Invited.Remove(Jamie);
+                Begin(Jamie, "J70");
+                Notice("제이미가 소파에 누우러 간다.");
+            }
+            else if (before >= Rules.SpillAt) Begin(Jamie, "J30"); // L14
+            else if (State.Drunkenness == Rules.WarningAt) Stagger();
+        }
+
         void Complete(PartyNpc npc)
         {
             string id = npc.ActionId;
             if (id == "J70")
             {
                 State.OnSofa = true;
+                State.Shush = true;
                 npc.Until = 0;
-                if (State.Hoodie == HoodieState.Noah) State.Forks |= ForkId.F11;
-                if (this[Noah].Free) Move(this[Noah], Place.SofaSide);
+                if (State.Hoodie == HoodieState.Sofa)
+                {
+                    State.Forks |= ForkId.F01;
+                    Hoodie(HoodieState.Cover);
+                }
+                MakeRoom();
                 return;
             }
-            if (id == "D30") State.BuzzUntil = 0;
-            if (id == "J52") State.Wet = false;
-            if (id is "D40" or "N30" or "J40" or "J41" or "J52" or "M13")
+            if (id is "D40" or "N30" or "J40" or "M13")
             {
                 if (State.Active(Signal.Photo) && State.Invited.Contains(npc.identity))
                 {
@@ -308,82 +331,84 @@ namespace HouseParty
                 }
             }
             if (id == "S31") return; // Photo() owns the 1..8 minute window.
+            if (id is "D36" or "D50" or "D70" or "D21") return; // Tick() sends Dylan back to the stairs.
             string next = npc.Action.NextId;
             npc.ClearAction();
-            if (!string.IsNullOrEmpty(next))
-            {
-                Begin(npc.identity, next);
-                return;
-            }
             switch (id)
             {
-                case "J13": case "J14":
-                    int before = State.Drunkenness;
-                    State.Drunkenness += id == "J13" && State.StrongPunch ? Rules.StrongDrink : 1;
-                    if (id == "J13") State.StrongPunch = false;
-                    if (State.Drunkenness >= Rules.SleepAt)
-                    {
-                        State.Forks |= ForkId.F01;
-                        State.Invited.Remove(Jamie);
-                        Begin(Jamie, "J70");
-                        Notice("제이미가 소파에 누우러 간다.");
-                    }
-                    else if (before >= Rules.SpillAt) Begin(Jamie, "J30");
-                    else if (State.Drunkenness == Rules.WarningAt) Begin(Jamie, "J71");
-                    break;
+                case "D30": State.BuzzUntil = 0; break;
+                case "J13":
+                    bool strong = State.StrongPunch;
+                    State.StrongPunch = false;
+                    Drink(strong);
+                    return;
+                case "J14": Drink(false); return;
                 case "J30":
                     State.Stained = State.Wet = true;
-                    Begin(Jamie, "J71");
-                    break;
-                case "J42": Hoodie(HoodieState.Sofa); break;
-                case "N12":
-                    var off = PartyActions.Get("N12");
-                    Speak(Noah, State.OnSofa ? off.AlternateLine : off.Line);
-                    if (State.OnSofa) HangHoodie();
-                    else Hoodie(HoodieState.Sofa);
-                    break;
-                case "N13":
-                    if (State.Hoodie == HoodieState.Held) HangHoodie();
-                    break;
-                case "N15":
-                    if (State.WindowOpen)
+                    Stagger();
+                    return;
+                case "J71":
+                    if (this[Dylan].ActionId == "D21")
                     {
-                        Speak(Noah, PartyActions.Get("N15").AlternateLine, 3);
-                        CloseWindow();
+                        Begin(Jamie, "J72");
+                        MakeRoom();
+                    }
+                    else AfterStain();
+                    return;
+                case "J72": AfterStain(); return;
+                case "J51": Receive(Jamie); break;
+                case "J52": State.Stained = State.Wet = false; break;
+                case "M21":
+                    Receive(Max);
+                    Speak(Max, PartyActions.Get("M21").Line);
+                    break;
+                case "N41":
+                    Receive(Noah);
+                    Speak(Noah, PartyActions.Get("N41").Line);
+                    break;
+                case "M02":
+                    // N21: the headphones sit beside the red cup for the length of the match.
+                    if (State.InMatch(PongPlayer.Noah) && State.Headphones == HeadphoneState.Worn)
+                    {
+                        State.Headphones = HeadphoneState.Table;
+                        Pulse(Noah, "N21");
                     }
                     break;
-                case "N19":
-                    if (State.WindowOpen && !State.HasBlanket)
-                    {
-                        CoverJamie();
-                        Begin(Noah, "N40", line: State.OnSofa ? "" : null);
-                    }
+                case "M14":
+                    RestoreBall();
+                    AddHeat(); // L01
                     break;
-                case "S10": State.SpeakerOff = false; break;
+                case "M40":
+                    State.WindowOpen = true;
+                    State.CoolAt = Now + Rules.CoolMinutes;
+                    break;
+                case "S12":
+                    State.Wind = true;
+                    State.JessHotUntil = Now + Rules.JessHotMinutes;
+                    break;
+                case "S13":
+                    State.SpeakerOff = true;
+                    State.FastUntil = 0;
+                    break;
                 case "S20": State.NeonAt = -1; break;
                 case "S32": FinishPhoto(); break;
                 case "S61": State.JessRetryAt = Now + Rules.SearchCooldown; break;
-                case "S62": ReturnJess(false); break;
-                case "N41":
-                    State.Forks |= ForkId.F10;
-                    State.Blanket = BlanketState.Worn;
-                    Speak(Noah, PartyActions.Get("N41").Line);
-                    var back = PartyActions.Get("N47");
-                    Begin(Noah, "N47", State.ReceivedUpstairs ? back.OtherMinutes : back.Minutes);
-                    break;
-                case "N47": ReturnToSofa(); break;
-                case "M11":
-                    if (State.Hoodie == HoodieState.Hanger && !State.SpareHanger) Begin(Max, "M20");
-                    else
-                    {
-                        State.Forks |= ForkId.F08;
-                        if (State.Hoodie == HoodieState.Cover) State.Forks |= ForkId.F16;
-                        StartRetrieval();
-                    }
-                    break;
-                case "M21": StartRetrieval(); break;
-                case "M14": RestoreBall(); break;
+                case "S62": ReturnJess(false); return;
+                case "N15": FinishDraught(); return;
+                case "N19":
+                    if (State.Heard && !State.HasBlanket) Begin(Noah, PartyActions.Data.Route(Noah).Approach);
+                    return;
             }
+            if (!string.IsNullOrEmpty(next)) Begin(npc.identity, next);
+        }
+
+        // N13: Noah gives up the seat whenever Jamie comes to the sofa.
+        void MakeRoom()
+        {
+            var noah = this[Noah];
+            if (!noah.Free || noah.Floor != 1) return;
+            Pulse(Noah, "N13");
+            Move(noah, Place.SofaSide);
         }
 
         void FollowRoutes()
@@ -391,12 +416,12 @@ namespace HouseParty
             foreach (var npc in guests)
             {
                 int left = npc.Until - Now;
-                if (npc.ActionId == "J41" && left == npc.Action.Minutes - 1 && left > 0) Move(npc, Place.Neon, left);
+                // Dylan fills a glass in the kitchen, then walks Jamie to the sofa.
+                if (npc.ActionId == "D21" && left == npc.Action.Minutes - 1) Move(npc, Place.Hoodie, 2);
                 if (left != 1) continue;
                 switch (npc.ActionId)
                 {
-                    case "J52": Move(npc, Place.Neon); break;
-                    case "D50": case "D70": case "D71": Move(npc, Place.Guard); break;
+                    case "D21": case "D50": case "D70": Move(npc, Place.Guard); break;
                 }
             }
         }
@@ -419,7 +444,7 @@ namespace HouseParty
                 {
                     Dylan => "D01",
                     Jess => !State.Round && !FirstPhase(elapsed, "S01", "S02") ? "S02" : "S01",
-                    Noah => !State.Wind && !State.WindowOpen && !State.OnSofa && !FirstPhase(elapsed, "N01", "N02") ? "N02" : "N01",
+                    Noah => State.Draughts == 0 && !SofaTaken && !FirstPhase(elapsed, "N01", "N02") ? "N02" : "N01",
                     Max => Now == Rules.BoardAt && State.NextPlayer == 0 || npc.ActionId == "M31" && Now < State.RoundAt
                         ? "M31" : "M30",
                     _ => Now > Rules.KitchenAfter && !State.Stained &&
@@ -434,7 +459,7 @@ namespace HouseParty
                 }
                 if (State.Ended || occupied || !npc.NeedsSeat) continue;
                 npc.NeedsSeat = false;
-                Move(npc, who == Noah && State.OnSofa ? Place.SofaSide : npc.Action.Place);
+                Move(npc, who == Noah && SofaTaken ? Place.SofaSide : npc.Action.Place);
                 occupied = npc.Moving;
             }
         }
