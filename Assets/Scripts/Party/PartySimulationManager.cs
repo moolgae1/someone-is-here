@@ -104,18 +104,21 @@ namespace HouseParty
                 guests[i].ResetActor();
             }
             Begin(Jamie, "J01");
-            Begin(Dylan, "D02");
+            // 첫 회차에는 인트로 직전에 집주인 인사 말풍선이 뜨지 않도록 한다.
+            Begin(Dylan, "D02", line: Loop == 1 ? string.Empty : null);
             Idle();
             UpdateProps();
         }
 
         void Update()
         {
+            // 연출을 끝낸 Esc/Enter 입력을 같은 프레임에 다시 처리하지 않는다.
+            bool wasInCinematic = InCinematic;
             UpdateCinematic();
             UpdateMusic();
             UpdateSound();
             SpeedKeys();
-            HandleControls();
+            if (!wasInCinematic) HandleControls();
             // On the first night the party clock waits for the ghost to come downstairs.
             if (!Paused && !State.Ended && ClockRunning)
                 AdvanceFrame(Time.deltaTime * speed);
