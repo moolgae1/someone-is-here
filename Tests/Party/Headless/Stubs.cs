@@ -130,6 +130,7 @@ namespace HouseParty
         float shakeTime;
         int popup;
         public bool InCinematic => false;
+        bool EndingClockRuns => false;
         public bool ClockRunning => true;
         void BeginIntro() { }
         void UpdateCinematic() { }

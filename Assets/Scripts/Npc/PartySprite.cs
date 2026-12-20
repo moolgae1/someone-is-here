@@ -255,6 +255,8 @@ namespace HouseParty
         {
             if (npc.Action == null) return "idle";
             string id = npc.ActionId;
+            // Opening scene: Dylan stands at the closet without his welcoming wave.
+            if (game.InIntro && id == "D02" && !npc.Moving) return "idle";
             if (state.Ended && id == PartyActions.Data.Route(npc.identity)?.Open) return "shock";
             int left = npc.Until - state.Now;
             if (npc.Moving)

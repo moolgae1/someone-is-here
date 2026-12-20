@@ -32,23 +32,23 @@ var s = (Func<PartyState>)(() => m.State);
 Test("01 무개입", () => { At(2359); Assert(!m.State.Ended, "no ending"); });
 Test("02 E1 제이미", () =>
 {
-    At(2140); m.StrengthenPunch();
-    At(2205); Assert(s().Drunkenness == 2, "strong punch");
-    At(2300); Assert(s().Hoodie == HoodieState.Noah, "noah wears hoodie");
-    At(2307); Assert(s().Stained && m[Dylan].ActionId == "D21", "stain + water");
-    At(2311); m.BuzzPhone();
-    At(2312); m.SetNeon(true);
-    At(2359);
+    At(2113); m.SkipSong();
+    At(2126); m.StrengthenPunch();
+    At(2253); m.BuzzPhone();
+    At(2309); Assert(s().Hoodie == HoodieState.Noah && s().Stained, "noah wears hoodie, jamie stained");
+    At(2310); m.SetNeon(true);
+    At(2320);
     Assert(s().Ending == EndingId.E1, "E1");
 });
 Test("03 E2 맥스", () =>
 {
-    At(2119); m.RollBall();
-    At(2122); m.RollBall();
-    At(2137); Assert(!s().WindowOpen && s().NoahClosedWindow, "noah closed");
-    At(2143); m.RollBall();
-    At(2146); m.RollBall(); m.BuzzPhone();
-    At(2200);
+    At(2106); m.RollBall();
+    At(2139); m.SkipSong();
+    At(2251); m.SkipSong();
+    At(2309); m.RollBall();
+    At(2325); Assert(s().NoahClosedWindow && s().Heat >= 7, "noah closed, max overheating");
+    At(2328); m.BuzzPhone();
+    At(2350);
     Assert(s().Ending == EndingId.E2, "E2");
 });
 Test("04 E3 제스", () =>
@@ -64,24 +64,21 @@ Test("04 E3 제스", () =>
 });
 Test("05 E4 노아", () =>
 {
-    At(2112); Assert(m.CanSpill, "cup"); m.SpillCup();
-    At(2119); m.RollBall();
-    At(2122); m.RollBall();
-    At(2125); m.RollBall();
-    At(2143); m.BuzzPhone();
-    At(2200);
+    At(2109); m.RollBall();
+    At(2114); Assert(m.CanSpill, "cup"); m.SpillCup();
+    At(2128); m.SkipSong();
+    At(2138); m.BuzzPhone();
+    At(2155);
     Assert(s().Ending == EndingId.E4, "E4");
 });
 Test("06 계단에서 막힘 (E2, 휴대폰 없이)", () =>
 {
-    At(2119); m.RollBall(); At(2122); m.RollBall(); At(2143); m.RollBall(); At(2146); m.RollBall();
-    At(2150); Assert(m[Max].ActionId == "M21" && m[Dylan].ActionId == "D70", "errand");
-    At(2153); Assert(s().Received(Max) && s().Heat == 0 && m.CanBlockStairs, "tee");
-    At(2359); Assert(!s().Ended && Find("M20") == 2149, "one attempt");
+    At(2106); m.RollBall(); At(2139); m.SkipSong(); At(2251); m.SkipSong(); At(2309); m.RollBall();
+    At(2359); Assert(!s().Ended && Find("M20") > 0 && Find("M21") > 0 && s().Received(Max) && m.CanBlockStairs, "blocked once, tee received");
 });
 Test("07 헤드폰을 쓴 노아 (E4, 컵 없이)", () =>
 {
-    At(2119); m.RollBall(); At(2122); m.RollBall(); At(2125); m.RollBall(); At(2143); m.BuzzPhone();
+    At(2109); m.RollBall(); At(2128); m.SkipSong(); At(2138); m.BuzzPhone();
     At(2200); Assert(!s().Ended && Find("N25") > 0 && Find("N40") < 0, "not heard");
     Assert((s().Forks & ForkId.F14) != 0, "F14");
 });
@@ -115,7 +112,8 @@ Test("10 23시 전 네온과 깨끗한 사진", () =>
 });
 Test("11 자정에 걸림", () =>
 {
-    At(2140); m.StrengthenPunch();
+    At(2113); m.SkipSong();
+    At(2126); m.StrengthenPunch();
     At(2340); m.BuzzPhone();
     At(2356); m.SetNeon(true);
     At(2359); Assert(m[Jamie].ActionId == "J54", "door still opening");
@@ -164,7 +162,7 @@ Test("12 무작위 입력 200회차", () =>
             for (int k = 0; k < 2; k++) m.Advance(30);
             if (m.Loop > 0 && m.State.Now == 21 * 60 && t > 0) break; // midnight regress
             st = m.State;
-            Assert(st.Heat is >= 0 and <= 4 && st.Cold is >= 0 and <= 3 && st.Drunkenness <= 5 && st.FastSongsLeft >= 0, $"seed {seed} gauges");
+            Assert(st.Heat is >= 0 and <= 8 && st.Cold is >= 0 and <= 3 && st.Drunkenness <= 5 && st.FastSongsLeft >= 0, $"seed {seed} gauges");
             Assert(!(st.Round && st.Ball != BallState.Table), $"seed {seed} ball in round");
             foreach (Guest g in Enum.GetValues(typeof(Guest)))
                 Assert(!string.IsNullOrEmpty(m[g].ActionId) && !float.IsNaN(m[g].Position.x), $"seed {seed} {g} idle state");

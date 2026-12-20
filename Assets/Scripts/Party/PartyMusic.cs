@@ -55,7 +55,7 @@ namespace HouseParty
             }
             if (State == null) return;
             float step = Time.unscaledDeltaTime / musicFadeSeconds;
-            bool on = !State.SpeakerOff && !loadingTitle;
+            bool on = !State.SpeakerOff && !loadingTitle && cine != Cine.TrueEnding;
             bool started = on && State.Active(Signal.FastSong) && fastSong.clip;
             if (started && !wasFast)
             {

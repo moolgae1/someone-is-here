@@ -185,6 +185,7 @@ namespace HouseParty
             {
                 State.Toasted = true;
                 Toast("M10", Zone.Hall);
+                AddHeat(2); // L26: he dances through the toast
             }
             // L04: Jess dances, then turns the fan on.
             if (!State.Danced && jess.Free)
@@ -219,9 +220,9 @@ namespace HouseParty
         }
 
         // ---------------------------------------------------------------- Max's heat
-        void AddHeat()
+        void AddHeat(int amount = 1)
         {
-            if (State.Heat < Rules.HeatMax) State.Heat++;
+            State.Heat = Math.Min(Rules.HeatMax, State.Heat + amount);
             if (State.WindowOpen && State.CoolAt <= Now) State.CoolAt = Now + Rules.CoolMinutes;
         }
 
@@ -237,7 +238,7 @@ namespace HouseParty
             var max = this[Max];
             if (!max.Free || max.Floor != 1 || State.Ball != BallState.Table || State.Active(Signal.Photo)) return;
             int heat = State.Heat;
-            if (heat >= 1 && !State.HeatSaid)
+            if (heat >= 2 && !State.HeatSaid)
             {
                 State.HeatSaid = true;
                 Pulse(Max, "M44");

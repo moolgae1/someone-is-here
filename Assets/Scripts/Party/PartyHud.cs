@@ -108,8 +108,9 @@ namespace HouseParty
             small ??= new GUIStyle(label) { fontSize = 11, normal = { textColor = Paper } };
             floorName ??= new GUIStyle(small) { normal = { textColor = Color.black } };
             if (InCinematic) return;
-            Fill(new Rect(0, 0, w, 43), Wine);
-            Fill(new Rect(0, h - 43, w, 43), Wine);
+            // The bars above and below the room are plain black.
+            Fill(new Rect(0, 0, w, 43), Color.black);
+            Fill(new Rect(0, h - 43, w, 43), Color.black);
             void Strip(float x, float from, float width)
             {
                 GUI.DrawTextureWithTexCoords(new Rect(x, 0, width / 4, 43), hudAtlas,

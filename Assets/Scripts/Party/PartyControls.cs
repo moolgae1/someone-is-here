@@ -39,7 +39,7 @@ namespace HouseParty
             ghost = FindAnyObjectByType<PlayerFloorSwitcher>();
             foreach (var row in SearchOrder)
                 if (PartyProgress.IsDiscovered(row.Ending)) Discoveries.Add(row.Ending);
-            Ending += () => PartyProgress.Record(State.Ending);
+            Ending += SaveDiscovery;
             gameObject.AddComponent<UpstairsRecord>();
             var objects = PartyActions.Data.Objects;
             anchors = new Transform[int.Parse(objects[^1].Id.Substring(1)) + 1];
@@ -121,6 +121,8 @@ namespace HouseParty
 
         void OnDestroy()
         {
+            if (impactClip) Destroy(impactClip);
+            if (vignette) Destroy(vignette);
             if (muted) AudioListener.volume = savedVolume;
             effects?.Dispose();
             DisposeRoomProps();
@@ -137,6 +139,8 @@ namespace HouseParty
         {
             CloseMenu();
             statusOpen = false;
+            ResetEnding();
+            ResetMoods();
             ghost?.ResetToStart();
             effects?.Hide();
             nearby.Clear();
@@ -400,6 +404,7 @@ namespace HouseParty
         void OnGUI()
         {
             if (State == null) return;
+            if (cine == Cine.TrueEnding) { DrawTrueEnding(); return; }
             label ??= new GUIStyle(GUI.skin.label) { font = RoundFont, fontSize = 15, richText = true,
                 alignment = TextAnchor.MiddleCenter, wordWrap = true };
             button ??= new GUIStyle(GUI.skin.button) { font = RoundFont, fontSize = 15 };
@@ -408,6 +413,12 @@ namespace HouseParty
             GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1));
             float w = Screen.width / scale, h = Screen.height / scale;
             DrawHud(w, h);
+            if (cine == Cine.Ending)
+            {
+                DrawEnding(w, h);
+                GUI.matrix = matrix;
+                return;
+            }
             if (InCinematic)
             {
                 DrawCinematic(w, h, scale);
@@ -418,7 +429,7 @@ namespace HouseParty
             if (!loadingTitle && !menuOpen && !notebook) DrawClock(w);
             var cam = Camera.main;
             if (cam && !notebook && !menuOpen) DrawBroadcast(cam, scale);
-            if (cam && !notebook && !menuOpen) DrawGauges(cam, scale);
+            if (!notebook && !menuOpen) DrawMoods(w, h);
             if (CanUseWorld && selected != 0 && cam)
             {
                 var target = selected == 7 ? map.PingPongBall : anchors[selected];
@@ -494,33 +505,6 @@ namespace HouseParty
             GUI.Label(new Rect(rect.x + 1.5f, rect.y + 1, rect.width, rect.height), lines[index], airText);
             airText.normal.textColor = State.TvStatic ? new Color(.85f, .9f, 1f, .62f * fade) : new Color(.78f, 1f, .86f, .58f * fade);
             GUI.Label(rect, lines[index], airText);
-        }
-
-        // Gauges ride above the three guests whose state the chains pass through.
-        GUIStyle gaugeLabel;
-        void DrawGauges(Camera cam, float scale)
-        {
-            gaugeLabel ??= new GUIStyle(label) { fontSize = 11, fontStyle = FontStyle.Normal, wordWrap = false };
-            Gauge(cam, scale, Jamie, "취기", State.Drunkenness, Rules.SleepAt, new Color32(255, 150, 190, 255));
-            Gauge(cam, scale, Max, "열기", State.Heat, Rules.HeatMax, new Color32(255, 170, 70, 255));
-            if (!State.HasBlanket) Gauge(cam, scale, Noah, "추위", State.Cold, Rules.ColdMax, new Color32(140, 215, 255, 255));
-        }
-
-        void Gauge(Camera cam, float scale, Guest who, string title, int value, int max, Color color)
-        {
-            var npc = this[who];
-            if (npc.Floor != Floor || value <= 0 || map.Outside(npc)) return;
-            Vector3 p = cam.WorldToScreenPoint(npc.transform.position + new Vector3(0, .95f * characterScale, 0)) / scale;
-            float width = 34 + max * 10;
-            var pill = new Rect(p.x - width / 2, Screen.height / scale - p.y - 9, width, 16);
-            Round(Grow(pill, 2), Ink, 10);
-            Round(pill, Plum, 8);
-            gaugeLabel.font = RoundFont;
-            gaugeLabel.fontStyle = FontStyle.Normal;
-            gaugeLabel.normal.textColor = color;
-            GUI.Label(new Rect(pill.x + 2, pill.y, 30, 16), title, gaugeLabel);
-            for (int i = 0; i < max; i++)
-                Round(new Rect(pill.x + 31 + i * 10, pill.y + 4, 8, 8), i < value ? color : new Color(0, 0, 0, .45f), 4);
         }
 
         // One row per match, in playing order.

@@ -23,7 +23,7 @@ namespace HouseParty
         public event Action Ending;
         bool paused;
         // Reading an object's card (PartyControls) holds the clock like the pause menu does.
-        public bool Paused { get => paused || held || popup != 0 || InCinematic; set => paused = value; }
+        public bool Paused { get => paused || held || popup != 0 || (InCinematic && !EndingClockRuns); set => paused = value; }
         // Clock controls beside the timer: hold, half speed, normal, one and a half.
         bool held;
         float speed = 1f;
@@ -40,7 +40,7 @@ namespace HouseParty
         public bool CanShake => !State.Ended && State.ShakeAt != State.Now && !Array.Exists(guests, Opening);
         public bool CanBuzz => !State.Ended && State.PhonePresent && !State.Active(Signal.PhoneBuzz);
         public bool CanNeon => !State.Ended && State.NeonAt < 0 && State.Now >= State.PhotoAt;
-        public bool CanSpill => !State.Ended && State.Round && State.Headphones == HeadphoneState.Table;
+        public bool CanSpill => !State.Ended && !State.CupSpilt;
         public bool SofaTaken => State.OnSofa || this[Jamie].ActionId == "J72";
         public bool CanSkip => !State.Ended && !State.SpeakerOff && State.FastSongsLeft > 0 && !State.Active(Signal.FastSong);
 
@@ -121,7 +121,7 @@ namespace HouseParty
             if (!wasInCinematic) HandleControls();
             // On the first night the party clock waits for the ghost to come downstairs.
             if (!Paused && !State.Ended && ClockRunning)
-                AdvanceFrame(Time.deltaTime * speed);
+                AdvanceFrame(Time.deltaTime * (EndingClockRuns ? 1 : speed));
             UpdateProps();
         }
 

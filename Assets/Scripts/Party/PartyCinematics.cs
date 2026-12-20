@@ -15,7 +15,7 @@ namespace HouseParty
     // The party clock stays at 21:00 until the second one ends. Esc or Enter skips either.
     public sealed partial class PartySimulationManager
     {
-        enum Cine { None, Intro, Descent }
+        enum Cine { None, Intro, Descent, TrueEnding, Ending }
 
         [Header("Cinematics")]
         [SerializeField] string introLine = "이....이러려던 건 아니었어...";
@@ -35,6 +35,8 @@ namespace HouseParty
         ColorAdjustments tone;
 
         public bool InCinematic => cine != Cine.None;
+        // The host stands still at the closet instead of waving his welcome.
+        public bool InIntro => cine == Cine.Intro;
         // False while the first night waits for the ghost to come downstairs.
         public bool ClockRunning => !clockHeld;
 
@@ -42,6 +44,7 @@ namespace HouseParty
 
         void BeginIntro()
         {
+            if (TakeTrueEndingReplay()) return;
             if (introPlayed || ghost == null) return;
             introPlayed = true;
             ghostView = ghost.GetComponent<SpriteRenderer>();
@@ -71,7 +74,10 @@ namespace HouseParty
 
         void UpdateCinematic()
         {
-            if (cine == Cine.None) return;
+            WatchMoods();
+            WatchEnding();
+            if (cine == Cine.None || cine == Cine.Ending) return;
+            if (cine == Cine.TrueEnding) { UpdateTrueEnding(); return; }
             var kb = Keyboard.current;
             bool skip = kb != null && (kb.escapeKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame);
             cineT += Time.unscaledDeltaTime;

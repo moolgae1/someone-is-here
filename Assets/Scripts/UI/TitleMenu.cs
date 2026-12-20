@@ -94,7 +94,13 @@ public sealed class TitleMenu : MonoBehaviour
                 328, y, 650, 84, 23, known ? Paper : Muted);
         }
         Label(panel, $"발견한 엔딩    {found} / {endings.Length}", 60, 113, 940, 54, 31, Gold, true);
-        ActionButton("닫기", 426, 594, Close).Select();
+        if (PartyProgress.TrueEndingUnlocked)
+        {
+            ActionButton("닫기", 298, 594, Close);
+            ActionButton(PartyProgress.TrueEndingSeen ? "진엔딩 다시 보기" : "진엔딩 보기",
+                554, 594, PartySimulationManager.ReplayTrueEnding).Select();
+        }
+        else ActionButton("닫기", 426, 594, Close).Select();
     }
 
     public void ShowQuit()

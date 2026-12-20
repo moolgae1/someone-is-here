@@ -108,6 +108,7 @@ static class Sim
             map.Tv = tv;
             map.AddFurniture(tv);
         }
+        if (Environment.GetEnvironmentVariable("SEARCH") != null) { Console.SetOut(TextWriter.Null); var o = new StreamWriter(Console.OpenStandardError()) { AutoFlush = true }; Scenarios.SearchOut = o; Scenarios.Search(m); return; }
         Scenarios.Run(Test, At, Assert, Find, m);
         Console.WriteLine($"\n{pass} passed, {fail} failed");
         Environment.Exit(fail == 0 ? 0 : 1);

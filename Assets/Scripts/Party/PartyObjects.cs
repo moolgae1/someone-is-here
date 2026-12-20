@@ -41,13 +41,19 @@ namespace HouseParty
         double landingTime, gapTime, legStart, legEnd;
         float LegProgress => (float)Math.Clamp((fraction - legStart) / (legEnd - legStart), 0, 1);
 
-        // O20: only while Noah's headphones lie next to the cup during his match.
+        // O20: the cup on the floor can be tipped at any time. Someone wipes it up and sets it back.
         public void SpillCup()
         {
             if (!CanSpill) return;
             State.CupSpilt = true;
             Sfx("beerpong_plop", 1);
-            // L13: Noah grabs the soaked headphones and leaves the match to dry them at the bar.
+            if (State.Headphones != HeadphoneState.Table)
+            {
+                Notice("컵이 쏟아졌다.");
+                return;
+            }
+            // L13: Noah's headphones lie beside it during his match. He grabs them, soaked,
+            // and leaves the match to dry them at the bar.
             State.Headphones = HeadphoneState.Carried;
             Begin(Noah, "N22");
         }

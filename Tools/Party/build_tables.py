@@ -28,7 +28,7 @@ PLACE = {c: k for k, g in PLACES.items() for c in g.split()}
 NEXT = {"J11": "J12", "J12": "J13", "J51": "J52", "D30": "D34", "D34": "D35", "D35": "D36",
         "M02": "M03", "M11": "M14", "S11": "S12"}
 CLIPS = {
-    "J41": ["hood_on", "hood_walk"], "J52": ["wipe", "idle"], "J72": ["sit", "stain_sit"],
+    "M10": ["cheer"], "J41": ["hood_on", "hood_walk"], "J52": ["wipe", "idle"], "J72": ["sit", "stain_sit"],
     "D20": ["talk"], "D21": ["carry", "give"], "D34": ["walk"], "D35": ["idle"], "D36": ["walk"], "D70": ["carry", "give"], "D72": ["give"],
     "S12": ["switch"], "S13": ["switch", "dj"], "S51": ["talk"],
     "N13": ["idle"], "N15": ["reach"], "N16": ["shiver"], "N19": ["shiver", "hood_shiver"],
@@ -118,7 +118,7 @@ for (i, who, reason, cond, gap, chain, fail, moment) in R.ENDINGS:
 rules = dict(OLD["Rules"])
 for k in ("ColdAfter", "WarmAfter", "RemindAt"): rules.pop(k, None)
 rules.update(StairsFreeDuring=["D21", "D30", "D34", "D35", "D36", "D50"], ClosetGuard="D50", ClosetGuards=["D50"],
-             HeatWindow=2, HeatToast=3, HeatMax=4, CoolMinutes=8, JessHotMinutes=8,
+             HeatWindow=4, HeatToast=6, HeatMax=8, CoolMinutes=4, JessHotMinutes=8,
              ColdStep=6, ColdMax=3, ColdRetry=5, HintAfter=21 * 60 + 20, TvStaticMinutes=3)
 air = {"Broadcast": R.BROADCAST, "BroadcastStatic": R.BROADCAST_STATIC}
 if OUT.exists() and "--reset-cards" not in sys.argv:

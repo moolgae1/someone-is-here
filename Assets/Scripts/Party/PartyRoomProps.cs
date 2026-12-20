@@ -143,7 +143,7 @@ namespace HouseParty
 
             doorShut = FrontDoorArt(false);
             doorAjar = FrontDoorArt(true);
-            frontDoorView = RoomLayer(map.FrontDoor, doorShut, -6);
+            // The front door is no longer drawn. Dylan still walks out of the bottom of the room.
             var gap = new RoomPixels(32, 6);
             gap.Box(0, 0, 32, 3, 0x301e26);
             gap.Box(2, 1, 28, 2, 0x190f1b);
@@ -201,7 +201,7 @@ namespace HouseParty
             var dylan = this[Dylan];
             bool passing = dylan.ActionId is "D34" or "D36" &&
                 Vector2.Distance(dylan.Position, map.FrontDoor.position) < 1.26f;
-            frontDoorView.sprite = passing ? doorAjar : doorShut;
+            if (frontDoorView) frontDoorView.sprite = passing ? doorAjar : doorShut;
             // D70: Dylan comes back down with the blanket or the tee in his hands.
             bool delivering = dylan.ActionId == "D70" && dylan.Until - Now <= 1;
             bool blanketOut = delivering && State.Errands.Contains(Noah);
